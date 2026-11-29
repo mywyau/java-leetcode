@@ -1,0 +1,6 @@
+Best Time to Buy And Sell Stock (#121)
+
+Find the largest profit from one buy followed by a later sale. You may skip
+trading.
+
+https://leetcode.com/problems/best-time-to-buy-and-sell-stock/

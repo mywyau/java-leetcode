@@ -1,0 +1,6 @@
+Last Stone Weight (#1046)
+
+Repeatedly smash the two heaviest stones, returning their positive weight
+difference to the pile. Return the final weight or zero.
+
+https://leetcode.com/problems/last-stone-weight/

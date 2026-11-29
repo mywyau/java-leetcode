@@ -1,0 +1,6 @@
+Palindrome Partitioning (#131)
+
+Partition the entire string into palindromic pieces in every possible way.
+Preserve piece order within each partition.
+
+https://leetcode.com/problems/palindrome-partitioning/

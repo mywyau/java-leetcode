@@ -1,0 +1,6 @@
+House Robber II (#213)
+
+Maximize money from nonadjacent houses arranged in a circle. The first and
+last houses are neighbors if there is more than one house.
+
+https://leetcode.com/problems/house-robber-ii/

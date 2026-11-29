@@ -1,0 +1,5 @@
+Trapping Rain Water (#42)
+
+Return the total rainwater trapped above unit-width columns after rainfall.
+
+https://leetcode.com/problems/trapping-rain-water/

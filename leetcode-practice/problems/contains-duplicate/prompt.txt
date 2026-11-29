@@ -1,0 +1,5 @@
+Contains Duplicate (#217)
+
+Decide whether any integer appears at least twice.
+
+https://leetcode.com/problems/contains-duplicate/

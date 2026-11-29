@@ -1,0 +1,2 @@
+The shortest chain is the first layer in which a breadth-first search reaches
+the goal.

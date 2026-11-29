@@ -1,0 +1,7 @@
+Pacific Atlantic Water Flow (#417)
+
+Return coordinates from which water can reach both ocean boundaries. Top and
+left border the Pacific, bottom and right border the Atlantic. Flow uses edge
+neighbors of equal or lower height.
+
+https://leetcode.com/problems/pacific-atlantic-water-flow/

@@ -1,0 +1,1 @@
+Which end should move if the current sum is too small?

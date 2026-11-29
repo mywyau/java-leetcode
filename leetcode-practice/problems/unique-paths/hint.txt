@@ -1,0 +1,1 @@
+Count ways into a cell from its possible predecessors.

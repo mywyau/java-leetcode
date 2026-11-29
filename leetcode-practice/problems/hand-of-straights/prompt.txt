@@ -1,0 +1,6 @@
+Hand of Straights (#846)
+
+Can all cards be split into groups of groupSize consecutive values? Each card
+must be used once.
+
+https://leetcode.com/problems/hand-of-straights/

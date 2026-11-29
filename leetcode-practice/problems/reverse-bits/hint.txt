@@ -1,0 +1,2 @@
+Consume bits from one end and place them at the opposite end, including
+leading zeroes.

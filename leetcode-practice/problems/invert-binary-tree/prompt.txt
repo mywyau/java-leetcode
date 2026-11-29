@@ -1,0 +1,5 @@
+Invert Binary Tree (#226)
+
+Swap every node's left and right subtrees and return the resulting root.
+
+https://leetcode.com/problems/invert-binary-tree/

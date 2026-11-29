@@ -1,0 +1,1 @@
+Before joining endpoints, are they already in the same connected set?

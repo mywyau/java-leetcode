@@ -1,0 +1,1 @@
+Can retaining the shorter boundary ever help after the width decreases?

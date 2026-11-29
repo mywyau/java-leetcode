@@ -1,0 +1,1 @@
+When meetings are ordered by start, which conflicts can be checked locally?

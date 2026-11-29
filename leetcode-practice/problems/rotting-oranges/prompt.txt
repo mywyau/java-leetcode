@@ -1,0 +1,6 @@
+Rotting Oranges (#994)
+
+Each minute rotten oranges (2) rot adjacent fresh oranges (1). Empty cells are
+0. Return minutes until no fresh orange remains, or -1 if impossible.
+
+https://leetcode.com/problems/rotting-oranges/

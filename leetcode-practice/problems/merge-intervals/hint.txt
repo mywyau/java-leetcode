@@ -1,0 +1,1 @@
+After sorting by start, which endpoint tells you whether two ranges overlap?

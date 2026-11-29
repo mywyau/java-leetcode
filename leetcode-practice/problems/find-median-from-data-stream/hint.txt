@@ -1,0 +1,1 @@
+Maintain lower and upper halves with accessible middle values.

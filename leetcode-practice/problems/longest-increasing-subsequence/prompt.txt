@@ -1,0 +1,6 @@
+Longest Increasing Subsequence (#300)
+
+Find the length of a longest strictly increasing subsequence. Entries may be
+skipped.
+
+https://leetcode.com/problems/longest-increasing-subsequence/

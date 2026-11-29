@@ -1,0 +1,2 @@
+Distinguish a complete path through a node from the branch its parent can
+extend.

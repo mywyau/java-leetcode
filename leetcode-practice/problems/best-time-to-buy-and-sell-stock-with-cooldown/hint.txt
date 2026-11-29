@@ -1,0 +1,1 @@
+Separate states for holding, just sold, and ready to buy.

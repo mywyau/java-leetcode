@@ -1,0 +1,1 @@
+Split the circle into two linear cases based on which endpoint is excluded.

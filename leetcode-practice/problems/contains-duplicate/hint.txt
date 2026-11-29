@@ -1,0 +1,1 @@
+As you scan, what collection can tell you whether a value has appeared before?

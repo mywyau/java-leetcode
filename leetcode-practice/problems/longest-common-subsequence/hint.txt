@@ -1,0 +1,2 @@
+Compare the suffix options when the next characters match and when they
+differ.

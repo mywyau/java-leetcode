@@ -1,0 +1,1 @@
+How do the two query values compare with the current node?

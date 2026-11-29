@@ -1,0 +1,6 @@
+Longest Consecutive Sequence (#128)
+
+Find the longest run of consecutive integer values in an unsorted array in
+expected linear time.
+
+https://leetcode.com/problems/longest-consecutive-sequence/

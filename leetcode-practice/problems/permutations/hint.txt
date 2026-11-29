@@ -1,0 +1,1 @@
+Which positions or values have already been used in the current ordering?

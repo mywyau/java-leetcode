@@ -1,0 +1,6 @@
+Copy List With Random Pointer (#138)
+
+Deep-copy a list whose nodes have next and random links. Random links may
+point anywhere in the list or be null.
+
+https://leetcode.com/problems/copy-list-with-random-pointer/

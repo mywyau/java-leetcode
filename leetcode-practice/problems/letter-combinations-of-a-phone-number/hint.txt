@@ -1,0 +1,1 @@
+At each digit append one possible letter and continue.

@@ -1,0 +1,2 @@
+If the middle value is smaller than the target, which indices can you
+rule out? After every comparison, make sure the remaining range shrinks.

@@ -1,0 +1,9 @@
+Binary Search (#704)
+
+Given a nonempty array of distinct integers sorted in ascending order,
+return the index of target, or -1 if it is absent. Aim for O(log n) time.
+
+Example: nums = [-5, 0, 4, 9, 12], target = 9 → 3
+Before coding, trace what happens when the target lies between two entries.
+
+https://leetcode.com/problems/binary-search/

@@ -1,0 +1,5 @@
+Generate Parentheses (#22)
+
+Produce every well-formed arrangement of n pairs of parentheses once.
+
+https://leetcode.com/problems/generate-parentheses/

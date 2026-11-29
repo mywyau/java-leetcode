@@ -1,0 +1,10 @@
+Two Sum (#1)
+
+Return the indices of two distinct entries whose values add to target.
+Exactly one pair works, and you may return its indices in either order.
+The array can contain duplicates and negative values.
+
+Example: nums = [3, 2, 4], target = 6 → [1, 2]
+Before coding, trace which pairs you would try by hand.
+
+https://leetcode.com/problems/two-sum/

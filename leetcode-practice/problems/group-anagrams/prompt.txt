@@ -1,0 +1,6 @@
+Group Anagrams (#49)
+
+Group words that can be rearranged into each other. Return all groups in any
+order, preserving duplicate words.
+
+https://leetcode.com/problems/group-anagrams/

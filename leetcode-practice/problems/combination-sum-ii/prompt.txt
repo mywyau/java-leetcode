@@ -1,0 +1,6 @@
+Combination Sum II (#40)
+
+Find unique combinations summing to target using each input position at most
+once. Candidates are positive and may repeat.
+
+https://leetcode.com/problems/combination-sum-ii/

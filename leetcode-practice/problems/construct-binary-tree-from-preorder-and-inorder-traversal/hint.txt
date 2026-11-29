@@ -1,0 +1,1 @@
+One traversal identifies the root. Where does the other split its children?

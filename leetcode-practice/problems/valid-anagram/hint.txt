@@ -1,0 +1,1 @@
+Try balancing the count of each letter across the two strings.

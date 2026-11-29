@@ -1,0 +1,5 @@
+Linked List Cycle (#141)
+
+Decide whether following next pointers eventually revisits a node.
+
+https://leetcode.com/problems/linked-list-cycle/

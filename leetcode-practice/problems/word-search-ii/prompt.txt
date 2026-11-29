@@ -1,0 +1,6 @@
+Word Search II (#212)
+
+Find dictionary words formed by orthogonally adjacent board cells. A path may
+use each cell only once. Return each found word once.
+
+https://leetcode.com/problems/word-search-ii/

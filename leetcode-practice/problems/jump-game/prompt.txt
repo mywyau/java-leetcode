@@ -1,0 +1,6 @@
+Jump Game (#55)
+
+Each value limits how far you may jump forward from its position. Decide
+whether the final index is reachable from index zero.
+
+https://leetcode.com/problems/jump-game/

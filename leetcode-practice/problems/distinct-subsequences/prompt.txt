@@ -1,0 +1,5 @@
+Distinct Subsequences (#115)
+
+Count distinct ways to choose indices from s in increasing order to spell t.
+
+https://leetcode.com/problems/distinct-subsequences/

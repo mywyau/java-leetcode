@@ -1,0 +1,1 @@
+Pick a diagonal corner and determine the two needed axis-aligned corners.

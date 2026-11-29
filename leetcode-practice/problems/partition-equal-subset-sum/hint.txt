@@ -1,0 +1,2 @@
+Which subset sum would be sufficient, and how do you prevent using an entry
+twice?

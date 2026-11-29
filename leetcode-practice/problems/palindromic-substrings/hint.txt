@@ -1,0 +1,1 @@
+How many valid expansions surround each possible center?

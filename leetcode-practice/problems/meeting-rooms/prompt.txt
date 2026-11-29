@@ -1,0 +1,6 @@
+Meeting Rooms (#252)
+
+Decide if one person can attend every meeting. A meeting ending exactly when
+another begins is compatible.
+
+https://leetcode.com/problems/meeting-rooms/

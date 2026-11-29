@@ -1,0 +1,2 @@
+What can left and right subtree heights tell you about a path passing through
+their parent?

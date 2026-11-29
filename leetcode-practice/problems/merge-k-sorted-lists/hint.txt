@@ -1,0 +1,1 @@
+Which set of candidate nodes is sufficient for selecting the next minimum?

@@ -1,0 +1,1 @@
+How can you translate an original node reference into the corresponding copy?

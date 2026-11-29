@@ -1,0 +1,1 @@
+After a segment runs out of fuel, which candidate starts can you discard?

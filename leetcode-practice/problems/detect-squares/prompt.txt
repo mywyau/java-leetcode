@@ -1,0 +1,6 @@
+Detect Squares (#2013)
+
+Store points with multiplicity. For a query point count choices of three
+stored points completing a positive-area axis-aligned square.
+
+https://leetcode.com/problems/detect-squares/

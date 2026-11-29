@@ -1,0 +1,6 @@
+Course Schedule (#207)
+
+Each pair [a,b] requires course b before course a. Decide whether all numbered
+courses can be completed.
+
+https://leetcode.com/problems/course-schedule/

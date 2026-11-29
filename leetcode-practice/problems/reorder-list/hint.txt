@@ -1,0 +1,1 @@
+Try finding the middle, reversing one half, then weaving the halves together.

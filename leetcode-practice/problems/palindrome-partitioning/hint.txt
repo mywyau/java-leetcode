@@ -1,0 +1,1 @@
+Try each palindromic prefix and solve the remaining suffix.

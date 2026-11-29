@@ -1,0 +1,6 @@
+Reorder List (#143)
+
+Reorder a list in place by alternating nodes from the front and back. Preserve
+each node and its value.
+
+https://leetcode.com/problems/reorder-list/

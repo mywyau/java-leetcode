@@ -1,0 +1,6 @@
+Minimum Interval to Include Each Query (#1851)
+
+For each query find the smallest closed interval containing it. Return its
+inclusive length or -1, preserving query order.
+
+https://leetcode.com/problems/minimum-interval-to-include-each-query/

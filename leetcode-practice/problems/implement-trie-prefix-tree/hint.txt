@@ -1,0 +1,1 @@
+A path can exist even when no complete word ends there.

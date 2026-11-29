@@ -1,0 +1,1 @@
+Combine each index with each value so matched numbers cancel.

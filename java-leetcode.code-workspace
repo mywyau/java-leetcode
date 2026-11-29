@@ -1,0 +1,12 @@
+{
+    "folders": [
+        { "path": "leetcode-practice" },
+        { "path": "." }
+    ],
+    "settings": {
+        "[java]": {
+            "editor.defaultFormatter": "redhat.java",
+            "editor.formatOnSave": true
+        }
+    }
+}

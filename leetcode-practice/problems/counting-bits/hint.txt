@@ -1,0 +1,1 @@
+How does shifting right relate an integer to a previously counted smaller one?

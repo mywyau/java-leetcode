@@ -1,0 +1,1 @@
+What information must carry across to the next pair of digits?

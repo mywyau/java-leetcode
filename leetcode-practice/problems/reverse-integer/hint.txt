@@ -1,0 +1,2 @@
+Check whether appending the next digit would exceed an integer boundary before
+doing it.

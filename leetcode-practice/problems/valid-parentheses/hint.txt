@@ -1,0 +1,2 @@
+When you see a closing bracket, which unmatched opening bracket must
+it belong to? Choose a collection that gives you that bracket first.

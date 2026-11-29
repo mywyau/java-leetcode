@@ -1,0 +1,2 @@
+The cost of a path is its highest cell. How would you extend a cheapest known
+path?

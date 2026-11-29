@@ -1,0 +1,2 @@
+Only the first differing letters impose an edge. Watch for a longer word
+before its prefix.

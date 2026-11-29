@@ -1,0 +1,125 @@
+#!/usr/bin/env bash
+set -eu
+
+cd "$(dirname "$0")"
+usage() {
+    cat <<'HELP'
+Usage: ./practice list [topic]
+       ./practice start|check|hint|retry <problem>
+
+Start creates or resumes an attempt. Retry creates a fresh one.
+HELP
+}
+
+list_problems() {
+    awk -F '\t' -v filter="${1:-}" '
+        function show(topic, difficulty, id, title) {
+            if (!index(tolower(topic), tolower(filter)) && filter != "") return
+            if (topic != previous) {
+                if (shown) print ""
+                print topic
+                previous = topic
+            }
+            printf "  %-6s  %-52s  %s\n", difficulty, id, title
+            shown++
+        }
+        NR == FNR { known[$3] = 1; show($1, $2, $3, $4); next }
+        {
+            split($0, parts, "/")
+            if (!(parts[2] in known) && (getline title < $0) > 0)
+                show("Additional problems", "", parts[2], title)
+            close($0)
+        }
+        END {
+            if (!shown) { print "No matching topic: " filter > "/dev/stderr"; exit 2 }
+        }
+    ' curriculum.tsv <(printf '%s\n' problems/*/prompt.txt)
+}
+
+case "${1:-help}" in
+    help|-h|--help) usage; exit 0 ;;
+    list)
+        if [[ $# -gt 2 ]]; then usage >&2; exit 2; fi
+        list_problems "${2:-}"
+        exit 0 ;;
+    start|retry|hint|check) ;;
+    *) usage >&2; exit 2 ;;
+esac
+if [[ $# != 2 || ! $2 =~ ^[a-z0-9-]+$ || ! -d problems/$2 ]]; then
+    echo "Choose a problem from ./practice list." >&2
+    exit 2
+fi
+
+command=$1
+problem=$2
+exercise="problems/$problem"
+if [[ $command == hint ]]; then
+    cat "$exercise/hint.txt"
+    exit 0
+fi
+
+number=0
+while [[ -d attempts/$problem/$((number + 1)) ]]; do
+    number=$((number + 1))
+done
+if [[ $command == check && $number == 0 ]]; then
+    echo "Run ./practice start $problem first." >&2
+    exit 1
+fi
+if [[ $command == retry || $number == 0 ]]; then
+    number=$((number + 1))
+    mkdir -p "attempts/$problem"
+    mkdir "attempts/$problem/$number"
+    cp "$exercise/Solution.java" "attempts/$problem/$number/"
+fi
+attempt="attempts/$problem/$number"
+solution="$attempt/Solution.java"
+sources=(support/PracticeChecks.java)
+if [[ -f "$exercise/model.txt" ]]; then
+    read -r model < "$exercise/model.txt"
+    node="$attempt/${model##*/}"
+    if [[ ! -f "$node" ]]; then cp "support/$model" "$node"; fi
+    sources+=("$node")
+    fixtures="support/${model%/*}/ModelChecks.java"
+    if [[ -f "$fixtures" ]]; then sources+=("$fixtures"); fi
+fi
+
+if [[ $command == check ]]; then
+    classes=$(mktemp -d)
+    trap 'rm -rf "$classes"' EXIT
+    javac --release 21 -d "$classes" "$solution" "$exercise/Checks.java" "${sources[@]}"
+    java -cp "$classes" Checks
+    echo "All local checks passed for $problem (attempt $number)."
+else
+    # Give each default-package Solution its own Java project in the repo window.
+    if [[ ! -f "$attempt/.classpath" ]]; then
+        cat > "$attempt/.classpath" <<'XML'
+<?xml version="1.0" encoding="UTF-8"?>
+<classpath>
+    <classpathentry kind="src" path="" excluding="bin/"/>
+    <classpathentry kind="con" path="org.eclipse.jdt.launching.JRE_CONTAINER"/>
+    <classpathentry kind="output" path="bin"/>
+</classpath>
+XML
+    fi
+    if [[ ! -f "$attempt/.project" ]]; then
+        cat > "$attempt/.project" <<XML
+<?xml version="1.0" encoding="UTF-8"?>
+<projectDescription>
+    <name>leetcode-$problem-$number</name>
+    <buildSpec>
+        <buildCommand><name>org.eclipse.jdt.core.javabuilder</name></buildCommand>
+    </buildSpec>
+    <natures><nature>org.eclipse.jdt.core.javanature</nature></natures>
+</projectDescription>
+XML
+    fi
+    # Adding the folder gives the running Java extension a workspace change event.
+    if [[ ${TERM_PROGRAM:-} == vscode && -n ${VSCODE_IPC_HOOK_CLI:-} ]]; then
+        if ! command -v code >/dev/null || ! code --add "$PWD/$attempt"; then
+            echo "VS Code could not add $attempt. Run 'Java: Import Java Projects into Workspace' in the repo window." >&2
+        fi
+    fi
+    cat "$exercise/prompt.txt"
+    printf '\nEdit %s\nRun ./practice check %s\n' "$solution" "$problem"
+fi

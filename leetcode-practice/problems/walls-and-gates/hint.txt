@@ -1,0 +1,1 @@
+A queue seeded with all gates expands shortest distances simultaneously.

@@ -1,0 +1,2 @@
+Process sorted queries while tracking eligible intervals by length and
+expiring old ones.

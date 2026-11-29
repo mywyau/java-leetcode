@@ -1,0 +1,6 @@
+Burst Balloons (#312)
+
+Burst balloons in any order. Each earns its value times its two surviving
+neighbors, with missing neighbors valued at one. Maximize total coins.
+
+https://leetcode.com/problems/burst-balloons/

@@ -1,0 +1,1 @@
+Slide a window of a fixed size and compare letter counts.

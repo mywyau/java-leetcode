@@ -1,0 +1,1 @@
+When a wildcard is encountered, which possible continuations must be tested?

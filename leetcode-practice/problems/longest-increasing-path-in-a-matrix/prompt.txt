@@ -1,0 +1,6 @@
+Longest Increasing Path In a Matrix (#329)
+
+Find the longest strictly increasing path using edge-adjacent cells. Measure
+length in cells.
+
+https://leetcode.com/problems/longest-increasing-path-in-a-matrix/

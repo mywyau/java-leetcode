@@ -1,0 +1,1 @@
+Does a feasible speed stay feasible as speed increases?

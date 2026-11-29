@@ -1,0 +1,1 @@
+Separate two pointers by a fixed number of steps.

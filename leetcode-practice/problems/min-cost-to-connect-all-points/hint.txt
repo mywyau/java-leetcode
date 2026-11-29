@@ -1,0 +1,1 @@
+Which cheapest edge connects the growing tree to a new point?

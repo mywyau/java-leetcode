@@ -1,0 +1,6 @@
+Min Cost to Connect All Points (#1584)
+
+Connect all points for minimum total cost using edges weighted by Manhattan
+distance.
+
+https://leetcode.com/problems/min-cost-to-connect-all-points/

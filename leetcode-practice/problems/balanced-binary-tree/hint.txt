@@ -1,0 +1,1 @@
+Can a single postorder traversal communicate both height and a failure?

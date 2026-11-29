@@ -1,0 +1,5 @@
+Subsets (#78)
+
+Return the power set of distinct integers, including the empty subset.
+
+https://leetcode.com/problems/subsets/

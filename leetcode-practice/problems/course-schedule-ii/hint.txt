@@ -1,0 +1,2 @@
+Which courses can safely enter the ordering before any further requirements
+are cleared?

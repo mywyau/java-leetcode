@@ -1,0 +1,2 @@
+For a starred atom, compare skipping the pair with consuming one matching
+character.

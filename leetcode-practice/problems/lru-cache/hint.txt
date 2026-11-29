@@ -1,0 +1,2 @@
+Combine fast lookup with a structure that can move a known entry to the newest
+end.

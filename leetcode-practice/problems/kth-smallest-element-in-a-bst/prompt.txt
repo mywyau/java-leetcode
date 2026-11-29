@@ -1,0 +1,6 @@
+Kth Smallest Element In a Bst (#230)
+
+Return the kth smallest value in a binary search tree with distinct keys,
+counting from one.
+
+https://leetcode.com/problems/kth-smallest-element-in-a-bst/

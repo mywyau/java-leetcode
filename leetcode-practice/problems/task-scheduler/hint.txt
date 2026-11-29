@@ -1,0 +1,1 @@
+The most frequent tasks create a frame. How many share the maximum frequency?

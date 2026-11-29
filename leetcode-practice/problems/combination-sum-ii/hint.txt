@@ -1,0 +1,2 @@
+After choosing a value, recurse past it. How should equal values at the same
+depth be handled?

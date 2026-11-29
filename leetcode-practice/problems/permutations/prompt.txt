@@ -1,0 +1,5 @@
+Permutations (#46)
+
+List all orderings of distinct integers.
+
+https://leetcode.com/problems/permutations/

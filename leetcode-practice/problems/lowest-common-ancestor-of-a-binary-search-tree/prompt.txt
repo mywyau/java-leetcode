@@ -1,0 +1,6 @@
+Lowest Common Ancestor of a Binary Search Tree (#235)
+
+In a binary search tree with distinct values, return the lowest node that is
+an ancestor of both given nodes. A node is its own ancestor.
+
+https://leetcode.com/problems/lowest-common-ancestor-of-a-binary-search-tree/

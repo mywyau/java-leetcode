@@ -1,0 +1,1 @@
+With one queen per row, which columns and diagonals are forbidden?

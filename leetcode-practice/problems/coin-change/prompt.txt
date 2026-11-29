@@ -1,0 +1,6 @@
+Coin Change (#322)
+
+Return the fewest coins totaling amount using unlimited copies of each
+positive denomination, or -1 if impossible.
+
+https://leetcode.com/problems/coin-change/

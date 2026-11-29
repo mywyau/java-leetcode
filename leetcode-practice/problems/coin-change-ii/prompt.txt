@@ -1,0 +1,6 @@
+Coin Change II (#518)
+
+Count distinct combinations of positive coins adding to amount with unlimited
+supply. Reordering the same coins is one combination.
+
+https://leetcode.com/problems/coin-change-ii/

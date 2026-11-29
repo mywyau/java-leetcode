@@ -1,0 +1,1 @@
+Before redirecting a link, save the path to the rest of the list.

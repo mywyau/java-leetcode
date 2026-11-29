@@ -1,0 +1,1 @@
+Compare skipping the current house with taking it after skipping its neighbor.

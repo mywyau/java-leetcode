@@ -1,0 +1,2 @@
+At a pair of consumed prefix lengths, either source might provide the next
+character.

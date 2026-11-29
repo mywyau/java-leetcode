@@ -1,0 +1,6 @@
+Min Cost Climbing Stairs (#746)
+
+Pay cost[i] to step off stair i and climb one or two places. Start on stair 0
+or 1 and reach the position past the final stair as cheaply as possible.
+
+https://leetcode.com/problems/min-cost-climbing-stairs/

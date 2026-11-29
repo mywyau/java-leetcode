@@ -1,0 +1,1 @@
+A tree needs both connectivity and freedom from cycles.

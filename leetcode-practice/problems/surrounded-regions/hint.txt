@@ -1,0 +1,1 @@
+Which cells can you mark safe starting from the border?

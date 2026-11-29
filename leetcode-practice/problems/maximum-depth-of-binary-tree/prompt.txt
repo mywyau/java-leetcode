@@ -1,0 +1,6 @@
+Maximum Depth of Binary Tree (#104)
+
+Return the longest root-to-leaf path measured in nodes. An empty tree has
+depth zero.
+
+https://leetcode.com/problems/maximum-depth-of-binary-tree/

@@ -1,0 +1,2 @@
+When a character repeats inside the current window, how far must its left edge
+move?

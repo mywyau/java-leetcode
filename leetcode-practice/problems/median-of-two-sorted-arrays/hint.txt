@@ -1,0 +1,2 @@
+Where can you split both arrays so the left half contains the smallest half of
+the values?

@@ -1,0 +1,6 @@
+K Closest Points to Origin (#973)
+
+Return the k input points nearest the origin in any order. The chosen set is
+unique.
+
+https://leetcode.com/problems/k-closest-points-to-origin/

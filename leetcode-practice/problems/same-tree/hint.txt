@@ -1,0 +1,1 @@
+Handle the cases of zero, one, or two nonempty roots first.

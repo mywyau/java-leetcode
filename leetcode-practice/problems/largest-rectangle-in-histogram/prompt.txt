@@ -1,0 +1,6 @@
+Largest Rectangle In Histogram (#84)
+
+Find the greatest rectangular area lying under adjacent unit-width histogram
+bars.
+
+https://leetcode.com/problems/largest-rectangle-in-histogram/

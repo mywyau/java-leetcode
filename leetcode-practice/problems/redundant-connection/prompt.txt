@@ -1,0 +1,6 @@
+Redundant Connection (#684)
+
+A tree on labels 1 through n gained one extra undirected edge. Return the last
+input edge whose removal restores a tree.
+
+https://leetcode.com/problems/redundant-connection/

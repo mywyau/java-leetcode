@@ -1,0 +1,1 @@
+Mark a cell during the current path and restore it when backtracking.

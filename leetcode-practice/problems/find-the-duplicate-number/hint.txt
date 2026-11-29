@@ -1,0 +1,1 @@
+Treat each value as the next index. Where do two paths first converge?

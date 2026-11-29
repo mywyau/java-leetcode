@@ -1,0 +1,5 @@
+Word Break (#139)
+
+Decide whether s can be split into dictionary words. Words may be reused.
+
+https://leetcode.com/problems/word-break/

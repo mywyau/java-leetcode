@@ -1,0 +1,1 @@
+Keep enough history to recover the previous minimum after a pop.

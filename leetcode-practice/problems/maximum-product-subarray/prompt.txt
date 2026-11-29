@@ -1,0 +1,5 @@
+Maximum Product Subarray (#152)
+
+Find the largest product of a nonempty contiguous subarray.
+
+https://leetcode.com/problems/maximum-product-subarray/

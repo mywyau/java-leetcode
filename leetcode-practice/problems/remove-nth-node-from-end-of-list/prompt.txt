@@ -1,0 +1,6 @@
+Remove Nth Node From End of List (#19)
+
+Remove the nth node counted from the end and return the resulting head. n is
+valid.
+
+https://leetcode.com/problems/remove-nth-node-from-end-of-list/

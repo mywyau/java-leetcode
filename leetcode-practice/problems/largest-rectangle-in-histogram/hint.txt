@@ -1,0 +1,1 @@
+For each height, when do you learn its right boundary?

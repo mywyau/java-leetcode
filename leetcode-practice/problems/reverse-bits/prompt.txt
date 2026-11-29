@@ -1,0 +1,5 @@
+Reverse Bits (#190)
+
+Reverse all 32 bits of n and return the resulting int bit pattern.
+
+https://leetcode.com/problems/reverse-bits/

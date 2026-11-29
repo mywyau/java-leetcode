@@ -1,0 +1,6 @@
+Cheapest Flights Within K Stops (#787)
+
+Find the minimum cost from src to dst using at most k intermediate stops, or
+-1. Edges give origin, destination, and price.
+
+https://leetcode.com/problems/cheapest-flights-within-k-stops/

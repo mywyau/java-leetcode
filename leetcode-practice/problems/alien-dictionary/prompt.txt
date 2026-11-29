@@ -1,0 +1,7 @@
+Alien Dictionary (#269)
+
+Infer any valid character order from words sorted in an unknown alphabet.
+Include each appearing letter once. Return empty if their order is
+inconsistent.
+
+https://leetcode.com/problems/alien-dictionary/

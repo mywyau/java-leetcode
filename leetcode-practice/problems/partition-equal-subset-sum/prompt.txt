@@ -1,0 +1,6 @@
+Partition Equal Subset Sum (#416)
+
+Decide whether positive integers can be split into two subsets with equal
+totals.
+
+https://leetcode.com/problems/partition-equal-subset-sum/

@@ -1,0 +1,6 @@
+Longest Substring Without Repeating Characters (#3)
+
+Return the length of the longest contiguous substring with no repeated
+character.
+
+https://leetcode.com/problems/longest-substring-without-repeating-characters/

@@ -1,0 +1,1 @@
+Can you rank distances without computing square roots?

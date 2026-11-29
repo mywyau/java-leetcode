@@ -1,0 +1,6 @@
+3Sum (#15)
+
+Return each distinct triplet of values summing to zero, using three different
+indices.
+
+https://leetcode.com/problems/3sum/

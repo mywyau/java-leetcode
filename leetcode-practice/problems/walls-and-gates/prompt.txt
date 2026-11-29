@@ -1,0 +1,6 @@
+Walls And Gates (#286)
+
+Fill each empty room (Integer.MAX_VALUE) with its shortest four-direction
+distance to a gate (0). Walls are -1 and unreachable rooms stay empty.
+
+https://leetcode.com/problems/walls-and-gates/

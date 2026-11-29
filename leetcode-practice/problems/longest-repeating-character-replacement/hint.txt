@@ -1,0 +1,1 @@
+Compare the window length with the count of its most common letter.

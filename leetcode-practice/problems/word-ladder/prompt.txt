@@ -1,0 +1,7 @@
+Word Ladder (#127)
+
+Find the shortest sequence length from beginWord to endWord changing one
+letter per step. Each new word must be in the dictionary. Return zero if
+impossible.
+
+https://leetcode.com/problems/word-ladder/

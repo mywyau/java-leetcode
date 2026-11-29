@@ -1,0 +1,6 @@
+Search a 2D Matrix (#74)
+
+Search a rectangular matrix whose rows together form one strictly increasing
+sequence, in logarithmic time.
+
+https://leetcode.com/problems/search-a-2d-matrix/

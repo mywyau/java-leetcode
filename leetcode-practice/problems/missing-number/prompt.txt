@@ -1,0 +1,6 @@
+Missing Number (#268)
+
+An array of n distinct numbers comes from 0 through n inclusive. Find the
+missing number.
+
+https://leetcode.com/problems/missing-number/

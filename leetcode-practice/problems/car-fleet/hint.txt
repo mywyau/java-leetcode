@@ -1,0 +1,1 @@
+Consider arrival times from nearest to farthest from the target.

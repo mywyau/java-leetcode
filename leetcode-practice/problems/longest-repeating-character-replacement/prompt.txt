@@ -1,0 +1,6 @@
+Longest Repeating Character Replacement (#424)
+
+In an uppercase string, find the longest substring that can become one
+repeated letter with at most k replacements.
+
+https://leetcode.com/problems/longest-repeating-character-replacement/

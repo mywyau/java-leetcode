@@ -1,0 +1,2 @@
+For each number, which value would complete the pair? Think about how
+to find the index of that value among entries you have already visited.

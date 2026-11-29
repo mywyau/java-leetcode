@@ -1,0 +1,6 @@
+Koko Eating Bananas (#875)
+
+Find the smallest whole-number eating speed that finishes all piles within h
+hours. Each hour is spent on just one pile.
+
+https://leetcode.com/problems/koko-eating-bananas/

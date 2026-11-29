@@ -1,0 +1,6 @@
+Network Delay Time (#743)
+
+From node k, send a signal along directed edges [from,to,time] with
+nonnegative weights. Return the time all n nodes are reached, or -1.
+
+https://leetcode.com/problems/network-delay-time/

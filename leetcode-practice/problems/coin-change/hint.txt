@@ -1,0 +1,1 @@
+For each total, try every denomination as the last coin.

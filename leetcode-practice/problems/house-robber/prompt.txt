@@ -1,0 +1,5 @@
+House Robber (#198)
+
+Choose nonadjacent houses in a row to maximize the total money collected.
+
+https://leetcode.com/problems/house-robber/

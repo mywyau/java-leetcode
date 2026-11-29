@@ -1,0 +1,2 @@
+An early lexical choice may lead to a dead end. When can you safely append an
+airport to the final route?

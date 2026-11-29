@@ -1,0 +1,1 @@
+Track a range of possible unmatched opening counts as you scan.

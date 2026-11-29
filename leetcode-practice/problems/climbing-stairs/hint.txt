@@ -1,0 +1,1 @@
+Classify paths by their final step.

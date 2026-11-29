@@ -1,0 +1,2 @@
+Propagate the carry from the right and consider whether it survives past the
+first digit.

@@ -1,0 +1,1 @@
+In what traversal do values from a search tree appear sorted?

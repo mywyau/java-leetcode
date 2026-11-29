@@ -1,0 +1,2 @@
+Which loop order lets you finish with one denomination before considering the
+next?

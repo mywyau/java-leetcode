@@ -1,0 +1,6 @@
+Valid Anagram (#242)
+
+Decide whether two lowercase strings contain the same letters with the same
+multiplicities.
+
+https://leetcode.com/problems/valid-anagram/

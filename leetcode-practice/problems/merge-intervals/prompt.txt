@@ -1,0 +1,6 @@
+Merge Intervals (#56)
+
+Merge overlapping closed intervals. Return all resulting ranges; touching
+endpoints overlap.
+
+https://leetcode.com/problems/merge-intervals/

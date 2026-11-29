@@ -1,0 +1,6 @@
+Word Search (#79)
+
+Decide whether a word can follow adjacent horizontal or vertical cells without
+revisiting a cell.
+
+https://leetcode.com/problems/word-search/

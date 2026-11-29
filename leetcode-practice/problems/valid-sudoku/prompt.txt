@@ -1,0 +1,6 @@
+Valid Sudoku (#36)
+
+Check a partially filled 9 by 9 Sudoku board for repeated digits in a row,
+column, or 3 by 3 box. Dots are empty.
+
+https://leetcode.com/problems/valid-sudoku/

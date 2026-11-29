@@ -1,0 +1,2 @@
+How far must the current partition extend to include every occurrence of its
+letters?

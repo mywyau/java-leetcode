@@ -1,0 +1,6 @@
+Multiply Strings (#43)
+
+Multiply two nonnegative decimal strings and return the product in decimal.
+Use digit arithmetic without parsing the entire strings into numeric types.
+
+https://leetcode.com/problems/multiply-strings/

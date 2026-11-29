@@ -1,0 +1,6 @@
+Search In Rotated Sorted Array (#33)
+
+Return the target index in a rotated strictly ascending array, or -1. Use
+logarithmic time.
+
+https://leetcode.com/problems/search-in-rotated-sorted-array/

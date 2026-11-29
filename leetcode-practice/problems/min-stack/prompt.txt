@@ -1,0 +1,6 @@
+Min Stack (#155)
+
+Build a stack with push, pop, top, and minimum lookup, each in constant time.
+Queries and pops use a nonempty stack.
+
+https://leetcode.com/problems/min-stack/

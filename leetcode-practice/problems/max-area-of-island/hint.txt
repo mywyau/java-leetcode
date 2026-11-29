@@ -1,0 +1,1 @@
+Accumulate an area while visiting each connected component.

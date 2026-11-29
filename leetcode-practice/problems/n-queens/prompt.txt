@@ -1,0 +1,6 @@
+N Queens (#51)
+
+Return all n by n boards with n queens such that no queens attack. Use Q for
+queens and dots for empty squares.
+
+https://leetcode.com/problems/n-queens/

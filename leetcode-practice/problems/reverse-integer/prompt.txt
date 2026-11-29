@@ -1,0 +1,6 @@
+Reverse Integer (#7)
+
+Reverse the decimal digits of a signed 32-bit integer and return zero on
+overflow. Work within signed 32-bit arithmetic.
+
+https://leetcode.com/problems/reverse-integer/

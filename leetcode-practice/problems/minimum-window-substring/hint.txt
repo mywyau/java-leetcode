@@ -1,0 +1,1 @@
+Track which counts are satisfied and shrink only while coverage holds.

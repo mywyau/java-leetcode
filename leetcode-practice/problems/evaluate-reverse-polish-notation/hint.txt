@@ -1,0 +1,1 @@
+When an operator arrives, pay attention to the order of its two operands.

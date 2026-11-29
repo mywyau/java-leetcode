@@ -1,0 +1,1 @@
+Use a start index to keep reordered copies of a combination out.

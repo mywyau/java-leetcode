@@ -1,0 +1,2 @@
+Record a copy before visiting neighbors so cycles cannot restart the
+recursion.

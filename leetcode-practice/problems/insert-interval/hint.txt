@@ -1,0 +1,1 @@
+Separate intervals before, overlapping, and after the inserted range.

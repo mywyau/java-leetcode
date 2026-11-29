@@ -1,0 +1,10 @@
+Valid Parentheses (#20)
+
+Given a nonempty string containing only ()[]{}, decide whether every
+opening bracket has a matching closing bracket in the correct order.
+
+Examples: "([]){}" → true, "([)]" → false
+Before coding, explain what makes the second string invalid even though
+the counts of opening and closing brackets match.
+
+https://leetcode.com/problems/valid-parentheses/

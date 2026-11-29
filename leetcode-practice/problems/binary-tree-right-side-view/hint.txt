@@ -1,0 +1,1 @@
+A deeper level may be visible beneath a short right subtree.

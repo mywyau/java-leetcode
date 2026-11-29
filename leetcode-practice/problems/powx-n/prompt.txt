@@ -1,0 +1,6 @@
+Pow(x, n) (#50)
+
+Compute x raised to any signed 32-bit exponent in logarithmic time. Negative
+exponents use the reciprocal.
+
+https://leetcode.com/problems/powx-n/

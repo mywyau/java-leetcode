@@ -1,0 +1,56 @@
+Valid Anagram (#242) — counting letters with a HashMap
+
+Two strings are anagrams when each letter appears the same number of times
+in both. The letters can appear in any order.
+
+What does counts represent?
+
+The keys are letters from s. Each value tells you how many copies of that
+letter you still need to match. If the strings have different lengths,
+at least one character would be left over, so return false immediately.
+
+First loop — count the letters in s
+
+    for (char c : s.toCharArray()) {
+        counts.merge(c, 1, Integer::sum);
+    }
+
+Read the loop as “for each character c in s.” If c is new, merge stores 1.
+If c already has a count, Integer::sum adds the old count and 1. For this
+map, you could write the same update in two steps:
+
+    int previousCount = counts.getOrDefault(c, 0);
+    counts.put(c, previousCount + 1);
+
+For s = "aab", the map goes from {} to {a=1}, then {a=2}, then {a=2, b=1}.
+
+Second loop — match each letter in t
+
+    Integer count = counts.get(c);
+
+If count is null, there is no copy of c left to match. The letter might
+never have appeared in s, or an earlier character in t used its last copy.
+Return false. Using Integer here lets you check for that missing value.
+
+If count is 1, counts.remove(c) uses the last copy and removes its entry.
+If count is greater than 1, counts.put(c, count - 1) uses one copy and
+records how many remain.
+
+Trace it with s = "aab" and t = "aba"
+
+    Before reading t       { a=2, b=1}
+    Read a                 { a=1, b=1}    One a remains.
+    Read b                 { a=1}         The only b is used.
+    Read a                 {}            The last a is used.
+
+At the end, counts.isEmpty() returns true because every copy was matched.
+
+Now try t = "abb" with the same s. After reading "ab", the map is {a=1}.
+The final b has no entry, so the method returns false. Equal lengths alone
+cannot detect that extra b or the missing a.
+
+Running time
+
+For strings of length n, the two loops do n iterations each. HashMap
+lookups and updates take constant time on average, so the expected
+running time is O(n).

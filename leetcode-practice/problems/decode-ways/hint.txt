@@ -1,0 +1,1 @@
+At each position, test whether the last one or two digits form a valid code.
