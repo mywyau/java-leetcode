@@ -1,0 +1,7 @@
+Detect repeats with a HashSet
+
+Scan an array of nonempty words from left to right. Return the first word you
+encounter for a second time. Return the empty string if all words are
+distinct. Use a HashSet and compare words case-sensitively.
+
+firstRepeat(["red", "blue", "blue", "red"]) returns "blue".

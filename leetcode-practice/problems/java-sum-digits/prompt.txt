@@ -1,0 +1,6 @@
+Use a while loop
+
+Return the sum of the decimal digits of a nonnegative int. Use a while loop
+and integer arithmetic. For zero, return zero.
+
+sumDigits(4027) returns 13 because 4 + 0 + 2 + 7 is 13.

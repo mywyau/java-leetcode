@@ -1,0 +1,2 @@
+Declare an int field inside the class. Assign it in the constructor and update
+the same field in add. Each instance needs its own field.

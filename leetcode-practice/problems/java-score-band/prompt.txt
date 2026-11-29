@@ -1,0 +1,6 @@
+Classify a score
+
+Given an integer score from 0 through 100, return "pass" for 70 or higher,
+"retry" for 50 through 69, and "review" below 50. Use if, else if, and else.
+
+band(69) returns "retry". band(70) returns "pass".

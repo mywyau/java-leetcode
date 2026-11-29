@@ -1,0 +1,2 @@
+Set.add(word) returns a boolean. What does false tell you about the current
+word?

@@ -1,0 +1,8 @@
+Build a counter object
+
+Implement Counter(int start), void add(int change), and int value(). A counter
+starts at the given value. Each call to add changes that object's stored
+value. Two counters must keep independent totals.
+
+After Counter counter = new Counter(4) and counter.add(-2), counter.value()
+returns 2.

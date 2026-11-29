@@ -114,6 +114,11 @@ XML
 </projectDescription>
 XML
     fi
+    # VS Code reads folder-level settings from each added workspace root.
+    if [[ ! -e "$attempt/.vscode/settings.json" ]]; then
+        mkdir -p "$attempt/.vscode"
+        cp support/vscode/settings.json "$attempt/.vscode/settings.json"
+    fi
     # Adding the folder gives the running Java extension a workspace change event.
     if [[ ${TERM_PROGRAM:-} == vscode && -n ${VSCODE_IPC_HOOK_CLI:-} ]]; then
         if ! command -v code >/dev/null || ! code --add "$PWD/$attempt"; then

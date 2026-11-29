@@ -1,0 +1,7 @@
+Follow linked-list nodes
+
+Return the values of a singly linked list from head to tail. An empty list has
+a null head. Traverse the list without changing any links. The runner supplies
+ListNode with int val and ListNode next.
+
+For 4 -> 7 -> 4 -> null, return [4, 7, 4].

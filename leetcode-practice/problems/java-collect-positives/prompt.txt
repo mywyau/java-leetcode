@@ -1,0 +1,6 @@
+Collect values in an ArrayList
+
+Build and return an ArrayList containing just the positive integers from
+values. Preserve their input order and keep repeats. Zero is not positive.
+
+positives([3, 0, -2, 3, 1]) returns [3, 3, 1].

@@ -1,0 +1,8 @@
+Undo edits with a stack
+
+Process commands from left to right using a Deque as a stack. A single
+lowercase letter appends that letter. The command "undo" removes the most
+recently appended letter that is still present. Ignore undo on an empty stack.
+Return the surviving letters in the order they were appended.
+
+applyEdits(["a", "b", "undo", "c"]) returns "ac".

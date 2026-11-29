@@ -1,0 +1,2 @@
+An ArrayDeque<String> can be used as a Queue<String>. offer adds at the back.
+poll removes the front and returns null if the queue is empty.

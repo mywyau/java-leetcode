@@ -1,0 +1,7 @@
+Find an array index
+
+Use an indexed for loop to find the first negative integer in an array. Return
+its zero-based index. Return -1 if every value is nonnegative or the array is
+empty.
+
+firstNegative([8, 0, -5, -2]) returns 2.

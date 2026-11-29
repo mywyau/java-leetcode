@@ -1,0 +1,14 @@
+class Checks extends PracticeChecks {
+    public static void main(String[] args) {
+        Counter first = new Counter(4);
+        Counter second = new Counter(-1);
+        expect(4, first.value());
+        first.add(-2);
+        first.add(5);
+        expect(7, first.value());
+        expect(-1, second.value());
+        second.add(1);
+        expect(0, second.value());
+        expect(7, first.value());
+    }
+}

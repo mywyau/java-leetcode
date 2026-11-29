@@ -148,3 +148,16 @@ Bit Manipulation	Easy	reverse-bits	Reverse Bits
 Bit Manipulation	Easy	missing-number	Missing Number
 Bit Manipulation	Medium	sum-of-two-integers	Sum of Two Integers
 Bit Manipulation	Medium	reverse-integer	Reverse Integer
+Java Syntax	Easy	java-score-band	Classify a score
+Java Syntax	Easy	java-first-negative	Find an array index
+Java Syntax	Easy	java-count-character	Count one character
+Java Syntax	Easy	java-sum-digits	Use a while loop
+Java Syntax	Easy	java-matching-words	Compare two strings
+Java Syntax	Easy	java-counter-object	Build a counter object
+Java Data Structures	Easy	java-collect-positives	Collect values in an ArrayList
+Java Data Structures	Easy	java-first-repeat	Detect repeats with a HashSet
+Java Data Structures	Easy	java-character-counts	Count letters with Map.merge
+Java Data Structures	Easy	java-undo-stack	Undo edits with a stack
+Java Data Structures	Easy	java-serve-queue	Serve a queue in arrival order
+Java Data Structures	Easy	java-read-linked-list	Follow linked-list nodes
+Java Data Structures	Easy	java-smallest-values	Poll a priority queue

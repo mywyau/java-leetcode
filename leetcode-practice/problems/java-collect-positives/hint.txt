@@ -1,0 +1,2 @@
+Declare the result as List<Integer> and create it with new ArrayList<>(). Use
+add when the current value belongs in the result.

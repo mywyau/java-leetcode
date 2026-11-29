@@ -1,0 +1,2 @@
+Test the highest threshold first. Once that branch returns, what do you know
+about the score in the next branch?

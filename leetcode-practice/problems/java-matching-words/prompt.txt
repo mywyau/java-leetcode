@@ -1,0 +1,7 @@
+Compare two strings
+
+Return true if the two non-null strings contain exactly the same characters.
+Case and whitespace matter. Practise calling an instance method on a String.
+
+sameWord("map", "Map") returns false. Two separately constructed strings
+containing "map" should return true.

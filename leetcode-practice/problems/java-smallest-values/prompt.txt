@@ -1,0 +1,7 @@
+Poll a priority queue
+
+Use a PriorityQueue<Integer> to return the k smallest entries in ascending
+order. Keep repeated values. If k exceeds the array length, return every entry
+in ascending order. k is nonnegative.
+
+smallest([5, -1, 3, -1], 3) returns [-1, -1, 3].

@@ -1,0 +1,2 @@
+number % 10 gives the last digit. What does integer division by 10 do to the
+remaining digits?

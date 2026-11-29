@@ -1,0 +1,2 @@
+Start a local cursor at head. While the cursor is non-null, read cursor.val
+and move the cursor to cursor.next.

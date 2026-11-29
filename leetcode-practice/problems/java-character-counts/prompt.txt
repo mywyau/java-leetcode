@@ -1,0 +1,8 @@
+Count letters with Map.merge
+
+Return a map from each character in text to its number of occurrences. The
+input contains only English letters. Treat uppercase and lowercase as
+distinct. Practise using a HashMap, an enhanced for loop, and merge.
+
+frequencies("aabA") returns {'a'=2, 'b'=1, 'A'=1}. An empty string returns an
+empty map.

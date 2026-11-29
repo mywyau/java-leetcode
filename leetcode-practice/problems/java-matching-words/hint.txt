@@ -1,0 +1,2 @@
+With two String variables, == compares object references. Which String method
+compares their contents?

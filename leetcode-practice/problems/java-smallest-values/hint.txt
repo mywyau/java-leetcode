@@ -1,0 +1,3 @@
+A PriorityQueue of integers exposes its smallest entry at the head. Repeated
+poll calls retrieve entries in priority order. Iterating over the queue has no
+such guarantee.

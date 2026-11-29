@@ -1,0 +1,7 @@
+Count one character
+
+Use an enhanced for loop over text.toCharArray() to count occurrences of
+target. Count uppercase and lowercase separately. An empty string has zero
+matches.
+
+countCharacter("banana", 'a') returns 3. countCharacter("Aa", 'A') returns 1.

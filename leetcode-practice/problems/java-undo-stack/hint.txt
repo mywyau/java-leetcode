@@ -1,0 +1,2 @@
+Try an ArrayDeque<Character>. addLast and removeLast use the same end. An
+enhanced for loop then reads the remaining letters from oldest to newest.

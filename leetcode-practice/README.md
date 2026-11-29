@@ -16,7 +16,19 @@ After Two Sum, try `contains-duplicate`, then `valid-anagram`, then `group-anagr
 
 For list, tree and graph problems, the runner puts the judge's node type next to your solution. Design exercises such as `lru-cache` put the requested class in `Solution.java`. Submit the contents of that file on LeetCode. Local checks also work offline for Premium problems.
 
-In VS Code, open [java-leetcode.code-workspace](../java-leetcode.code-workspace) and run `start` or `retry` in the repo window's integrated terminal. The runner uses `code --add` to add the numbered attempt as a folder in the active window. The Java extension can then import it for formatting, navigation, and documentation. Each added folder appears in Explorer and is recorded in the current workspace. If you started in another terminal, rerun `start` in the repo window's terminal to register the same attempt.
+In VS Code, open the `java-leetcode` folder or [java-leetcode.code-workspace](../java-leetcode.code-workspace). From `leetcode-practice/` in that window's integrated terminal, run `./practice start <problem>` to create or resume an attempt. The runner configures Java format-on-save for attempts that do not already have their own VS Code settings. The runner uses `code --add` to add the numbered attempt as a folder in the active window. The Java extension can then import it for formatting, navigation, and documentation. Each added folder appears in Explorer and is recorded in the current workspace. If you started in another terminal, rerun `start` in the repo window's terminal to register the same attempt.
+
+## Java fundamentals
+
+The runner also includes 13 Java drills. Each prompt gives a concrete example, each hint explains the relevant syntax, and the local checks exercise the result. Use the same `start`, `hint`, `check`, and `retry` commands as the interview track.
+
+```bash
+./practice list "Java Syntax"
+./practice list "Java Data Structures"
+./practice start java-count-character
+```
+
+For Valid Anagram, try `java-count-character` first to practise the enhanced for loop. Then try `java-character-counts` to count every letter with a HashMap and `Integer::sum`. The other drills cover conditions, indexing, while loops, string equality, constructors, lists, sets, stacks, queues, linked nodes, and priority queues. Java collection types such as `ArrayList` and `HashMap` live in `java.util`; import the types you use at the top of your attempt.
 
 ## One practice session
 

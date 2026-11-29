@@ -1,0 +1,2 @@
+Read for (char c : text.toCharArray()) as “for each character c in text.” Use
+== to compare two char values and increment a counter on a match.
