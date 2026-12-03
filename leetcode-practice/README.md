@@ -12,11 +12,42 @@ cd leetcode-practice
 
 The runner prints the problem and the path to your own `Solution.java`. Running the same command tomorrow resumes that attempt.
 
+See [List questions by topic](#list-questions-by-topic) for a command for every topic.
+
 After Two Sum, try `contains-duplicate`, then `valid-anagram`, then `group-anagrams`. For the last two, ask yourself how you could reuse a character count to group a whole collection of words. Run `./practice list` for the full track or `./practice list window` for the sliding-window problems. Each listing shows difficulty and the ID to pass to the runner.
 
 For list, tree and graph problems, the runner puts the judge's node type next to your solution. Design exercises such as `lru-cache` put the requested class in `Solution.java`. Submit the contents of that file on LeetCode. Local checks also work offline for Premium problems.
 
-In VS Code, open the `java-leetcode` folder or [java-leetcode.code-workspace](../java-leetcode.code-workspace). From `leetcode-practice/` in that window's integrated terminal, run `./practice start <problem>` to create or resume an attempt. The runner configures Java format-on-save for attempts that do not already have their own VS Code settings. The runner uses `code --add` to add the numbered attempt as a folder in the active window. The Java extension can then import it for formatting, navigation, and documentation. Each added folder appears in Explorer and is recorded in the current workspace. If you started in another terminal, rerun `start` in the repo window's terminal to register the same attempt.
+Run `start` or `retry` in the integrated terminal of your repository window. The runner uses the `code` command to add the numbered attempt as a project folder and open its `Solution.java` in a tab in that same window. Each attempt has its own Java classpath, so the Java extension can resolve the correct `Solution` and any local node types. Once the project finishes importing, type a dot after an object to see its methods. Saving with **Cmd+S** or **Ctrl+S** formats the file and organises imports.
+
+From an external terminal, the runner targets the last active VS Code window. If the `code` command is unavailable, choose **File > Add Folder to Workspace** in your repository window, select the printed attempt folder, and open its `Solution.java`.
+
+## List questions by topic
+
+From `leetcode-practice/`, run `./practice list` for all questions, or choose a topic command below.
+
+```bash
+./practice list "Arrays & Hashing"
+./practice list "Two Pointers"
+./practice list "Sliding Window"
+./practice list "Stack"
+./practice list "Binary Search"
+./practice list "Linked List"
+./practice list "Trees"
+./practice list "Tries"
+./practice list "Heap / Priority Queue"
+./practice list "Backtracking"
+./practice list "Graphs"
+./practice list "Advanced Graphs"
+./practice list "1-D Dynamic Programming"
+./practice list "2-D Dynamic Programming"
+./practice list "Greedy"
+./practice list "Intervals"
+./practice list "Math & Geometry"
+./practice list "Bit Manipulation"
+./practice list "Java Syntax"
+./practice list "Java Data Structures"
+```
 
 ## Java fundamentals
 

@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 set -eu
 
-cd "$(dirname "$0")"
+cd -P "$(dirname "$0")"
 usage() {
     cat <<'HELP'
 Usage: ./practice list [topic]
@@ -91,7 +91,7 @@ if [[ $command == check ]]; then
     java -cp "$classes" Checks
     echo "All local checks passed for $problem (attempt $number)."
 else
-    # Give each default-package Solution its own Java project in the repo window.
+    # Each attempt has its own default-package Solution and Java classpath.
     if [[ ! -f "$attempt/.classpath" ]]; then
         cat > "$attempt/.classpath" <<'XML'
 <?xml version="1.0" encoding="UTF-8"?>
@@ -114,17 +114,16 @@ XML
 </projectDescription>
 XML
     fi
-    # VS Code reads folder-level settings from each added workspace root.
     if [[ ! -e "$attempt/.vscode/settings.json" ]]; then
         mkdir -p "$attempt/.vscode"
         cp support/vscode/settings.json "$attempt/.vscode/settings.json"
     fi
-    # Adding the folder gives the running Java extension a workspace change event.
-    if [[ ${TERM_PROGRAM:-} == vscode && -n ${VSCODE_IPC_HOOK_CLI:-} ]]; then
-        if ! command -v code >/dev/null || ! code --add "$PWD/$attempt"; then
-            echo "VS Code could not add $attempt. Run 'Java: Import Java Projects into Workspace' in the repo window." >&2
-        fi
-    fi
     cat "$exercise/prompt.txt"
     printf '\nEdit %s\nRun ./practice check %s\n' "$solution" "$problem"
+    if [[ -t 1 || ${TERM_PROGRAM:-} == vscode ]] && command -v code >/dev/null; then
+        if code --reuse-window --add "$PWD/$attempt" && code --reuse-window "$PWD/$solution"; then
+            exit 0
+        fi
+    fi
+    printf 'In your current VS Code window, use File > Add Folder to Workspace for %s, then open Solution.java.\n' "$PWD/$attempt"
 fi
