@@ -1,0 +1,6 @@
+Find the positions of serve events
+
+Use an indexed for loop to return the zero-based positions of all "serve"
+events in arrival order. Return an empty list if there are none.
+
+servePositions(["Jo", "serve", "serve", "Li"]) returns [1, 2].

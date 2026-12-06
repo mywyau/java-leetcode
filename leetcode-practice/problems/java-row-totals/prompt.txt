@@ -1,0 +1,6 @@
+Nest loops to total each row
+
+Use nested loops to return one sum per row. Rows can have different lengths.
+An empty row contributes zero and keeps its place in the result.
+
+rowTotals([[2, 3], [], [4, -1, 5]]) returns [5, 0, 8].

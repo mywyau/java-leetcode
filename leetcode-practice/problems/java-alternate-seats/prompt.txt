@@ -1,0 +1,6 @@
+Visit every other seat
+
+Add the points at indices 0, 2, 4 and so on. Use a for loop that moves
+forward two positions at a time. Return zero for an empty array.
+
+sumAlternateSeats([3, 9, 4, 8, 5]) returns 12 because 3 + 4 + 5 is 12.

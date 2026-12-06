@@ -1,0 +1,9 @@
+In this example, continue skips one number and break ends the loop:
+
+    for (int n : new int[]{1, -2, 3, 0, 4}) {
+        if (n < 0) continue;
+        if (n == 0) break;
+        System.out.println(n);
+    }
+
+It prints 1 and 3. Match the two control statements to the two commands.

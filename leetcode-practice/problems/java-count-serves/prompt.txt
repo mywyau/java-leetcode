@@ -1,0 +1,7 @@
+Count serve events
+
+Use a for-each loop to count how many times the word "serve" appears. Each
+element is a name or "serve". Count every serve event, even if the queue
+would be empty. An empty array has a count of zero.
+
+countServes(["Jo", "serve", "serve", "Li"]) returns 2.

@@ -1,0 +1,7 @@
+Skip an event or stop the loop
+
+Collect the names that arrive before the first "close". Use continue to
+skip each "serve" event and break when you see "close". All other strings
+are customer names. Keep repeated names in arrival order.
+
+arrivingNames(["Jo", "serve", "Li", "close", "Sam"]) returns ["Jo", "Li"].

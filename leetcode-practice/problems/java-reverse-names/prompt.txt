@@ -1,0 +1,6 @@
+Read names backwards
+
+Use a backwards for loop to collect names from last to first in a new list.
+Keep every occurrence, including repeated names.
+
+reverseNames(["Jo", "Li", "Sam"]) returns ["Sam", "Li", "Jo"].

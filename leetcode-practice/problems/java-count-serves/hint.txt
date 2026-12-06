@@ -1,0 +1,9 @@
+Read "for (String event : events)" as "for each event in events".
+Here is a loop that prints every event:
+
+    for (String event : events) {
+        System.out.println(event);
+    }
+
+Keep a counter outside the loop. Which events should increase it?
+Use "serve".equals(event) to compare the text.

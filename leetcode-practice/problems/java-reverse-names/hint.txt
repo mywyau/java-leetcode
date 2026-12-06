@@ -1,0 +1,8 @@
+This countdown prints 2, 1, 0:
+
+    for (int i = 2; i >= 0; i--) {
+        System.out.println(i);
+    }
+
+An array of three names has the same valid indices. How would you choose
+the starting index for any array length, including zero?

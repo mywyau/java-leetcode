@@ -1,0 +1,10 @@
+A while loop checks its condition before each pass:
+
+    int n = 3;
+    while (n > 1) {
+        System.out.println(n);
+        n--;
+    }
+
+This prints 3 and 2. In the exercise, each pass halves the number.
+How many times should the loop run when the input is already 1?

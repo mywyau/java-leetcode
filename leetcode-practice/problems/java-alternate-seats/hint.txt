@@ -1,0 +1,8 @@
+The update in a for loop controls its step size.
+This example starts at 1 and visits the odd indices:
+
+    for (int i = 1; i < points.length; i += 2) {
+        System.out.println(points[i]);
+    }
+
+Which starting index visits the other seats?

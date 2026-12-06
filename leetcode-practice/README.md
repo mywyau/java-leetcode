@@ -47,11 +47,12 @@ From `leetcode-practice/`, run `./practice list` for all questions, or choose a 
 ./practice list "Bit Manipulation"
 ./practice list "Java Syntax"
 ./practice list "Java Data Structures"
+./practice list "Java Loops"
 ```
 
 ## Java fundamentals
 
-The runner also includes 13 Java drills. Each prompt gives a concrete example, each hint explains the relevant syntax, and the local checks exercise the result. Use the same `start`, `hint`, `check`, and `retry` commands as the interview track.
+The runner also includes 21 Java drills. Each prompt gives a concrete example, each hint explains the relevant syntax, and the local checks exercise the result. Use the same `start`, `hint`, `check`, and `retry` commands as the interview track.
 
 ```bash
 ./practice list "Java Syntax"
@@ -60,6 +61,12 @@ The runner also includes 13 Java drills. Each prompt gives a concrete example, e
 ```
 
 For Valid Anagram, try `java-count-character` first to practise the enhanced for loop. Then try `java-character-counts` to count every letter with a HashMap and `Integer::sum`. The other drills cover conditions, indexing, while loops, string equality, constructors, lists, sets, stacks, queues, linked nodes, and priority queues. Java collection types such as `ArrayList` and `HashMap` live in `java.util`; import the types you use at the top of your attempt.
+
+### Practise Java loops
+
+Start with `./practice start java-count-serves`. The first two drills use the same queue events. In the first, a for-each loop reads each event and counts the serves. In the second, an indexed loop records where each serve occurred. For `["Jo", "serve", "serve", "Li"]` the count is `2` and the positions are `[1, 2]`.
+
+Run `./practice list "Java Loops"` for the full sequence. The later drills cover counting backwards, stepping by two, nesting loops, skipping or stopping early, and choosing between `while` and `do-while`. Each hint includes a short Java example to trace before writing your own loop.
 
 ## One practice session
 

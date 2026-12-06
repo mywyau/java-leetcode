@@ -1,0 +1,8 @@
+An index tells you where you are. events[i] tells you what is there.
+
+    for (int i = 0; i < events.length; i++) {
+        System.out.println(i + " " + events[i]);
+    }
+
+On ["Jo", "serve"], this prints "0 Jo" and then "1 serve".
+Create an ArrayList<Integer> before the loop. Which index belongs in it?

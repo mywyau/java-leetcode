@@ -1,0 +1,10 @@
+A do-while loop checks its condition after each pass:
+
+    int n = 0;
+    do {
+        System.out.println(n);
+        n--;
+    } while (n > 0);
+
+This prints 0 once. In the exercise, count one digit per pass and use
+division by 10 to remove it. When have you counted the final digit?

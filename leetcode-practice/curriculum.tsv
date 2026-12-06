@@ -161,3 +161,11 @@ Java Data Structures	Easy	java-undo-stack	Undo edits with a stack
 Java Data Structures	Easy	java-serve-queue	Serve a queue in arrival order
 Java Data Structures	Easy	java-read-linked-list	Follow linked-list nodes
 Java Data Structures	Easy	java-smallest-values	Poll a priority queue
+Java Loops	Easy	java-count-serves	Count serve events
+Java Loops	Easy	java-serve-positions	Find the positions of serve events
+Java Loops	Easy	java-reverse-names	Read names backwards
+Java Loops	Easy	java-alternate-seats	Visit every other seat
+Java Loops	Easy	java-row-totals	Nest loops to total each row
+Java Loops	Easy	java-skip-and-stop	Skip an event or stop the loop
+Java Loops	Easy	java-halve-to-one	Repeat while a number is above one
+Java Loops	Easy	java-count-digits	Count digits with do-while

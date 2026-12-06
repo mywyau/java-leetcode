@@ -1,0 +1,6 @@
+Repeat while a number is above one
+
+Given a positive integer, repeatedly divide it by 2 using integer division
+until it reaches 1. Use a while loop to count how many divisions you make.
+
+countHalvings(9) returns 3. The number goes from 9 to 4 to 2 to 1.

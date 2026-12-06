@@ -1,0 +1,6 @@
+Count digits with do-while
+
+Count the decimal digits of a nonnegative integer. Use a do-while loop
+and integer division. Zero has one digit.
+
+countDigits(4027) returns 4. countDigits(0) returns 1.

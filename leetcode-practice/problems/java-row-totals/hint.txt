@@ -1,0 +1,10 @@
+The outer loop picks a row. The inner loop finishes that row before the
+outer loop moves on. This example prints 2, 3, 7 for [[2, 3], [7]]:
+
+    for (int[] row : rows) {
+        for (int value : row) {
+            System.out.println(value);
+        }
+    }
+
+Try an indexed outer loop so you can store each sum in totals[i].
