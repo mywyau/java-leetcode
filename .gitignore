@@ -28,3 +28,10 @@ replay_pid*
 
 # Ignore Gradle build output directory
 build
+
+# Metals language server files
+.metals/
+
+# Eclipse build output and machine-specific Gradle import settings
+/app/bin/
+/.settings/org.eclipse.buildship.core.prefs
