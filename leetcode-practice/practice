@@ -5,6 +5,7 @@ cd -P "$(dirname "$0")"
 usage() {
     cat <<'HELP'
 Usage: ./practice list [topic]
+       ./practice big-o
        ./practice start|check|hint|retry <problem>
 
 Start creates or resumes an attempt. Retry creates a fresh one.
@@ -38,6 +39,9 @@ list_problems() {
 
 case "${1:-help}" in
     help|-h|--help) usage; exit 0 ;;
+    big-o)
+        if [[ $# != 1 ]]; then usage >&2; exit 2; fi
+        exec bash support/big-o.sh ;;
     list)
         if [[ $# -gt 2 ]]; then usage >&2; exit 2; fi
         list_problems "${2:-}"

@@ -68,6 +68,12 @@ Start with `./practice start java-count-serves`. The first two drills use the sa
 
 Run `./practice list "Java Loops"` for the full sequence. The later drills cover counting backwards, stepping by two, nesting loops, skipping or stopping early, and choosing between `while` and `do-while`. Each hint includes a short Java example to trace before writing your own loop.
 
+### Practise Big O by reading code
+
+Run `./practice big-o` from this directory for nine questions. Each shows a Java snippet. Predict how its work grows when the input doubles, then enter A, B, C, or D to see the explanation. Enter Q to leave the quiz.
+
+Start with array access and simple loops, then practise halving, counting pairs, and tracking two input sizes. The last three questions revisit Two Sum, palindrome checking, and binary search. Pay attention to whether each question asks about running time or extra memory.
+
 ## One practice session
 
 1. Work the example on paper. Describe the simplest solution you could write and estimate how many operations it takes.
