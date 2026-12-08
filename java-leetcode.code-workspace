@@ -1,12 +1,55 @@
 {
     "folders": [
-        { "path": "leetcode-practice" },
-        { "path": "." }
+        {
+            "path": "leetcode-practice"
+        },
+        {
+            "path": "."
+        },
+        {
+            "path": "leetcode-practice/attempts/java-sum-digits/1"
+        },
+        {
+            "path": "leetcode-practice/attempts/java-matching-words/1"
+        },
+        {
+            "path": "leetcode-practice/attempts/java-counter-object/1"
+        },
+        {
+            "path": "leetcode-practice/attempts/java-collect-positives/1"
+        },
+        {
+            "path": "leetcode-practice/attempts/java-first-repeat/1"
+        },
+        {
+            "path": "leetcode-practice/attempts/java-undo-stack/1"
+        },
+        {
+            "path": "leetcode-practice/attempts/java-serve-queue/1"
+        },
+        {
+            "path": "leetcode-practice/attempts/java-read-linked-list/1"
+        },
+        {
+            "path": "leetcode-practice/attempts/java-smallest-values/1"
+        },
+        {
+            "path": "leetcode-practice/attempts/valid-palindrome/1"
+        },
+        {
+            "path": "leetcode-practice/attempts/two-sum-ii-input-array-is-sorted/1"
+        }
     ],
     "settings": {
         "[java]": {
             "editor.defaultFormatter": "redhat.java",
-            "editor.formatOnSave": true
+            "editor.formatOnSave": true,
+            "editor.codeActionsOnSave": {
+                "source.organizeImports": "explicit"
+            }
+        },
+        "files.watcherExclude": {
+            "**/target/**": true
         }
     }
 }

@@ -1,16 +1,61 @@
 # Java LeetCode
 
-## LeetCode practice runner
+## Start the exercises
 
-Open [java-leetcode.code-workspace](java-leetcode.code-workspace) in VS Code. From the repository root, start or resume a Java attempt with Bash and JDK 21 or newer.
+Open [java-leetcode.code-workspace](java-leetcode.code-workspace) in VS Code. In the integrated terminal, enter the practice directory once from the repository root.
 
 ```bash
 cd leetcode-practice
-./practice list
-./practice start two-sum
 ```
 
-The [practice guide](leetcode-practice/README.md) covers hints, local checks, and fresh attempts across all 150 questions.
+### Big O quiz
+
+```bash
+./practice big-o
+```
+
+Read each Java snippet and type A, B, C, or D to see the explanation. The nine questions start with one array lookup and build up to time and space trade-offs. Type Q to quit.
+
+### Java coding exercises
+
+With Bash and JDK 21 or newer, list the exercises and start one by its ID. For example, to practise the sorted Two Sum problem, run
+
+```bash
+./practice list "Two Pointers"
+./practice start two-sum-ii-input-array-is-sorted
+```
+
+Edit and save the generated `Solution.java`, then run `./practice check two-sum-ii-input-array-is-sorted`. Use `./practice hint two-sum-ii-input-array-is-sorted` for a hint. Running the same `start` command resumes your attempt. See the [practice guide](leetcode-practice/README.md) for more.
+
+### List questions by topic
+
+From `leetcode-practice/`, run `./practice list` to see all 150 interview questions and 21 Java drills. Each row includes the problem ID you can pass to `./practice start`.
+
+| Topic | Command |
+| --- | --- |
+| Arrays & Hashing | `./practice list "Arrays & Hashing"` |
+| Two Pointers | `./practice list "Two Pointers"` |
+| Sliding Window | `./practice list "Sliding Window"` |
+| Stack | `./practice list "Stack"` |
+| Binary Search | `./practice list "Binary Search"` |
+| Linked List | `./practice list "Linked List"` |
+| Trees | `./practice list "Trees"` |
+| Tries | `./practice list "Tries"` |
+| Heap / Priority Queue | `./practice list "Heap / Priority Queue"` |
+| Backtracking | `./practice list "Backtracking"` |
+| Graphs | `./practice list "Graphs"` |
+| Advanced Graphs | `./practice list "Advanced Graphs"` |
+| 1-D Dynamic Programming | `./practice list "1-D Dynamic Programming"` |
+| 2-D Dynamic Programming | `./practice list "2-D Dynamic Programming"` |
+| Greedy | `./practice list "Greedy"` |
+| Intervals | `./practice list "Intervals"` |
+| Math & Geometry | `./practice list "Math & Geometry"` |
+| Bit Manipulation | `./practice list "Bit Manipulation"` |
+| Java Syntax | `./practice list "Java Syntax"` |
+| Java Data Structures | `./practice list "Java Data Structures"` |
+| Java Loops | `./practice list "Java Loops"` |
+
+Filters match any part of a topic name and ignore case. For example, `./practice list java` lists all Java topics, and `./practice list "Graphs"` includes Advanced Graphs.
 
 ### First time running
 
