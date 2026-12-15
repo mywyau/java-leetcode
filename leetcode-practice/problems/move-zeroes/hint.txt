@@ -1,0 +1,2 @@
+As you scan from left to right, which index should receive the next nonzero
+value? Think about when that index should advance.

@@ -1,0 +1,3 @@
+Read each desk's method parameter. It already gives you access to the
+one operation that desk needs. Remove the casts and decide which device
+classes can implement each interface.

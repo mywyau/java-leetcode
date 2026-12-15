@@ -1,0 +1,3 @@
+Change the field to the interface type and initialize it from the
+constructor parameter. The caller can then choose a CardGateway or
+another implementation when it creates Checkout.

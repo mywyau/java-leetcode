@@ -1,0 +1,3 @@
+Every Discount already has an amountOff method. Let Java call that method
+on the object passed to total. The loyalty rule can use Math.min to cap the
+discount when the subtotal is below 200 cents.

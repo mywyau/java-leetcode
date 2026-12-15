@@ -1,0 +1,9 @@
+Introduce yourself with a name badge
+
+Give each NameBadge a private String field called name. The constructor
+receives a name and stores it for later. greeting() returns "Hi, I'm "
+followed by the stored name.
+
+NameBadge badge = new NameBadge("Jo");
+badge.greeting() returns "Hi, I'm Jo".
+Creating a second badge for Li should leave Jo's greeting unchanged.

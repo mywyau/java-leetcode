@@ -1,0 +1,10 @@
+Borrow and return a library book
+
+Each new LibraryBook starts available. isAvailable() reports its current
+state. borrow() returns true if the book was available and marks it borrowed.
+Calling borrow() again before it is returned gives false. giveBack() makes
+the book available again, even if it was already available.
+
+LibraryBook book = new LibraryBook();
+The first book.borrow() returns true. The second returns false.
+After book.giveBack(), book.isAvailable() returns true.

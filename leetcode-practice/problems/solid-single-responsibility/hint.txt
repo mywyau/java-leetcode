@@ -1,0 +1,3 @@
+The calculation takes a subtotal in cents and produces a total in cents.
+The receipt only needs that total to create its text. Separate those two
+steps, then let Checkout call them and pass the receipt text to output.

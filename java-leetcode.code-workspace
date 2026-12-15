@@ -38,6 +38,24 @@
         },
         {
             "path": "leetcode-practice/attempts/two-sum-ii-input-array-is-sorted/1"
+        },
+        {
+            "path": "leetcode-practice/attempts/3sum/1"
+        },
+        {
+            "path": "leetcode-practice/attempts/container-with-most-water/1"
+        },
+        {
+            "path": "leetcode-practice/attempts/trapping-rain-water/1"
+        },
+        {
+            "path": "leetcode-practice/attempts/move-zeroes/1"
+        },
+        {
+            "path": "leetcode-practice/attempts/java-skip-and-stop/1"
+        },
+        {
+            "path": "leetcode-practice/attempts/java-name-badge/1"
         }
     ],
     "settings": {

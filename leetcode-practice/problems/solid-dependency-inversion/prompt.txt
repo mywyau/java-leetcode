@@ -1,0 +1,16 @@
+Supply checkout with a payment gateway
+
+Dependency Inversion. Business code can depend on an interface, and
+specific integrations can implement that interface.
+
+Checkout currently accepts a PaymentGateway in its constructor but
+creates its own CardGateway anyway. That makes it impossible for a caller
+to choose which gateway handles a payment.
+
+Make Checkout store and use the PaymentGateway it receives. Keep
+Checkout(PaymentGateway) and pay(int). Forward the amount in cents once
+to charge and return the gateway's decision, true for accepted and false
+for declined. CardGateway is a local simulation that accepts positive
+amounts. The checks also use a fake gateway that can decline a payment.
+
+Where should the application create the CardGateway when it sets up Checkout?

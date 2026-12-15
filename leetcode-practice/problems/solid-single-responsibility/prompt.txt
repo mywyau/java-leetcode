@@ -1,0 +1,17 @@
+Separate checkout pricing from receipt formatting
+
+Single Responsibility. Code that changes for different reasons should be
+easy to change independently.
+
+Checkout currently calculates tax, formats a receipt, and sends it to a
+PrintStream. Finance might change the tax rate to 15%. The store might
+change the receipt format to show £11.00 for a total of 1100 cents.
+
+Refactor so the pricing rules and receipt format each have a clear home.
+Keep Checkout(PrintStream) and complete(int) as the entry point. Keep the
+current behavior for nonnegative subtotals. Tax is 10% rounded down to the
+nearest cent. complete(1000) prints "Total: 1100 cents" on its own line.
+Assume the total fits in an int.
+
+Run the checks before and after editing. Which code would you edit for
+each of the two future changes?

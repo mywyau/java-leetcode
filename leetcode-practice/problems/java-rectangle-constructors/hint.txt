@@ -1,0 +1,3 @@
+The number of arguments tells Java which constructor to call. Inside
+Rectangle(int side), call this(...) as the first statement. Which two
+dimensions would describe a square with that side length?

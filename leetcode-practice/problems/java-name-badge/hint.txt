@@ -1,0 +1,3 @@
+When the field and the constructor parameter have the same name, this.name
+means the field on the current object. Plain name inside the constructor
+means its parameter. Which one should receive the assignment?

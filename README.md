@@ -29,7 +29,7 @@ Edit and save the generated `Solution.java`, then run `./practice check two-sum-
 
 ### List questions by topic
 
-From `leetcode-practice/`, run `./practice list` to see all 150 interview questions and 21 Java drills. Each row includes the problem ID you can pass to `./practice start`.
+From `leetcode-practice/`, run `./practice list` to see the interview questions and Java drills. Each row includes the problem ID you can pass to `./practice start`.
 
 | Topic | Command |
 | --- | --- |
@@ -52,8 +52,10 @@ From `leetcode-practice/`, run `./practice list` to see all 150 interview questi
 | Math & Geometry | `./practice list "Math & Geometry"` |
 | Bit Manipulation | `./practice list "Bit Manipulation"` |
 | Java Syntax | `./practice list "Java Syntax"` |
+| Java Classes | `./practice list "Java Classes"` |
 | Java Data Structures | `./practice list "Java Data Structures"` |
 | Java Loops | `./practice list "Java Loops"` |
+| SOLID | `./practice list SOLID` |
 
 Filters match any part of a topic name and ignore case. For example, `./practice list java` lists all Java topics, and `./practice list "Graphs"` includes Advanced Graphs.
 

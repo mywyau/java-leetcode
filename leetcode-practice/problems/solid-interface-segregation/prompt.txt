@@ -1,0 +1,16 @@
+Separate printing from scanning
+
+Interface Segregation. A client should depend only on the operations it
+uses.
+
+The store has a ReceiptPrinter and an AllInOneMachine. The starter makes
+both implement OfficeMachine, so ReceiptPrinter has a scan method that
+throws. CheckoutCounter and ArchiveDesk already accept smaller interfaces
+but still cast their devices back to OfficeMachine.
+
+Make ReceiptPrinter implement only Printer. Update each desk to use the
+operation on the interface its method accepts. Keep AllInOneMachine
+usable at both desks, along with any device that implements the one
+interface a desk needs. Keep the current receipt and scan text.
+
+What would a new scan-only device need to implement to work at ArchiveDesk?

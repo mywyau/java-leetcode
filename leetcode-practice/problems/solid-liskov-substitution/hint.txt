@@ -1,0 +1,3 @@
+Read the two interfaces as promises. Payment promises that you can pay.
+RefundablePayment makes an additional promise about valid refunds. Which
+interface matches what GiftCardPayment can actually do?

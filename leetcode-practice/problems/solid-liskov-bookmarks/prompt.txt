@@ -1,0 +1,21 @@
+Open bookmarks anywhere in a book
+
+Liskov Substitution. A caller that accepts ReadingProgress should be able
+to use ChapterProgress and still rely on the same page navigation rules.
+
+Bookmark.open accepts a ReadingProgress and calls goToPage. That method
+must accept any page from 1 through the book's page count, inclusive.
+Pages outside that range throw IllegalArgumentException and leave the
+current page as it was.
+
+ChapterProgress adds goToChapter, which jumps to a chapter's first page.
+In a 30-page book whose chapters start on pages 1, 11, and 21, chapter 2
+starts on page 11. Chapter numbers start at 1. Assume the chapter start
+pages supplied to the constructor are valid and in order.
+
+A bookmark saved on page 16 opens with ReadingProgress, but the same
+bookmark throws when opened with ChapterProgress. Run the checks to see
+the failure, then fix ChapterProgress so a bookmark can open on any valid
+page. Keep goToChapter working and keep Bookmark.open as it is.
+
+Which valid input does the starter reject when you swap in ChapterProgress?

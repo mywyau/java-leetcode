@@ -46,13 +46,15 @@ From `leetcode-practice/`, run `./practice list` for all questions, or choose a 
 ./practice list "Math & Geometry"
 ./practice list "Bit Manipulation"
 ./practice list "Java Syntax"
+./practice list "Java Classes"
 ./practice list "Java Data Structures"
 ./practice list "Java Loops"
+./practice list SOLID
 ```
 
 ## Java fundamentals
 
-The runner also includes 21 Java drills. Each prompt gives a concrete example, each hint explains the relevant syntax, and the local checks exercise the result. Use the same `start`, `hint`, `check`, and `retry` commands as the interview track.
+The runner also includes 24 Java drills. Each prompt gives a concrete example, each hint explains the relevant syntax, and the local checks exercise the result. Use the same `start`, `hint`, `check`, and `retry` commands as the interview track.
 
 ```bash
 ./practice list "Java Syntax"
@@ -73,6 +75,26 @@ Run `./practice list "Java Loops"` for the full sequence. The later drills cover
 Run `./practice big-o` from this directory for nine questions. Each shows a Java snippet. Predict how its work grows when the input doubles, then enter A, B, C, or D to see the explanation. Enter Q to leave the quiz.
 
 Start with array access and simple loops, then practise halving, counting pairs, and tracking two input sizes. The last three questions revisit Two Sum, palindrome checking, and binary search. Pay attention to whether each question asks about running time or extra memory.
+
+## Practise SOLID in Java
+
+Each exercise starts with a small design problem in `Solution.java`. Read the prompt, run the checks, and refactor the code. Keep any helper classes and interfaces in `Solution.java` so the runner can compile them. The checkout receipt checks pass before and after the refactor because that exercise asks you to preserve its output. The other exercises have a check that fails until you implement the requested change. Use the prompt's design question to review your work after the checks pass.
+
+```bash
+./practice list SOLID
+./practice start solid-single-responsibility
+./practice check solid-single-responsibility
+./practice hint solid-single-responsibility
+```
+
+| Principle | Exercise ID | Practice |
+| --- | --- | --- |
+| Single Responsibility | `solid-single-responsibility` | Separate checkout pricing from receipt formatting. |
+| Open/Closed | `solid-open-closed` | Add a discount the price calculator can apply without a new branch. |
+| Liskov Substitution | `solid-liskov-substitution` | Keep gift cards usable at checkout and give the refund desk a payment it can rely on. |
+| Liskov Substitution | `solid-liskov-bookmarks` | Make a bookmark work with ordinary and chapter-aware reading progress. |
+| Interface Segregation | `solid-interface-segregation` | Give printing and scanning clients only the operations they use. |
+| Dependency Inversion | `solid-dependency-inversion` | Run checkout with either a card gateway or a fake gateway. |
 
 ## One practice session
 

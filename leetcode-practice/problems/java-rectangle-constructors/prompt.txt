@@ -1,0 +1,9 @@
+Create a rectangle two ways
+
+Implement two constructors for Rectangle. The two-argument constructor stores
+the width and height. The one-argument constructor makes a square. Practise
+calling one constructor from the other with this(...). area() returns width
+times height. Dimensions are positive integers from 1 to 100.
+
+new Rectangle(3, 4).area() returns 12.
+new Rectangle(5).area() returns 25.

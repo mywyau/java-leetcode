@@ -1,0 +1,18 @@
+Use gift cards at checkout and refundable payments at the refund desk
+
+Liskov Substitution. An implementation should honor the contract of the
+type that its callers rely on.
+
+Checkout accepts any Payment. RefundDesk accepts a RefundablePayment and
+expects it to handle a valid refund. A gift card can pay, but store policy
+forbids refunds on gift cards. The starter declares GiftCardPayment as
+RefundablePayment, so it can reach the refund desk and throw an exception.
+
+Fix the type declarations and methods so both CardPayment and
+GiftCardPayment still work at checkout, and only CardPayment offers a
+refund. Keep Checkout.pay(Payment, int) and
+RefundDesk.refund(RefundablePayment, int). The exercise uses positive
+amounts for purchases and valid refunds and returns confirmation strings.
+
+Why should RefundDesk be able to trust its parameter type without having
+to check the specific payment class?

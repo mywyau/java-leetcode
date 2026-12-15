@@ -1,0 +1,3 @@
+Keep one private boolean field per book. Think about the state before and
+after each call. In borrow(), when can you return early? isAvailable()
+should only read the field.

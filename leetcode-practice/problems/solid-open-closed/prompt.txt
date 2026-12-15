@@ -1,0 +1,18 @@
+Add a loyalty discount
+
+Open/Closed. A stable class should accept new behavior through extension
+so that each new case can live in its own implementation.
+
+PriceCalculator currently handles each discount type in its own branch.
+Refactor total(int, Discount) so it can work with any Discount. Keep
+NoDiscount and TenPercentDiscount working as they do now. Complete
+LoyaltyDiscount so it takes 200 cents off, capped at the subtotal.
+All subtotals are nonnegative. A Discount supplies an amount to subtract
+from zero up to the subtotal in cents.
+
+For a subtotal of 1000 cents, the totals are 1000 with NoDiscount, 900
+with TenPercentDiscount, and 800 with LoyaltyDiscount. With a subtotal
+of 150 cents, LoyaltyDiscount leaves a total of 0.
+
+The checks also supply a discount type you have never seen. If the shop
+adds a weekend discount tomorrow, where would you put the new rule?

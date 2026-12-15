@@ -1,0 +1,4 @@
+Open a bookmark on page 16 and follow the call into ChapterProgress.
+Which rule does it add to goToPage? ChapterProgress inherits working page
+navigation from ReadingProgress. Chapter numbers have their own rules
+inside goToChapter.
