@@ -868,7 +868,8 @@ h1, h2, p { margin: 0; }
 
 @media (max-width: 380px) {
   .topbar { gap: 10px; padding-inline: 12px; }
-  .brand { gap: 7px; font-size: 15px; }
+  .brand { gap: 7px; font-size: 15px; line-height: 1.15; white-space: normal; }
+  .brand-mark { flex-shrink: 0; }
   .theme-picker { gap: 5px; }
   .home-topic-grid { grid-template-columns: 1fr; }
 }

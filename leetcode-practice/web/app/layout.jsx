@@ -4,9 +4,11 @@ import SiteNavigation from "./components/SiteNavigation.jsx";
 import ThemePicker from "./components/ThemePicker.jsx";
 import "./globals.css";
 
+const appName = "Foxglove Archive";
+
 export const metadata = {
-  title: "Java Practice",
-  description: "Browse exercises and run your Java checks.",
+  title: { default: appName, template: "%s | " + appName },
+  description: "A practice workspace for programming and software development. Work through Java exercises in the browser.",
 };
 
 export default async function RootLayout({ children }) {
@@ -16,9 +18,9 @@ export default async function RootLayout({ children }) {
       <body>
         <header className="topbar">
           <div className="topbar-main">
-            <a className="brand" href="/" aria-label="Java Practice home">
+            <a className="brand" href="/" aria-label={appName + " home"}>
               <span className="brand-mark" aria-hidden="true">{"{ }"}</span>
-              <span>Java Practice</span>
+              <span>{appName}</span>
             </a>
             <SiteNavigation />
           </div>

@@ -5,7 +5,7 @@ import PracticeWorkspace from "../components/PracticeWorkspace.jsx";
 
 export const dynamic = "force-dynamic";
 
-export const metadata = { title: "Exercises | Java Practice" };
+export const metadata = { title: "Exercises" };
 
 export default async function Exercises({ searchParams }) {
   if (!isLocalHost((await headers()).get("host"))) notFound();

@@ -29,8 +29,8 @@ export default async function Home({ searchParams }) {
   return (
     <main className="practice-home">
       <section className="home-intro" aria-labelledby="home-title">
-        <h1 id="home-title">Practise Java</h1>
-        <p>Choose an exercise, write your solution in the browser, and run the checks when you’re ready.</p>
+        <h1 id="home-title">Foxglove Archive</h1>
+        <p>Practise programming one exercise at a time. Write Java in the browser and run the checks when you’re ready.</p>
         <div className="home-actions">
           <Link className="primary-button home-start" href="/exercises">Browse exercises <span aria-hidden="true">→</span></Link>
           <span className="home-count">{catalog.length} exercises</span>

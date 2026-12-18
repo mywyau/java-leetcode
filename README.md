@@ -1,6 +1,6 @@
-# Java Practice
+# Foxglove Archive
 
-Java Practice is a local web app for learning Java. Browse exercises by topic, edit a solution with syntax highlighting, and run Java checks in the browser. The library includes Java fundamentals, recursion, SOLID, and interview problems.
+Foxglove Archive is a local app for practising programming and software development. Browse Java exercises by topic, edit your solution with syntax highlighting, and run checks in the browser. The library includes Java fundamentals, recursion, SOLID, and interview problems.
 
 ## Run locally
 
@@ -12,7 +12,7 @@ npm ci
 npm run dev
 ```
 
-Open the homepage to choose a topic or browse the whole exercise library. [Java Practice](http://127.0.0.1:3000)
+Open the homepage to choose a topic or browse the whole exercise library. [Foxglove Archive](http://127.0.0.1:3000)
 
 ## Work on an exercise
 
