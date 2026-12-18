@@ -34,7 +34,11 @@ npm run dev
 
 Open [Java Practice](http://127.0.0.1:3000) to browse exercises, reveal hints, and edit `Solution.java`. **Run checks** saves your code and runs the existing checker. **Fresh attempt** saves your edits and opens the original starter in a new numbered attempt. Use the attempt menu to read an earlier solution.
 
-Use the **Theme** menu in the header to change the colour scheme. The app remembers the selection in that browser.
+Use the **Theme** menu in the header to change the colour scheme. Select **Monochrome** for black, white, and grey. The app remembers the selection in that browser.
+
+Click the sidebar icon next to the exercise count to give the editor more space. Click the same icon to restore the list and filters.
+
+The Java editor highlights syntax and matches brackets. Use **Tab** or **Shift+Tab** to adjust indentation, **Cmd+F** or **Ctrl+F** to find text, **Cmd+S** or **Ctrl+S** to save, and **Cmd+Enter** or **Ctrl+Enter** to run checks. Press **Esc**, then **Tab** to move focus out of the editor.
 
 The browser and terminal use the same `attempts/` directory. The app runs Java on your machine and is intended for local practice.
 

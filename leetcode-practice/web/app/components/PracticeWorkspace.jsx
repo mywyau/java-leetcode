@@ -1,7 +1,13 @@
 "use client";
 
+import dynamic from "next/dynamic";
 import { useEffect, useRef, useState } from "react";
 import ExerciseLibrary from "./ExerciseLibrary.jsx";
+
+const JavaEditor = dynamic(() => import("./JavaEditor.jsx"), {
+  ssr: false,
+  loading: () => <div className="code-editor editor-loading" role="status">Loading editor…</div>,
+});
 
 async function exerciseRequest(id, options, attempt = "") {
   const url = "/api/exercises/" + encodeURIComponent(id) + (attempt ? "?attempt=" + attempt : "");
@@ -30,18 +36,17 @@ export default function PracticeWorkspace({ catalog, initial, initialExercise })
   const [selected, setSelected] = useState(initial);
   const [exercise, setExercise] = useState(initialExercise);
   const [code, setCode] = useState(initialExercise.code);
+  const [editorRevision, setEditorRevision] = useState(0);
   const [pending, setPending] = useState(null);
   const [result, setResult] = useState(null);
   const [error, setError] = useState("");
   const [hintVisible, setHintVisible] = useState(false);
-  const gutter = useRef(null);
-  const editor = useRef(null);
+  const [libraryCollapsed, setLibraryCollapsed] = useState(false);
   const prompt = useRef(null);
 
   const dirty = code !== exercise.code;
   const archived = exercise.attempt !== exercise.latest;
   const disabled = Boolean(pending) || archived;
-  const lineCount = code.split("\n").length;
 
   useEffect(() => {
     if (!dirty) return;
@@ -73,8 +78,7 @@ export default function PracticeWorkspace({ catalog, initial, initialExercise })
       }
       setSelected(item);
       setResult(null);
-      if (gutter.current) gutter.current.scrollTop = 0;
-      if (editor.current) editor.current.scrollTop = 0;
+      setEditorRevision((revision) => revision + 1);
 
       const url = new URL(window.location.href);
       url.searchParams.set("exercise", item.id);
@@ -100,22 +104,11 @@ export default function PracticeWorkspace({ catalog, initial, initialExercise })
       });
       applyExercise(next.exercise);
       if (next.result) setResult(next.result);
-      if (action === "reset") {
-        if (gutter.current) gutter.current.scrollTop = 0;
-        if (editor.current) editor.current.scrollTop = 0;
-      }
+      if (action === "reset") setEditorRevision((revision) => revision + 1);
     } catch (failure) {
       setError(failure.message);
     } finally {
       setPending(null);
-    }
-  }
-
-  function handleEditorKey(event) {
-    if (!event.metaKey && !event.ctrlKey) return;
-    if (event.key === "Enter" || event.key.toLowerCase() === "s") {
-      event.preventDefault();
-      void submit(event.key === "Enter" ? "run" : "save");
     }
   }
 
@@ -131,11 +124,13 @@ export default function PracticeWorkspace({ catalog, initial, initialExercise })
 
   return (
     <div className="app">
-      <div className="workspace">
+      <div className="workspace" data-library-collapsed={libraryCollapsed}>
         <ExerciseLibrary
           catalog={catalog}
           activeId={selected.id}
           disabled={Boolean(pending)}
+          collapsed={libraryCollapsed}
+          onToggle={() => setLibraryCollapsed((collapsed) => !collapsed)}
           onSelect={(item) => {
             if (item.id !== selected.id) void openExercise(item);
           }}
@@ -145,14 +140,20 @@ export default function PracticeWorkspace({ catalog, initial, initialExercise })
           <div className="exercise-header">
             <p className="exercise-category">{selected.topic}</p>
             <h1>{selected.title}</h1>
-            {selected.difficulty ? <span className="difficulty">{selected.difficulty}</span> : null}
           </div>
 
           {error ? <p className="error-message" role="alert">{error}</p> : null}
 
           <div className="work-panels" aria-busy={pending === "open"}>
             <section className="panel prompt-panel" aria-labelledby="prompt-title">
-              <div className="panel-toolbar"><h2 id="prompt-title">Instructions</h2></div>
+              <div className="panel-toolbar prompt-toolbar">
+                <h2 id="prompt-title">Instructions</h2>
+                {selected.difficulty ? (
+                  <span className="difficulty" data-difficulty={selected.difficulty.toLowerCase()}>
+                    {selected.difficulty}
+                  </span>
+                ) : null}
+              </div>
               <div className="prompt-content" ref={prompt}>
                 <div className="prompt-text"><PromptText text={exercise.prompt} /></div>
                 {exercise.hint ? (
@@ -197,29 +198,17 @@ export default function PracticeWorkspace({ catalog, initial, initialExercise })
                   ) : <span className="starter-label">Starter code</span>}
                 </div>
 
-                <div className="code-editor">
-                  <pre className="line-numbers" ref={gutter} aria-hidden="true">
-                    {Array.from({ length: lineCount }, (_, index) => index + 1).join("\n")}
-                  </pre>
-                  <textarea
-                    ref={editor}
-                    aria-label="Edit Solution.java"
-                    value={code}
-                    readOnly={disabled}
-                    onChange={(event) => {
-                      setCode(event.target.value);
-                      if (result) setResult(null);
-                    }}
-                    onScroll={(event) => {
-                      if (gutter.current) gutter.current.scrollTop = event.currentTarget.scrollTop;
-                    }}
-                    onKeyDown={handleEditorKey}
-                    autoCapitalize="off"
-                    autoComplete="off"
-                    spellCheck={false}
-                    wrap="off"
-                  />
-                </div>
+                <JavaEditor
+                  key={editorRevision}
+                  initialCode={code}
+                  readOnly={disabled}
+                  onChange={(nextCode) => {
+                    setCode(nextCode);
+                    setResult(null);
+                  }}
+                  onSave={() => submit("save")}
+                  onRun={() => submit("run")}
+                />
 
                 <div className="editor-actions">
                   <span className="save-status" aria-live="polite">

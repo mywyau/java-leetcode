@@ -5,6 +5,7 @@ export const themes = [
   { id: "lavender", label: "Lavender" },
   { id: "rose", label: "Rose" },
   { id: "ink", label: "Ink" },
+  { id: "monochrome", label: "Monochrome" },
 ];
 
 const previousThemeIds = new Map([
