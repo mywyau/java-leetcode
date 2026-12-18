@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
+import { acceptCompletion } from "@codemirror/autocomplete";
 import { indentWithTab } from "@codemirror/commands";
 import { java } from "@codemirror/lang-java";
 import { HighlightStyle, indentUnit, syntaxHighlighting } from "@codemirror/language";
@@ -8,6 +9,7 @@ import { Compartment, EditorState, Prec } from "@codemirror/state";
 import { EditorView, keymap } from "@codemirror/view";
 import { tags } from "@lezer/highlight";
 import { basicSetup } from "codemirror";
+import { javaAssist } from "./java-assist.js";
 
 const javaHighlighting = syntaxHighlighting(HighlightStyle.define([
   { tag: [tags.keyword, tags.modifier], class: "syntax-keyword" },
@@ -26,13 +28,14 @@ function editability(readOnly) {
   ];
 }
 
-export default function JavaEditor({ initialCode, readOnly, onChange, onSave, onRun }) {
+export default function JavaEditor({ exerciseId, initialCode, readOnly, onChange, onSave, onRun }) {
   const host = useRef(null);
   const view = useRef(null);
   const callbacks = useRef({ onChange, onSave, onRun, readOnly });
   const [source] = useState(() => initialCode);
   const [access] = useState(() => new Compartment());
   const [position, setPosition] = useState("Ln 1, Col 1");
+  const [assistUnavailable, setAssistUnavailable] = useState(false);
 
   useLayoutEffect(() => {
     callbacks.current = { onChange, onSave, onRun, readOnly };
@@ -40,6 +43,7 @@ export default function JavaEditor({ initialCode, readOnly, onChange, onSave, on
 
   useEffect(() => {
     const lineBreak = source.includes("\r\n") ? "\r\n" : "\n";
+    const assist = javaAssist(exerciseId, setAssistUnavailable);
     const editor = new EditorView({
       parent: host.current,
       doc: source,
@@ -47,6 +51,7 @@ export default function JavaEditor({ initialCode, readOnly, onChange, onSave, on
         basicSetup,
         java(),
         javaHighlighting,
+        assist.extensions,
         EditorView.lineWrapping,
         EditorState.tabSize.of(4),
         indentUnit.of("    "),
@@ -61,6 +66,7 @@ export default function JavaEditor({ initialCode, readOnly, onChange, onSave, on
         Prec.high(keymap.of([
           { key: "Mod-s", run: () => { callbacks.current.onSave(); return true; } },
           { key: "Mod-Enter", run: () => { callbacks.current.onRun(); return true; } },
+          { key: "Tab", run: acceptCompletion },
           indentWithTab,
         ])),
         EditorView.updateListener.of((update) => {
@@ -79,9 +85,10 @@ export default function JavaEditor({ initialCode, readOnly, onChange, onSave, on
     view.current = editor;
     return () => {
       view.current = null;
+      assist.dispose();
       editor.destroy();
     };
-  }, [access, source]);
+  }, [access, exerciseId, source]);
 
   useEffect(() => {
     view.current?.dispatch({ effects: access.reconfigure(editability(readOnly)) });
@@ -91,7 +98,7 @@ export default function JavaEditor({ initialCode, readOnly, onChange, onSave, on
     <>
       <div className="code-editor" ref={host} />
       <div className="code-status">
-        <span>{position}</span>
+        <span>{assistUnavailable ? position + " · Live Java checks unavailable" : position}</span>
         <span id="editor-keyboard-help">Esc then Tab to leave the editor</span>
       </div>
     </>

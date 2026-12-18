@@ -1,5 +1,6 @@
 import { cookies } from "next/headers";
 import { getTheme, themeCookie } from "../lib/themes.js";
+import SiteNavigation from "./components/SiteNavigation.jsx";
 import ThemePicker from "./components/ThemePicker.jsx";
 import "./globals.css";
 
@@ -14,9 +15,12 @@ export default async function RootLayout({ children }) {
     <html lang="en" data-theme={theme}>
       <body>
         <header className="topbar">
-          <div className="brand">
-            <span className="brand-mark" aria-hidden="true">{"{ }"}</span>
-            <span>Java Practice</span>
+          <div className="topbar-main">
+            <a className="brand" href="/" aria-label="Java Practice home">
+              <span className="brand-mark" aria-hidden="true">{"{ }"}</span>
+              <span>Java Practice</span>
+            </a>
+            <SiteNavigation />
           </div>
           <div className="topbar-controls">
             <ThemePicker initialTheme={theme} />

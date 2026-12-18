@@ -1,89 +1,36 @@
-# Java LeetCode
+# Java Practice
 
-## Start the exercises
+Java Practice is a local web app for learning Java. Browse exercises by topic, edit a solution with syntax highlighting, and run Java checks in the browser. The library includes Java fundamentals, recursion, SOLID, and interview problems.
 
-Open [java-leetcode.code-workspace](java-leetcode.code-workspace) in VS Code. In the integrated terminal, enter the practice directory once from the repository root.
+## Run locally
 
-```bash
-cd leetcode-practice
-```
-
-### Big O quiz
+Use Node.js 22 or newer, Bash, and JDK 21 or newer. From the repository root, run the app.
 
 ```bash
-./practice big-o
+cd leetcode-practice/web
+npm ci
+npm run dev
 ```
 
-Read each Java snippet and type A, B, C, or D to see the explanation. The nine questions start with one array lookup and build up to time and space trade-offs. Type Q to quit.
+Open the homepage to choose a topic or browse the whole exercise library. [Java Practice](http://127.0.0.1:3000)
 
-### Java coding exercises
+## Work on an exercise
 
-For a searchable exercise list and a browser editor, see the [local practice app](leetcode-practice/README.md#practise-in-the-browser).
+- **Run checks** saves your code and shows compiler errors or test results.
+- Type a dot after a Java variable or class to see member suggestions. The editor underlines compiler errors as you work.
+- **Fresh attempt** opens the starter and keeps the previous solution available in the attempt menu.
+- The **Theme** menu and the collapsible exercise sidebar let you adjust the workspace.
 
-With Bash and JDK 21 or newer, list the exercises and start one by its ID. For example, to practise the sorted Two Sum problem, run
+The browser and terminal share saved attempts under `leetcode-practice/attempts/`. Git ignores that directory. The app runs Java using the JDK on your machine.
 
-```bash
-./practice list "Two Pointers"
-./practice start two-sum-ii-input-array-is-sorted
-```
+## Repository layout
 
-Edit and save the generated `Solution.java`, then run `./practice check two-sum-ii-input-array-is-sorted`. Use `./practice hint two-sum-ii-input-array-is-sorted` for a hint. Running the same `start` command resumes your attempt. See the [practice guide](leetcode-practice/README.md) for more.
-
-### List questions by topic
-
-From `leetcode-practice/`, run `./practice list` to see the interview questions and Java drills. Each row includes the problem ID you can pass to `./practice start`.
-
-| Topic | Command |
+| Path | Purpose |
 | --- | --- |
-| Arrays & Hashing | `./practice list "Arrays & Hashing"` |
-| Two Pointers | `./practice list "Two Pointers"` |
-| Sliding Window | `./practice list "Sliding Window"` |
-| Stack | `./practice list "Stack"` |
-| Binary Search | `./practice list "Binary Search"` |
-| Linked List | `./practice list "Linked List"` |
-| Trees | `./practice list "Trees"` |
-| Tries | `./practice list "Tries"` |
-| Heap / Priority Queue | `./practice list "Heap / Priority Queue"` |
-| Backtracking | `./practice list "Backtracking"` |
-| Graphs | `./practice list "Graphs"` |
-| Advanced Graphs | `./practice list "Advanced Graphs"` |
-| 1-D Dynamic Programming | `./practice list "1-D Dynamic Programming"` |
-| 2-D Dynamic Programming | `./practice list "2-D Dynamic Programming"` |
-| Greedy | `./practice list "Greedy"` |
-| Intervals | `./practice list "Intervals"` |
-| Math & Geometry | `./practice list "Math & Geometry"` |
-| Bit Manipulation | `./practice list "Bit Manipulation"` |
-| Java Syntax | `./practice list "Java Syntax"` |
-| Java Classes | `./practice list "Java Classes"` |
-| Java Primitives | `./practice list "Java Primitives"` |
-| Java Data Structures | `./practice list "Java Data Structures"` |
-| Java Loops | `./practice list "Java Loops"` |
-| Java Recursion | `./practice list "Java Recursion"` |
-| SOLID | `./practice list SOLID` |
+| `leetcode-practice/web/` | Next.js homepage, exercise workspace, and local API |
+| `leetcode-practice/curriculum.tsv` | Exercise titles, topics, and difficulty levels |
+| `leetcode-practice/problems/` | Prompts, hints, starter files, and checks |
+| `leetcode-practice/practice` | Runner used by the app and terminal |
+| `leetcode-practice/support/` | Shared Java fixtures and the terminal Big O quiz |
 
-Filters match any part of a topic name and ignore case. For example, `./practice list java` lists all Java topics, and `./practice list "Graphs"` includes Advanced Graphs.
-
-### First time running
-
-To generate the necessary files to run a java project
-
-Try :
-
-```
-gradle wrapper
-```
-
-
-
-## to run specific apps/classes, use custom runner script:
-
-Please look inside build.gradle.kts for task names to run
-
-```
-./run.sh <task name>
-```
-
-```
-./run.sh forLoopExamples
-```
-
+See the practice guide for keyboard shortcuts, the terminal commands, and how to add an exercise. [Practice guide](leetcode-practice/README.md)

@@ -32,7 +32,7 @@ function PromptText({ text }) {
   });
 }
 
-export default function PracticeWorkspace({ catalog, initial, initialExercise }) {
+export default function PracticeWorkspace({ catalog, initial, initialExercise, initialTopic }) {
   const [selected, setSelected] = useState(initial);
   const [exercise, setExercise] = useState(initialExercise);
   const [code, setCode] = useState(initialExercise.code);
@@ -42,6 +42,7 @@ export default function PracticeWorkspace({ catalog, initial, initialExercise })
   const [error, setError] = useState("");
   const [hintVisible, setHintVisible] = useState(false);
   const [libraryCollapsed, setLibraryCollapsed] = useState(false);
+  const [instructionsCollapsed, setInstructionsCollapsed] = useState(false);
   const prompt = useRef(null);
 
   const dirty = code !== exercise.code;
@@ -82,6 +83,7 @@ export default function PracticeWorkspace({ catalog, initial, initialExercise })
 
       const url = new URL(window.location.href);
       url.searchParams.set("exercise", item.id);
+      if (url.searchParams.get("topic") !== item.topic) url.searchParams.delete("topic");
       window.history.replaceState(null, "", url);
     } catch (failure) {
       setError(failure.message);
@@ -127,6 +129,7 @@ export default function PracticeWorkspace({ catalog, initial, initialExercise })
       <div className="workspace" data-library-collapsed={libraryCollapsed}>
         <ExerciseLibrary
           catalog={catalog}
+          initialTopic={initialTopic}
           activeId={selected.id}
           disabled={Boolean(pending)}
           collapsed={libraryCollapsed}
@@ -144,7 +147,11 @@ export default function PracticeWorkspace({ catalog, initial, initialExercise })
 
           {error ? <p className="error-message" role="alert">{error}</p> : null}
 
-          <div className="work-panels" aria-busy={pending === "open"}>
+          <div
+            className="work-panels"
+            aria-busy={pending === "open"}
+            data-instructions-collapsed={instructionsCollapsed}
+          >
             <section className="panel prompt-panel" aria-labelledby="prompt-title">
               <div className="panel-toolbar prompt-toolbar">
                 <h2 id="prompt-title">Instructions</h2>
@@ -153,8 +160,17 @@ export default function PracticeWorkspace({ catalog, initial, initialExercise })
                     {selected.difficulty}
                   </span>
                 ) : null}
+                <button
+                  className="secondary-button instructions-toggle"
+                  type="button"
+                  aria-controls="exercise-instructions"
+                  aria-expanded={!instructionsCollapsed}
+                  onClick={() => setInstructionsCollapsed((collapsed) => !collapsed)}
+                >
+                  {instructionsCollapsed ? "Show instructions" : "Hide instructions"}
+                </button>
               </div>
-              <div className="prompt-content" ref={prompt}>
+              <div className="prompt-content" id="exercise-instructions" ref={prompt} hidden={instructionsCollapsed}>
                 <div className="prompt-text"><PromptText text={exercise.prompt} /></div>
                 {exercise.hint ? (
                   <div className="hint-area">
@@ -200,6 +216,7 @@ export default function PracticeWorkspace({ catalog, initial, initialExercise })
 
                 <JavaEditor
                   key={editorRevision}
+                  exerciseId={selected.id}
                   initialCode={code}
                   readOnly={disabled}
                   onChange={(nextCode) => {

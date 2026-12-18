@@ -2,9 +2,9 @@
 
 import { useEffect, useRef, useState } from "react";
 
-export default function ExerciseLibrary({ catalog, activeId, disabled, collapsed, onToggle, onSelect }) {
+export default function ExerciseLibrary({ catalog, initialTopic, activeId, disabled, collapsed, onToggle, onSelect }) {
   const [search, setSearch] = useState("");
-  const [topic, setTopic] = useState("");
+  const [topic, setTopic] = useState(initialTopic);
   const list = useRef(null);
   const activeButton = useRef(null);
   const topics = Array.from(new Set(catalog.map((exercise) => exercise.topic)));

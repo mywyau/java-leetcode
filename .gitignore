@@ -1,37 +1,8 @@
-# Compiled class file
+# Java output and runtime diagnostics
 *.class
-
-# Log file
 *.log
-
-# BlueJ files
-*.ctxt
-
-# Mobile Tools for Java (J2ME)
-.mtj.tmp/
-
-# Package Files #
-*.jar
-*.war
-*.nar
-*.ear
-*.zip
-*.tar.gz
-*.rar
-
-# virtual machine crash logs, see http://www.java.com/en/download/help/error_hotspot.xml
 hs_err_pid*
 replay_pid*
 
-# Ignore Gradle project-specific cache directory
-.gradle
-
-# Ignore Gradle build output directory
-build
-
-# Metals language server files
+# Local editor cache
 .metals/
-
-# Eclipse build output and machine-specific Gradle import settings
-/app/bin/
-/.settings/org.eclipse.buildship.core.prefs

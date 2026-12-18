@@ -73,6 +73,22 @@ function solutionPath(id, attempt) {
   return path.join(attemptsRoot, id, String(attempt), "Solution.java");
 }
 
+export async function getExerciseModel(id) {
+  if (!idPattern.test(id)) throw new PracticeError("Exercise not found.", 404);
+  const folder = path.join(problemsRoot, id);
+  const model = (await optionalFile(path.join(folder, "model.txt")))?.trim();
+  if (!model) {
+    if (await optionalFile(path.join(folder, "Solution.java")) === null) {
+      throw new PracticeError("Exercise not found.", 404);
+    }
+    return null;
+  }
+  if (!/^[a-z-]+\/[A-Za-z]+\.java$/.test(model)) {
+    throw new PracticeError("Exercise Java model is invalid.", 500);
+  }
+  return path.join(practiceRoot, "support", model);
+}
+
 export async function getExercise(id, requestedAttempt = null) {
   if (!idPattern.test(id)) throw new PracticeError("Exercise not found.", 404);
   const folder = path.join(problemsRoot, id);

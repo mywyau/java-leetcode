@@ -1,6 +1,30 @@
-# LeetCode practice in Java
+# Java Practice guide
 
 Practise the [NeetCode 150](https://neetcode.io/practice/practice/neetcode150) in Java. The track covers 150 problems across 18 interview topics. Every exercise has a local prompt, a blank implementation, a hint and runnable examples. The selection, topic order and difficulty come from the [published curriculum index](https://github.com/neetcode-gh/leetcode/blob/main/.problemSiteData.json).
+
+## Practise in the browser
+
+With Node.js 22, Bash, and JDK 21 or newer, run the local Next.js app from `leetcode-practice/`.
+
+```bash
+cd web
+npm ci
+npm run dev
+```
+
+Open [Java Practice](http://127.0.0.1:3000) and pick a topic or browse every exercise. In the [exercise workspace](http://127.0.0.1:3000/exercises), you can reveal hints and edit `Solution.java`. **Run checks** saves your code and runs the existing checker. **Fresh attempt** saves your edits and opens the original starter in a new numbered attempt. Use the attempt menu to read an earlier solution.
+
+Use the **Theme** menu in the header to change the colour scheme. Select **Monochrome** for black, white, and grey. The app remembers the selection in that browser.
+
+Use **Hide instructions** to give the editor the full workspace width. For more room, click the sidebar icon next to the exercise count. Both panels can be restored independently.
+
+The Java editor highlights syntax and matches brackets. Use **Tab** or **Shift+Tab** to adjust indentation, **Cmd+F** or **Ctrl+F** to find text, **Cmd+S** or **Ctrl+S** to save, and **Cmd+Enter** or **Ctrl+Enter** to run checks. Press **Esc**, then **Tab** to move focus out of the editor.
+
+Type a dot or press **Ctrl+Space** after a Java variable or class to see member suggestions. Choose a suggestion with **Enter** or **Tab**. For an array, try `numbers.` to see `length` and `clone()`. Add `import java.util.Arrays;` and try `Arrays.` for methods like `sort` and `copyOf`. The editor underlines compiler errors in unsaved code. Hover over an underline or its gutter marker to read the message.
+
+The browser and terminal use the same `attempts/` directory. The app runs Java on your machine and is intended for local practice.
+
+## Practise in the terminal
 
 From the repository root, use Bash and JDK 21 or newer.
 
@@ -21,26 +45,6 @@ For list, tree and graph problems, the runner puts the judge's node type next to
 Run `start` or `retry` in the integrated terminal of your repository window. The runner uses the `code` command to add the numbered attempt as a project folder and open its `Solution.java` in a tab in that same window. Each attempt has its own Java classpath, so the Java extension can resolve the correct `Solution` and any local node types. Once the project finishes importing, type a dot after an object to see its methods. Saving with **Cmd+S** or **Ctrl+S** formats the file and organises imports.
 
 From an external terminal, the runner targets the last active VS Code window. If the `code` command is unavailable, choose **File > Add Folder to Workspace** in your repository window, select the printed attempt folder, and open its `Solution.java`.
-
-## Practise in the browser
-
-With Node.js 22, Bash, and JDK 21 or newer, run the local Next.js app from `leetcode-practice/`.
-
-```bash
-cd web
-npm ci
-npm run dev
-```
-
-Open [Java Practice](http://127.0.0.1:3000) to browse exercises, reveal hints, and edit `Solution.java`. **Run checks** saves your code and runs the existing checker. **Fresh attempt** saves your edits and opens the original starter in a new numbered attempt. Use the attempt menu to read an earlier solution.
-
-Use the **Theme** menu in the header to change the colour scheme. Select **Monochrome** for black, white, and grey. The app remembers the selection in that browser.
-
-Click the sidebar icon next to the exercise count to give the editor more space. Click the same icon to restore the list and filters.
-
-The Java editor highlights syntax and matches brackets. Use **Tab** or **Shift+Tab** to adjust indentation, **Cmd+F** or **Ctrl+F** to find text, **Cmd+S** or **Ctrl+S** to save, and **Cmd+Enter** or **Ctrl+Enter** to run checks. Press **Esc**, then **Tab** to move focus out of the editor.
-
-The browser and terminal use the same `attempts/` directory. The app runs Java on your machine and is intended for local practice.
 
 ## List questions by topic
 
@@ -154,14 +158,8 @@ Each exercise starts with a small design problem in `Solution.java`. Read the pr
 4. At the bottom of your attempt, leave a Java comment answering three questions. What information did you keep as you scanned the input? Why was it enough? How much time and extra space did you use?
 5. A day or two later, run `./practice retry two-sum` and solve it from a blank method. Compare the two numbered files afterward. If you needed the hint again, revisit the problem next week.
 
-Use `./practice list` to see the available problems. Replace `two-sum` in any command with another problem ID. `check` always runs the newest attempt for that problem. Your attempts stay under `attempts/<problem>/<number>/` and are ignored by Git.
+Use `./practice list` to see the available problems. Replace `two-sum` in any command with another problem ID. `check` runs the newest attempt by default. Pass an attempt number after the problem ID to check a specific attempt. Your attempts stay under `attempts/<problem>/<number>/` and are ignored by Git.
 
-## Java walkthroughs for the original starters
-
-| Problem ID | Try on LeetCode | Compare after solving |
-| --- | --- | --- |
-| `two-sum` | [Two Sum](https://leetcode.com/problems/two-sum/) | [Java reference](../app/src/main/java/dsa/hash_maps/TwoSum.java) |
-| `binary-search` | [Binary Search](https://leetcode.com/problems/binary-search/) | [Java reference](../app/src/main/java/dsa/searching/BinarySearchExample.java) |
-| `valid-parentheses` | [Valid Parentheses](https://leetcode.com/problems/valid-parentheses/) | [Java reference](../app/src/main/java/dsa/stacks_and_queues/ValidParentheses.java) |
+## Add an exercise
 
 To add your own problem, copy a folder in `problems/` to a new lowercase, hyphenated ID. Update its prompt, hint, blank solution signature, and checks. The runner lists it under **Additional problems**. To put it in a topic, add a matching row to [curriculum.tsv](curriculum.tsv).
