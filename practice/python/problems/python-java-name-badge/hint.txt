@@ -1,0 +1,1 @@
+Assign the name to an attribute on self inside __init__.

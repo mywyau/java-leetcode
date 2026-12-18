@@ -1,0 +1,1 @@
+Dividing by 10 drops the rightmost digit. Give zero one digit even though it needs no divisions.

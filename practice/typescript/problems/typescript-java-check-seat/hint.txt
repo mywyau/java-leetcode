@@ -1,0 +1,1 @@
+Check row against seats.length before accessing that row. Then check column against that row’s length. Both indices must be nonnegative.

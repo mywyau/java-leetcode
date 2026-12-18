@@ -1,0 +1,2 @@
+Use a Deque of tag names as a stack. A closing tag must match the most
+recently opened name. Pop that name when it matches.

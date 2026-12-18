@@ -1,0 +1,1 @@
+A parameter type can describe only the method the caller needs. Printer requires print and DocumentScanner requires scan.

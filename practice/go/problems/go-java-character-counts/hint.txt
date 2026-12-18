@@ -1,0 +1,1 @@
+Initialise a map[byte]int. Walk the input by index and increment the count of each byte.

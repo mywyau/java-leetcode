@@ -1,0 +1,1 @@
+An index into a Go string gives you a byte. Use an indexed loop to compare each byte with target.

@@ -1,0 +1,7 @@
+Check whether a seat is open
+
+Implement is_available(seats, row, column). The chart is a list of rows, and each row is a list of "O" (open) and "X" (taken) strings. Return True if the requested seat is open and False if it is taken or the position is outside the chart.
+
+Indices start at zero. Rows can be empty and can have different lengths. Negative indices count as outside the chart.
+
+Example: With [["O", "X"], ["O"]], (1, 0) is open, (0, 1) is taken, and (1, 1) is outside the chart.

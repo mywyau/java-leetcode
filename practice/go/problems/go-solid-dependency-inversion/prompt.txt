@@ -1,0 +1,5 @@
+Supply checkout with a payment gateway
+
+Dependency Inversion. The checkout should use the PaymentGateway abstraction so the caller can choose an integration.
+
+NewCheckout currently accepts a gateway but creates its own CardGateway. Store and use the supplied gateway. Pay should forward the amount in cents exactly once and return the gateway's decision.

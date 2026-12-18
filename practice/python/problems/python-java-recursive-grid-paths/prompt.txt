@@ -1,0 +1,5 @@
+Count paths through a grid recursively
+
+Implement count_paths(rows, columns) using recursion. Start at the top left and count paths to the bottom right. Each move goes one square down or right. Each dimension is from 1 to 10.
+
+A 2-by-2 grid has two paths. A 1-by-1 grid has one path with zero moves.

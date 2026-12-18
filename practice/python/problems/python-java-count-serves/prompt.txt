@@ -1,0 +1,5 @@
+Count serve events
+
+Count how many times the word "serve" appears in events. Each element is a name or "serve". Count every serve event, even when nobody is waiting. Return zero for an empty list.
+
+count_serves(["Jo", "serve", "serve", "Li"]) returns 2.

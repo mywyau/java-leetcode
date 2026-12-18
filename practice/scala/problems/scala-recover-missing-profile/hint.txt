@@ -1,0 +1,1 @@
+Use try and catch with a case for ProfileNotFoundException. Let other exceptions propagate through the method.

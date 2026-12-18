@@ -1,0 +1,5 @@
+Compute a factorial recursively
+
+Implement factorial(n) using recursion. The input is an integer from 0 through 20. Return an int64 and use 0! = 1.
+
+factorial(4) returns 24.

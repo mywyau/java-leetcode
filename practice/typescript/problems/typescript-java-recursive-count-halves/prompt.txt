@@ -1,0 +1,3 @@
+Count matches by splitting an array
+
+Implement count(numbers, target) by splitting each range with two or more values in half, recursively counting both halves, and adding their counts. An empty range contributes zero. Leave the input unchanged.

@@ -1,0 +1,1 @@
+Keep the argument as an instance attribute. Let the caller decide which gateway to pass into Checkout.

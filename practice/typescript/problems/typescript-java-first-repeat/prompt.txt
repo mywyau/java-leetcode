@@ -1,0 +1,5 @@
+Find the first repeated word
+
+Scan the nonempty words from left to right. Return the first word you encounter for a second time. Return an empty string when all the words are distinct. Compare words case-sensitively.
+
+For ["red", "blue", "blue", "red"], return "blue".

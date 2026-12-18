@@ -1,0 +1,2 @@
+A HashSet tracks readings you have already seen. Its add method returns
+false when the reading is already in the set.

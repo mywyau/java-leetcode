@@ -1,0 +1,5 @@
+Create a rectangle two ways
+
+Implement Rectangle(width, height) for a rectangle and Rectangle(width) for a square. Each dimension is an integer from 1 through 100. area() returns width times height.
+
+Rectangle(3, 4).area() returns 12. Rectangle(5).area() returns 25.

@@ -1,0 +1,1 @@
+Use push and pop on an array. Join the surviving letters when the commands finish.

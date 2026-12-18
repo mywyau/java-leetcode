@@ -1,0 +1,1 @@
+For each code, `counts.get(code, 0)` returns its previous count, defaulting to zero. Add one and save the new count under the same key.

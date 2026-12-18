@@ -1,0 +1,1 @@
+Use a Set of readings you have already seen. Test seen.has(reading) before adding the current reading.

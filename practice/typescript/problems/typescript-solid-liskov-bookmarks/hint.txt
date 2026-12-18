@@ -1,0 +1,1 @@
+Check which pages the subclass rejects. goToChapter can go to a chapter’s start without narrowing the behavior of goToPage.

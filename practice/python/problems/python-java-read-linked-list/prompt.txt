@@ -1,0 +1,5 @@
+Follow linked-list nodes
+
+Return the values of a singly linked list from head to tail. An empty list has a head of None. Traverse the list without changing its links. The runner supplies ListNode with val and next attributes.
+
+For 4 → 7 → 4 → None, return [4, 7, 4].

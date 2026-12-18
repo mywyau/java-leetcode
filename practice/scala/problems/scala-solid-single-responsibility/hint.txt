@@ -1,0 +1,1 @@
+Keep the checkout entry point. Extract the pricing and formatting so each can change separately.

@@ -1,0 +1,1 @@
+A for...of loop visits each character in text. Increment a count when the character matches target.

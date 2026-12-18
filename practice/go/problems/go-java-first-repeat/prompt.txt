@@ -1,0 +1,5 @@
+Find the first repeated word
+
+Scan the word slice from left to right. Return the first word you encounter for a second time, or an empty string if every word is distinct. Input words are nonempty and case-sensitive.
+
+For ["red", "blue", "blue", "red"], return "blue".

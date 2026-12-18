@@ -1,0 +1,1 @@
+Start at head, append the node's val, and follow next until you reach None.

@@ -1,0 +1,1 @@
+Use % 10 to read the last digit and // 10 to remove it.

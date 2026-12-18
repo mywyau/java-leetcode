@@ -1,0 +1,1 @@
+Store the constructor parameter in an instance field and read it using this.

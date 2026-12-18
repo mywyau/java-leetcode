@@ -1,0 +1,10 @@
+Validate nested markup
+
+Implement hasValidNesting(String[] tokens). Each token is an opening tag
+such as "<note>" or a closing tag such as "</note>". Tag names are lowercase
+letters, with no attributes or self-closing tags. Return true if every tag
+closes in the correct order, otherwise return false. An empty array is valid.
+
+Valid: ["<note>", "<title>", "</title>", "</note>"]
+
+Invalid: ["<note>", "<title>", "</note>", "</title>"]

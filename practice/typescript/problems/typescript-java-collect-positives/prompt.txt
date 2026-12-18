@@ -1,0 +1,5 @@
+Collect positive values
+
+Return a new array with the positive integers from values. Preserve input order and keep repeated values. Zero is excluded.
+
+For [3, 0, -2, 3, 1], return [3, 3, 1].

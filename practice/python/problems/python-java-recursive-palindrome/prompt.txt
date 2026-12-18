@@ -1,0 +1,5 @@
+Check a palindrome recursively
+
+Implement is_palindrome(text) using recursion. The input contains up to 100 ASCII letters or digits. Compare characters exactly, including case. An empty string counts as a palindrome.
+
+is_palindrome("racecar") returns True. is_palindrome("abca") returns False.

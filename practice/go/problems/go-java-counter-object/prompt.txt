@@ -1,0 +1,5 @@
+Build a counter object
+
+Implement NewCounter(start) to create a Counter with the starting value, Add(change) to update it, and Value() to report its current value. Each counter keeps its own total.
+
+After NewCounter(4) followed by Add(-2), Value() returns 2.

@@ -1,0 +1,1 @@
+Check row against len(seats) before indexing the chart. Then check column against the length of that row. Reject both negative indices.

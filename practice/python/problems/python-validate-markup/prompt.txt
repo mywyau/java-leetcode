@@ -1,0 +1,7 @@
+Validate nested markup
+
+Implement has_valid_nesting(tokens). Each token is an opening tag such as "<note>" or a closing tag such as "</note>". Tag names are lowercase letters, with no attributes or self-closing tags. Return True if every tag closes in the correct order, otherwise return False. An empty list is valid.
+
+Valid: ["<note>", "<title>", "</title>", "</note>"]
+
+Invalid: ["<note>", "<title>", "</note>", "</title>"]

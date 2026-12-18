@@ -1,0 +1,1 @@
+An absent key in a map[string]int reads as zero. Initialise the map, then increment counts[code] for each code.

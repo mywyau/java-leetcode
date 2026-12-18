@@ -1,0 +1,1 @@
+Append arrivals to a slice. Keep an index for the next person waiting and advance it after each successful serve.

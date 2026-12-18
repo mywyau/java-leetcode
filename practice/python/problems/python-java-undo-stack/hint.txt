@@ -1,0 +1,1 @@
+Use a list as a stack. Append a letter and pop the last letter when processing "undo".

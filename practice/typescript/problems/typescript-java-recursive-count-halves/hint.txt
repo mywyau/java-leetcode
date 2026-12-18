@@ -1,0 +1,1 @@
+Use integer index bounds and Math.floor to compute the midpoint.

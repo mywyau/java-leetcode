@@ -1,0 +1,1 @@
+Look for a base case when only one route remains. Add the results from the two possible first moves.

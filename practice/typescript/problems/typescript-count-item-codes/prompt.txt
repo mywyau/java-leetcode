@@ -1,0 +1,3 @@
+Count occurrences of item codes
+
+Implement countCodes(codes). Return a Map whose keys are the distinct item codes and whose values are their counts. Codes are case-sensitive. For ["pen", "pad", "pen"], the map contains "pen" → 2 and "pad" → 1. An empty input yields an empty Map.

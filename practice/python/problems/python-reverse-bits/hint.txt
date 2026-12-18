@@ -1,0 +1,1 @@
+Read bits from one end and place them at the other. Process exactly 32 positions.

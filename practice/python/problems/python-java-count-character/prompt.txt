@@ -1,0 +1,5 @@
+Count one character
+
+Use a for loop over text to count occurrences of the one-character string target. Count uppercase and lowercase separately. An empty string has zero matches.
+
+count_character("banana", "a") returns 3. count_character("Aa", "A") returns 1.

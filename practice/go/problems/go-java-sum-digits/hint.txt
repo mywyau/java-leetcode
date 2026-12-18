@@ -1,0 +1,1 @@
+Use number % 10 to read the rightmost digit and number /= 10 to remove it.

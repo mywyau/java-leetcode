@@ -1,0 +1,5 @@
+Recover from a missing profile
+
+Implement displayName(store, userID). Call Lookup once with userID and return the name unchanged on success.
+
+If the error is ErrProfileNotFound or wraps it, return "Guest" and nil. For any other failure, return the original error to the caller.

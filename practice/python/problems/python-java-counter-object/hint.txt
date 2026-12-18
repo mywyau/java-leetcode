@@ -1,0 +1,1 @@
+Store the total on self so every counter has its own value.

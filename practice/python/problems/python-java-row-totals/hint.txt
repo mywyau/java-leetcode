@@ -1,0 +1,1 @@
+Reset the running sum for each row and append it after the inner loop ends.

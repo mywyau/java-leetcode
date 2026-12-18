@@ -1,0 +1,5 @@
+Create a rectangle two ways
+
+Implement Rectangle(width, height) for a rectangle and Rectangle(width) for a square. Dimensions are integers from 1 through 100. area() returns width times height.
+
+A 3-by-4 rectangle has area 12. A square with side 5 has area 25.

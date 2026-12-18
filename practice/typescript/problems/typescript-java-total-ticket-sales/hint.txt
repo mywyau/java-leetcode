@@ -1,0 +1,1 @@
+Start a running total at zero and add each count with a for...of loop.

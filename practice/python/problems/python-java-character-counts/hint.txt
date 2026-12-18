@@ -1,0 +1,1 @@
+Iterate over the characters in text. Look up the current count with counts.get(character, 0) before incrementing it.

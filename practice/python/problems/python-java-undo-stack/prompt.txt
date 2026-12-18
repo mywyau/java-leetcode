@@ -1,0 +1,5 @@
+Undo edits with a stack
+
+Process commands from left to right. A single lowercase letter appends that letter. "undo" removes the latest letter still present. Ignore undo when there is nothing to remove. Return the surviving letters in their original order.
+
+apply_edits(["a", "b", "undo", "c"]) returns "ac".

@@ -1,0 +1,278 @@
+"use client";
+
+import dynamic from "next/dynamic";
+import { useEffect, useRef, useState } from "react";
+import { languageNames, selectLanguage } from "../../lib/languages.js";
+import { normalizeTopic } from "../../lib/topics.js";
+import ExerciseLibrary from "./ExerciseLibrary.jsx";
+
+const CodeEditor = dynamic(() => import("./CodeEditor.jsx"), {
+  ssr: false,
+  loading: () => <div className="code-editor editor-loading" role="status">Loading editor…</div>,
+});
+
+async function exerciseRequest(id, options, attempt = "") {
+  const url = "/api/exercises/" + encodeURIComponent(id) + (attempt ? "?attempt=" + attempt : "");
+  const response = await fetch(url, { cache: "no-store", ...options });
+  let data;
+  try {
+    data = await response.json();
+  } catch {
+    throw new Error("Could not reach the local practice runner.");
+  }
+  if (!response.ok) throw new Error(data.error ?? "The local runner returned an error.");
+  return data;
+}
+
+function PromptText({ text }) {
+  return text.split(/\n\s*\n/).map((block, index) => {
+    if (/^https:\/\/leetcode\.com\/problems\/[a-z0-9-]+\/?$/i.test(block)) {
+      return null;
+    }
+    const preserveLines = /^(?:[ \t]{2,}|[-*] )/m.test(block);
+    return <p key={index}>{preserveLines ? block : block.replace(/\s*\n[ \t]*/g, " ")}</p>;
+  });
+}
+
+export default function PracticeWorkspace({ catalog, initial, initialExercise, initialTopic }) {
+  const [selected, setSelected] = useState(initial);
+  const [exercise, setExercise] = useState(initialExercise);
+  const [code, setCode] = useState(initialExercise.code);
+  const [editorRevision, setEditorRevision] = useState(0);
+  const [pending, setPending] = useState(null);
+  const [result, setResult] = useState(null);
+  const [error, setError] = useState("");
+  const [hintVisible, setHintVisible] = useState(false);
+  const [libraryCollapsed, setLibraryCollapsed] = useState(false);
+  const [instructionsCollapsed, setInstructionsCollapsed] = useState(false);
+  const prompt = useRef(null);
+
+  const dirty = code !== exercise.code;
+  const archived = exercise.attempt !== exercise.latest;
+  const disabled = Boolean(pending) || archived;
+
+  useEffect(() => {
+    if (!dirty) return;
+    function warnBeforeLeaving(event) {
+      event.preventDefault();
+      event.returnValue = "";
+    }
+    window.addEventListener("beforeunload", warnBeforeLeaving);
+    return () => window.removeEventListener("beforeunload", warnBeforeLeaving);
+  }, [dirty]);
+
+  function applyExercise(next) {
+    setExercise(next);
+    setCode(next.code);
+  }
+
+  async function openExercise(item, language = selectLanguage(item, exercise.language), attempt = "") {
+    if (pending) return;
+    if (dirty && !window.confirm("Leave this attempt and discard its unsaved edits?")) return;
+    setPending("open");
+    setError("");
+
+    try {
+      const next = await exerciseRequest(item.variants[language], undefined, attempt);
+      applyExercise(next);
+      if (selected.id !== item.id || exercise.language !== language) {
+        setHintVisible(false);
+        if (prompt.current) prompt.current.scrollTop = 0;
+      }
+      setSelected(item);
+      setResult(null);
+      setEditorRevision((revision) => revision + 1);
+
+      const url = new URL(window.location.href);
+      url.searchParams.set("exercise", item.id);
+      url.searchParams.set("language", language);
+      if (normalizeTopic(url.searchParams.get("topic")) === item.topic) url.searchParams.set("topic", item.topic);
+      else url.searchParams.delete("topic");
+      window.history.replaceState(null, "", url);
+    } catch (failure) {
+      setError(failure.message);
+    } finally {
+      setPending(null);
+    }
+  }
+
+  async function submit(action) {
+    if (disabled) return;
+    setPending(action);
+    setError("");
+    if (action !== "save") setResult(null);
+
+    try {
+      const next = await exerciseRequest(selected.variants[exercise.language], {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ action, code, version: exercise.version }),
+      });
+      applyExercise(next.exercise);
+      if (next.result) setResult(next.result);
+      if (action === "reset") setEditorRevision((revision) => revision + 1);
+    } catch (failure) {
+      setError(failure.message);
+    } finally {
+      setPending(null);
+    }
+  }
+
+  let outputState = "Ready";
+  let outputText = "Run checks to see your results.";
+  if (pending === "run") {
+    outputState = "Running";
+    outputText = "Running checks…";
+  } else if (result) {
+    outputState = result.passed ? "Passed" : "Failed";
+    outputText = result.output || (result.passed ? "All checks passed." : "Checks failed.");
+  }
+
+  return (
+    <div className="app">
+      <div className="workspace" data-library-collapsed={libraryCollapsed}>
+        <ExerciseLibrary
+          catalog={catalog}
+          initialTopic={initialTopic}
+          activeId={selected.id}
+          activeTopic={selected.topic}
+          disabled={Boolean(pending)}
+          collapsed={libraryCollapsed}
+          onToggle={() => setLibraryCollapsed((collapsed) => !collapsed)}
+          onSelect={(item) => {
+            if (item.id !== selected.id) void openExercise(item);
+          }}
+        />
+
+        <main className="main-area">
+          <div className="exercise-header">
+            <p className="exercise-category">{selected.topic}</p>
+            <h1>{selected.title}</h1>
+          </div>
+
+          {error ? <p className="error-message" role="alert">{error}</p> : null}
+
+          <div
+            className="work-panels"
+            aria-busy={pending === "open"}
+            data-instructions-collapsed={instructionsCollapsed}
+          >
+            <section className="panel prompt-panel" aria-labelledby="prompt-title">
+              <div className="panel-toolbar prompt-toolbar">
+                <h2 id="prompt-title">Instructions</h2>
+                {selected.difficulty ? (
+                  <span className="difficulty" data-difficulty={selected.difficulty.toLowerCase()}>
+                    {selected.difficulty}
+                  </span>
+                ) : null}
+                <button
+                  className="secondary-button instructions-toggle"
+                  type="button"
+                  aria-controls="exercise-instructions"
+                  aria-expanded={!instructionsCollapsed}
+                  onClick={() => setInstructionsCollapsed((collapsed) => !collapsed)}
+                >
+                  {instructionsCollapsed ? "Show instructions" : "Hide instructions"}
+                </button>
+              </div>
+              <div className="prompt-content" id="exercise-instructions" ref={prompt} hidden={instructionsCollapsed}>
+                <div className="prompt-text"><PromptText text={exercise.prompt} /></div>
+                {exercise.hint ? (
+                  <div className="hint-area">
+                    <button
+                      className="hint-button"
+                      type="button"
+                      aria-expanded={hintVisible}
+                      aria-controls="exercise-hint"
+                      onClick={() => setHintVisible((visible) => !visible)}
+                    >
+                      <span aria-hidden="true">{hintVisible ? "−" : "+"}</span>
+                      {hintVisible ? "Hide hint" : "Show hint"}
+                    </button>
+                    <div id="exercise-hint" className="hint-content" hidden={!hintVisible}>
+                      <PromptText text={exercise.hint} />
+                    </div>
+                  </div>
+                ) : null}
+              </div>
+            </section>
+
+            <div className="solution-panels">
+              <section className="panel editor-panel" aria-labelledby="editor-title">
+                <div className="panel-toolbar editor-toolbar">
+                  <h2 id="editor-title">{exercise.sourceFile}</h2>
+                  <div className="editor-options">
+                    <select
+                      aria-label="Language"
+                      value={exercise.language}
+                      disabled={Boolean(pending)}
+                      onChange={(event) => openExercise(selected, event.target.value)}
+                    >
+                      {Object.keys(selected.variants).map((language) => (
+                        <option key={language} value={language}>{languageNames[language]}</option>
+                      ))}
+                    </select>
+                    {exercise.attempts.length > 0 ? (
+                      <select
+                        aria-label="View attempt"
+                        value={exercise.attempt ?? ""}
+                        disabled={Boolean(pending)}
+                        onChange={(event) => openExercise(selected, exercise.language, event.target.value)}
+                      >
+                        {exercise.attempts.map((number) => (
+                          <option key={number} value={number}>
+                            {"Attempt " + number + (number === exercise.latest ? " (current)" : "")}
+                          </option>
+                        ))}
+                      </select>
+                    ) : <span className="starter-label">Starter code</span>}
+                  </div>
+                </div>
+
+                <CodeEditor
+                  key={editorRevision}
+                  exerciseId={selected.variants[exercise.language]}
+                  language={exercise.language}
+                  sourceFile={exercise.sourceFile}
+                  initialCode={code}
+                  readOnly={disabled}
+                  onChange={(nextCode) => {
+                    setCode(nextCode);
+                    setResult(null);
+                  }}
+                  onSave={() => submit("save")}
+                  onRun={() => submit("run")}
+                />
+
+                <div className="editor-actions">
+                  <span className="save-status" aria-live="polite">
+                    {archived ? "Archived attempt" : dirty ? "Unsaved edits" : exercise.attempt ? "Saved locally" : ""}
+                  </span>
+                  <div className="action-buttons">
+                    <button type="button" className="quiet-button" disabled={disabled} onClick={() => submit("reset")}>
+                      {pending === "reset" ? "Starting…" : "Fresh attempt"}
+                    </button>
+                    <button type="button" className="secondary-button" disabled={disabled || !dirty} onClick={() => submit("save")}>
+                      {pending === "save" ? "Saving…" : "Save"}
+                    </button>
+                    <button type="button" className="primary-button" disabled={disabled} onClick={() => submit("run")}>
+                      <span aria-hidden="true">▶</span> {pending === "run" ? "Running…" : "Run checks"}
+                    </button>
+                  </div>
+                </div>
+              </section>
+
+              <section className="panel output-panel" aria-labelledby="output-title">
+                <div className="panel-toolbar">
+                  <h2 id="output-title">Check output</h2>
+                  <span className={"output-status " + outputState.toLowerCase()} role="status">{outputState}</span>
+                </div>
+                <pre className={"check-output " + (result || pending === "run" ? "has-output" : "")}>{outputText}</pre>
+              </section>
+            </div>
+          </div>
+        </main>
+      </div>
+    </div>
+  );
+}

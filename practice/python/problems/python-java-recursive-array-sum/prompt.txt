@@ -1,0 +1,5 @@
+Sum a list recursively
+
+Implement sum(numbers) using recursion. The list has up to 100 integers, including negative values. Return zero for an empty list.
+
+For [4, -2, 7], return 9. Leave the input intact and recurse without copying the list.

@@ -1,0 +1,7 @@
+Count occurrences of item codes
+
+Implement countCodes(String[] codes). Return a map from each distinct item
+code to its number of occurrences. Codes are case-sensitive. Return an empty
+map for an empty array.
+
+Example: ["pen", "pad", "pen"] → {"pen"=2, "pad"=1}

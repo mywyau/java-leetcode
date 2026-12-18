@@ -1,0 +1,5 @@
+Sum the decimal digits
+
+Implement sumDigits(number). Return the sum of the decimal digits of a nonnegative integer. Use a loop and return zero for an input of zero.
+
+For 4027, return 13.

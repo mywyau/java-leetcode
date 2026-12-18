@@ -1,0 +1,1 @@
+Start a total at 0.0. Divide by len(readings) after adding each reading. Handle the empty list before dividing.

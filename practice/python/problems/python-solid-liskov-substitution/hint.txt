@@ -1,0 +1,1 @@
+A Python protocol describes the operations an object must provide. A method that always raises still appears to be available to the caller.

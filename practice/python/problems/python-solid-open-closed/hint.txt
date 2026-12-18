@@ -1,0 +1,1 @@
+Delegate each discount calculation to amount_off. PriceCalculator can subtract the returned amount regardless of the discount class.

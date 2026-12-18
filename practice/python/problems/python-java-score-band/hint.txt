@@ -1,0 +1,1 @@
+Check the highest cutoff first. That leaves fewer cases for the next branch.

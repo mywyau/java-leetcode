@@ -1,0 +1,5 @@
+Find the positions of serve events
+
+Return the zero-based positions of all "serve" events in arrival order. Return an empty list if there are none.
+
+serve_positions(["Jo", "serve", "serve", "Li"]) returns [1, 2].

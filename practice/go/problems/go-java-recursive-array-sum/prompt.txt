@@ -1,0 +1,5 @@
+Sum a slice recursively
+
+Implement sum(numbers) using recursion. Return the sum as an int64. The slice can contain up to 100 integers including negative values. An empty slice has sum zero. Leave the input unchanged.
+
+For [4, -2, 7], return 9.

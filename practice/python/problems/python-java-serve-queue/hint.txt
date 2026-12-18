@@ -1,0 +1,1 @@
+A collections.deque can append names and remove the first name with popleft().

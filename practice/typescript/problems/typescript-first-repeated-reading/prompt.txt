@@ -1,0 +1,7 @@
+Find the first repeated reading
+
+Implement firstRepeat(readings). Scan the integer readings from left to right and return the first value you encounter for a second time. Return null if all values are distinct or there are no readings.
+
+Example: [8, 3, 3, 8] → 3 because the second 3 appears before the second 8.
+
+Can you solve it in one pass?

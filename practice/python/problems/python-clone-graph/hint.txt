@@ -1,0 +1,1 @@
+Remember each cloned node before visiting its neighbors so cycles reuse the existing copy.

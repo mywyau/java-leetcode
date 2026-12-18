@@ -1,0 +1,1 @@
+Check the digits, then use strconv.Atoi. Handle the conversion error before using the parsed value, and check the port range.

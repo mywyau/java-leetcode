@@ -1,0 +1,1 @@
+Use an indexed loop. Read numbers[i] and append it to a new array.

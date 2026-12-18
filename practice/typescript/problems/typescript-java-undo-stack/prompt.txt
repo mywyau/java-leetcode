@@ -1,0 +1,5 @@
+Undo edits with a stack
+
+Process commands from left to right. A lowercase letter appends that letter. "undo" removes the latest letter still present. Ignore an undo when there is nothing to remove. Return the surviving letters in order.
+
+["a", "b", "undo", "c"] returns "ac".

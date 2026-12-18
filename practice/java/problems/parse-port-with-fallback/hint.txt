@@ -1,0 +1,1 @@
+Trim the text and check that all characters are digits from 0 to 9. Integer.parseInt can still throw NumberFormatException for a value outside the integer range. Catch that exception close to the parsing call.

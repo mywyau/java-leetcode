@@ -1,0 +1,5 @@
+Count decimal digits
+
+Count the decimal digits of a nonnegative integer using a loop and integer division. Zero has one digit.
+
+count_digits(4027) returns 4. count_digits(0) returns 1.

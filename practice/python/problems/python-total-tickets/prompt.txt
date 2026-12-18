@@ -1,0 +1,7 @@
+Total ticket sales
+
+Implement total_tickets(daily_sales). The list contains the number of tickets sold each day. Return the total number of tickets sold. An empty list represents zero sales.
+
+Example: [2, 0, 5] → 7
+
+Try keeping a running total with a for loop.

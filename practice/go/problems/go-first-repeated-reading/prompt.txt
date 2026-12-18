@@ -1,0 +1,5 @@
+Find the first repeated reading
+
+Implement firstRepeat(readings). Scan left to right and return the first number you encounter for a second time, along with true. If nothing repeats, return 0 and false. Zero is itself a valid repeated value.
+
+For [8, 3, 3, 8], return (3, true). For [0, 0], return (0, true).

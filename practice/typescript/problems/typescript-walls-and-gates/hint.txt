@@ -1,0 +1,1 @@
+Start a breadth-first search from all gates at once.

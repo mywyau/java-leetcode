@@ -1,0 +1,1 @@
+Keep the write in Checkout and separate the calculation and formatting. The receipt text and returned error should stay the same.

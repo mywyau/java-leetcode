@@ -1,0 +1,2 @@
+Create a String array of the same length. At each index, write "Label for "
+followed by the order ID at that index.

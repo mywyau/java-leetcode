@@ -1,3 +1,7 @@
+# Next.js dependencies and build output
+/node_modules/
+/.next/
+
 # Java output and runtime diagnostics
 *.class
 *.log

@@ -1,0 +1,5 @@
+Format order labels
+
+Implement createLabels(orderIDs). Return a new slice with one string in the form "Label for <id>" for each order ID. Keep duplicates and input order. An empty input produces an empty result.
+
+For [7, 2, 7], return ["Label for 7", "Label for 2", "Label for 7"].

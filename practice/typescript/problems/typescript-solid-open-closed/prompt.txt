@@ -1,0 +1,7 @@
+Add a loyalty discount
+
+Open/Closed. A stable class should accept new behavior through extension.
+
+PriceCalculator currently has a branch per discount type. Refactor total so it works with any object implementing Discount. Keep NoDiscount and TenPercentDiscount working. Complete LoyaltyDiscount so it takes 200 cents off, capped at the subtotal. All subtotals are nonnegative.
+
+For a subtotal of 1000 cents, the three totals are 1000, 900, and 800.

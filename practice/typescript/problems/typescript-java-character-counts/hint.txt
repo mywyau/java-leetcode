@@ -1,0 +1,1 @@
+Iterate over the characters with for...of. Use counts.get(character) ?? 0 for the count so far.

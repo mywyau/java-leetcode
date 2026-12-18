@@ -1,0 +1,1 @@
+Use an array to represent a heap. A node at index i has children at 2 * i + 1 and 2 * i + 2 if those indices exist.

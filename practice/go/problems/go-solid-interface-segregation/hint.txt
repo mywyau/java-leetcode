@@ -1,0 +1,1 @@
+A Printer already has Print and a DocumentScanner already has Scan. The desks can call those methods directly.

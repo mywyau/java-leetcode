@@ -1,0 +1,1 @@
+Check the amount before subtracting. Raise ValueError for an invalid amount.

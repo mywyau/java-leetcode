@@ -1,0 +1,1 @@
+Map original nodes to new nodes so both the next and random links can target the copies.

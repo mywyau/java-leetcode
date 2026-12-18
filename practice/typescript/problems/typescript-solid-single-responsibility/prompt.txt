@@ -1,0 +1,7 @@
+Separate checkout pricing from receipt formatting
+
+Single Responsibility. Pricing rules and receipt formatting should be easy to change independently.
+
+Checkout currently calculates tax, formats a receipt, and passes it to a writer. Give the pricing and formatting separate places to change. Keep Checkout(write) and complete(subtotalInCents) as the entry point for nonnegative subtotals.
+
+Tax is 10% rounded down to the nearest cent. complete(1000) passes "Total: 1100 cents" to the supplied writer.

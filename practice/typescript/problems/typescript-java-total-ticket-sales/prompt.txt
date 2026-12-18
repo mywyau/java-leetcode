@@ -1,0 +1,5 @@
+Total ticket sales
+
+Implement totalTickets(dailySales). Return the sum of the nonnegative ticket counts. An empty array means zero sales. The total fits in a JavaScript safe integer.
+
+[2, 0, 5] returns 7. [2000000000, 2000000000] returns 4000000000.

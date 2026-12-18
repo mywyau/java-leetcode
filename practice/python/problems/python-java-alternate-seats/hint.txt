@@ -1,0 +1,1 @@
+Use range(0, len(points), 2) to skip one index after each visit.

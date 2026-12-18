@@ -1,0 +1,1 @@
+The constructor takes an optional height. Use the width when no height was supplied.

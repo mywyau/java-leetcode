@@ -1,0 +1,1 @@
+Call read inside try and close inside finally. The finally block runs even when read throws.

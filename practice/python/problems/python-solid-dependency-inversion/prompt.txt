@@ -1,0 +1,5 @@
+Supply checkout with a payment gateway
+
+Dependency Inversion. Checkout should depend on the PaymentGateway protocol so callers can choose an integration.
+
+The current constructor accepts a gateway but creates a CardGateway internally. Make Checkout store and use the supplied gateway. Keep the constructor and pay method. Forward the amount in cents to charge once and return its decision. CardGateway accepts positive amounts. The checks also use a fake gateway that can decline a payment.

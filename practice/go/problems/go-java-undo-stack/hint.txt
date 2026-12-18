@@ -1,0 +1,1 @@
+Use a byte slice as a stack. To pop the last byte, keep the slice up to len(stack)-1.

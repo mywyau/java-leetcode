@@ -1,0 +1,3 @@
+Introduce yourself with a name badge
+
+Implement NameBadge so each object stores its name. greeting() returns "Hi, I'm " followed by the stored name. Creating another badge leaves the first one unchanged.

@@ -1,0 +1,5 @@
+Collect positive values
+
+Return a new slice containing only the positive integers in values. Preserve their input order and keep repeats. Zero is excluded.
+
+For [3, 0, -2, 3, 1], return [3, 3, 1].

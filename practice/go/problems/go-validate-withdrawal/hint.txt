@@ -1,0 +1,1 @@
+Check the amount before subtracting. Use errors.New or fmt.Errorf to describe the failure, and return nil for the error on success.

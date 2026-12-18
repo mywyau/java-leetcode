@@ -1,0 +1,1 @@
+Keep availability on each LibraryBook. Borrow and GiveBack can change the receiver through a pointer.

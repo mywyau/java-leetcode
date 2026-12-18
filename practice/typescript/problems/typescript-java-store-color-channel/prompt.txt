@@ -1,0 +1,5 @@
+Encode a colour channel as a signed byte
+
+Implement encodeChannel(channel) and decodeChannel(encoded). A channel ranges from 0 through 255. Convert it to a signed eight-bit value in -128 through 127, and decode that signed value back to its original channel.
+
+Encoding 100 gives 100. Encoding 255 gives -1. Decoding -1 gives 255.

@@ -1,0 +1,1 @@
+Use one loop over the indices. Each Map.set call overwrites any earlier label for the same ID.

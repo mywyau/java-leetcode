@@ -1,0 +1,1 @@
+Make Checkout hold a PaymentGateway. Assign the argument to that field in NewCheckout.

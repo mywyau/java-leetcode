@@ -1,0 +1,5 @@
+Introduce yourself with a name badge
+
+Implement NewNameBadge(name) to store the name and Greeting() to return "Hi, I'm " followed by that name. Creating another badge leaves the first one unchanged.
+
+NewNameBadge("Jo").Greeting() returns "Hi, I'm Jo".

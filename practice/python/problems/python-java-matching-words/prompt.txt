@@ -1,0 +1,5 @@
+Compare two strings
+
+Return True if the strings first and second contain exactly the same characters in the same order. Case and whitespace matter.
+
+same_word("map", "Map") returns False. Two strings containing "map" return True.

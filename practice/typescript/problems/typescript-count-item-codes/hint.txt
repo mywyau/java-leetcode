@@ -1,0 +1,1 @@
+Use (counts.get(code) ?? 0) + 1 for the new count, then store it with counts.set(code, newCount).

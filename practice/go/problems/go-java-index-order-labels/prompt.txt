@@ -1,0 +1,5 @@
+Look up order labels by ID
+
+Implement indexLabels(orderIDs, labels). The slices have the same length. Return a map linking each ID to the label at the corresponding index. Keep the latest label when an ID repeats.
+
+For [42, 17, 42] and ["Draft", "Ready", "Packed"], the result maps 17 to "Ready" and 42 to "Packed".

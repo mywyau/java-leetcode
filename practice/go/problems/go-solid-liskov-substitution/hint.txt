@@ -1,0 +1,1 @@
+Go interfaces are satisfied by their methods. Remove the unsupported behavior from the gift card's method set.

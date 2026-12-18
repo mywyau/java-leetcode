@@ -1,0 +1,5 @@
+Average temperature readings
+
+Implement average(readings). Return the arithmetic mean of the finite readings. They may be negative. Return 0 for an empty array.
+
+For [18.25, 19.5, 20.0], return 19.25.

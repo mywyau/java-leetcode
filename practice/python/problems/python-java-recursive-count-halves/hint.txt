@@ -1,0 +1,1 @@
+Pass the bounds into a helper instead of slicing. Decide what the helper returns for sizes zero and one.

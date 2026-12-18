@@ -1,0 +1,3 @@
+Borrow and return a library book
+
+Each NewLibraryBook starts available. IsAvailable reports its current state. Borrow returns true and marks an available book borrowed. A second Borrow returns false until GiveBack makes the book available again. A GiveBack call on an available book leaves it available.

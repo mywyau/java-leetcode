@@ -1,0 +1,1 @@
+A Python protocol can describe a single operation. Use the narrowest protocol each desk needs.

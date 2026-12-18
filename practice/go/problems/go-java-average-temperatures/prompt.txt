@@ -1,0 +1,5 @@
+Average temperature readings
+
+Implement average(readings). Return the arithmetic mean of the finite float64 readings, which may be negative. Return 0 for an empty slice.
+
+For [18.25, 19.5, 20.0], return 19.25.

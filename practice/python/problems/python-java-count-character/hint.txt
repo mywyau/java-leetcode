@@ -1,0 +1,1 @@
+Each iteration over a string gives you its next character. Compare it to target with ==.

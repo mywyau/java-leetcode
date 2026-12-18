@@ -1,0 +1,1 @@
+Compare the characters at the current left and right indices. If they match, recurse on the remaining inner range.

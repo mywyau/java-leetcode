@@ -1,0 +1,1 @@
+Use two indices for the first and last characters still to compare. Move both indices inward after a match.

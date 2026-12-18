@@ -1,0 +1,5 @@
+Format order labels
+
+Implement createLabels(order_ids). Return a new list containing one string in the form "Label for <id>" for each integer order ID. Keep the input order and include repeated IDs. An empty input should produce an empty list.
+
+Example: [7, 2, 7] → ["Label for 7", "Label for 2", "Label for 7"]

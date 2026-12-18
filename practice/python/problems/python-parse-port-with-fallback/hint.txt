@@ -1,0 +1,1 @@
+Check the text after trimming. A string containing only ASCII digits can still represent a value outside the port range. Catch ValueError if your conversion rejects the input.

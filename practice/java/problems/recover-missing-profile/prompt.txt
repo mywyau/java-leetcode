@@ -1,0 +1,5 @@
+Recover from a missing profile
+
+Implement displayName(store, userId). Ask the supplied ProfileStore for the user’s display name exactly once and return it unchanged if the lookup succeeds.
+
+A missing profile raises ProfileNotFoundException. Return "Guest" in that case. Propagate any other failure, such as an IllegalStateException when the store is offline. Let the caller receive the original exception.

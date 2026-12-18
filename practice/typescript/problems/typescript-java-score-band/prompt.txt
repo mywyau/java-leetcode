@@ -1,0 +1,5 @@
+Classify a score
+
+For an integer from 0 through 100, return "pass" for 70 or higher, "retry" for 50 through 69, and "review" below 50.
+
+band(69) returns "retry" and band(70) returns "pass".

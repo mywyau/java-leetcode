@@ -1,0 +1,5 @@
+Create a rectangle two ways
+
+Implement NewRectangle(width, height) and NewSquare(side). Each dimension is an integer from 1 through 100. Area() returns width times height.
+
+NewRectangle(3, 4).Area() returns 12. NewSquare(5).Area() returns 25.

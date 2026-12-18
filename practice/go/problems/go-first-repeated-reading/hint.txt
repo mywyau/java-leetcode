@@ -1,0 +1,1 @@
+Use a map to record seen values. Check whether the current reading is already present before you mark it as seen.

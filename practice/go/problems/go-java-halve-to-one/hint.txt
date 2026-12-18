@@ -1,0 +1,1 @@
+Go uses for number > 1 as a condition-only loop. Divide by two and increment a count inside the loop.

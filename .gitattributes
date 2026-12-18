@@ -1,3 +1,3 @@
 # The local practice runner and quiz use Bash.
-leetcode-practice/practice text eol=lf
-leetcode-practice/support/*.sh text eol=lf
+practice/java/practice text eol=lf
+practice/java/support/*.sh text eol=lf

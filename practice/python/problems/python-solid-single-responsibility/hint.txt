@@ -1,0 +1,1 @@
+Run the checks to establish the current behavior. Then give pricing and receipt formatting separate places to change.

@@ -1,0 +1,3 @@
+Copy a sequence of integers
+
+Implement toArray(numbers). Return a new array with the same numbers, order, and duplicates. Leave the input unchanged. An empty input produces an empty result.

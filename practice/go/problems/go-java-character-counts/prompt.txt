@@ -1,0 +1,5 @@
+Count occurrences of letters
+
+Implement frequencies(text). Return a map from each ASCII letter byte to its count. Treat uppercase and lowercase as distinct. The input contains only English letters.
+
+For "aabA", the map contains 'a' → 2, 'b' → 1, and 'A' → 1.

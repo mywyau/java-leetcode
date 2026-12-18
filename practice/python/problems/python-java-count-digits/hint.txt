@@ -1,0 +1,1 @@
+Each division by 10 with // drops the last decimal digit. Handle zero separately or use a loop that runs at least once.

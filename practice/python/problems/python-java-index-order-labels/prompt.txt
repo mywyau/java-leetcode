@@ -1,0 +1,5 @@
+Look up order labels by ID
+
+Implement index_labels(order_ids, labels). Return a dictionary whose keys are order IDs and whose values are labels. The lists have the same length and items at the same index form a pair. If an ID appears more than once, keep its latest label. Empty inputs return an empty dictionary.
+
+index_labels([42, 17, 42], ["Draft", "Ready", "Packed"]) returns {17: "Ready", 42: "Packed"}.

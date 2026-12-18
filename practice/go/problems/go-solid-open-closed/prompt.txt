@@ -1,0 +1,7 @@
+Add a loyalty discount
+
+Open/Closed. A stable calculator should accept new discount rules through its interface.
+
+Refactor PriceCalculator.Total so it works with any Discount implementation. Keep NoDiscount and TenPercentDiscount working. Complete LoyaltyDiscount so it removes 200 cents, capped at the subtotal. Inputs are nonnegative.
+
+For a subtotal of 1000 cents, the totals are 1000, 900, and 800 for the three discounts.

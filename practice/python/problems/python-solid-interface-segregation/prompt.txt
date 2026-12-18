@@ -1,0 +1,5 @@
+Separate printing from scanning
+
+Interface Segregation. A client should depend only on the operations it uses.
+
+CheckoutCounter and ArchiveDesk both expect an OfficeMachine. Update their parameter types so the counter needs only Printer and the archive needs only DocumentScanner. Remove the scan method from ReceiptPrinter. Keep AllInOneMachine usable at both desks and preserve the existing print and scan messages.

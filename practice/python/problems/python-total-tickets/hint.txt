@@ -1,0 +1,1 @@
+Start an accumulator at 0. A loop of the form `for sales in daily_sales` visits each day's count, so you can add it directly to the accumulator.

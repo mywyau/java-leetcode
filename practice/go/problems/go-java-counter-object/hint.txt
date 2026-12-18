@@ -1,0 +1,1 @@
+Store the running total as a struct field. An Add method with a pointer receiver can change that field.

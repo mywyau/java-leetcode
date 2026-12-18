@@ -1,0 +1,5 @@
+Introduce yourself with a name badge
+
+When you create a NameBadge, store the name on the new object. greeting() returns "Hi, I'm " followed by that name. Creating a second badge leaves the first one unchanged.
+
+NameBadge("Jo").greeting() returns "Hi, I'm Jo".

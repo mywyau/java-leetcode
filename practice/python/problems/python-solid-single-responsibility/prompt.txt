@@ -1,0 +1,7 @@
+Separate checkout pricing from receipt formatting
+
+Single Responsibility. Pricing rules and receipt formatting should be easy to change independently.
+
+Checkout currently calculates tax, formats a receipt, and writes it to a text stream. Refactor so the pricing and receipt formatting each have a clear home. Keep Checkout(output) and complete(subtotal_in_cents) as the entry point and preserve the existing behavior for nonnegative subtotals.
+
+Tax is 10% rounded down to the nearest cent. complete(1000) writes "Total: 1100 cents" followed by a newline.

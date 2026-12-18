@@ -1,0 +1,5 @@
+Look up order labels by ID
+
+Implement indexLabels(orderIds, labels). Return a Map whose keys are order IDs and whose values are labels. The arrays have the same length, and values at the same index form a pair. Keep the latest label when an ID appears more than once. Empty inputs return an empty Map.
+
+For [42, 17, 42] and ["Draft", "Ready", "Packed"], return a map with 17 → "Ready" and 42 → "Packed".

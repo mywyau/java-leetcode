@@ -1,0 +1,1 @@
+Allocate a new slice with len(numbers) elements. Use an indexed loop to populate it.

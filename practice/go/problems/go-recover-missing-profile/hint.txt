@@ -1,0 +1,1 @@
+Use errors.Is(err, ErrProfileNotFound) to identify a missing profile even if the store wraps the error.

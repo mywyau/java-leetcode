@@ -1,0 +1,1 @@
+Use a map keyed by the original node pointer. Remember the copy before visiting neighboring nodes.

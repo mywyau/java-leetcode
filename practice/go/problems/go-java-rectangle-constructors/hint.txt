@@ -1,0 +1,1 @@
+Have NewSquare call NewRectangle with side for both dimensions.

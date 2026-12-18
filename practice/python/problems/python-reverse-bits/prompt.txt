@@ -1,0 +1,3 @@
+Reverse Bits
+
+Reverse the 32 bits of n, treating it as an unsigned 32-bit value. Return the result as a nonnegative integer. Include leading zeros when reversing the bit pattern.

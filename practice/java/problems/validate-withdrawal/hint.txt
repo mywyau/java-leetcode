@@ -1,0 +1,1 @@
+Check the amount before you subtract. Throw the exception at the point where you know the argument is invalid.

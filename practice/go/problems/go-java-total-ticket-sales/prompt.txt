@@ -1,0 +1,5 @@
+Total ticket sales
+
+Implement totalTickets(dailySales). Return the sum of the nonnegative sales counts as an int64. An empty or nil slice represents zero sales.
+
+For [12, 0, 8], return 20. For [2000000000, 2000000000], return 4000000000.

@@ -1,0 +1,1 @@
+The standard container/heap package can maintain a heap over a slice. Build a heap and remove its smallest item repeatedly.

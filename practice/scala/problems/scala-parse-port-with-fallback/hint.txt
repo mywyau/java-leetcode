@@ -1,0 +1,1 @@
+After checking the trimmed text for ASCII digits, use toIntOption to handle an integer conversion that might fail. Check the port range before choosing the result.

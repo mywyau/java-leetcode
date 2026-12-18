@@ -1,0 +1,1 @@
+Values from 128 through 255 wrap into the negative range. Adding 256 to a negative encoding recovers the original channel.

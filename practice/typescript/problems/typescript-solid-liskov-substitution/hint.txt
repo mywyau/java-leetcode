@@ -1,0 +1,1 @@
+RefundDesk should receive any object that implements the refund contract. Remove the unsupported operation from the gift card’s public interface.

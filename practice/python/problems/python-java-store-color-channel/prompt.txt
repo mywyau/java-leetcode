@@ -1,0 +1,5 @@
+Encode a colour channel as a signed byte
+
+Implement encode_channel(channel) and decode_channel(encoded) using Python integers. A channel ranges from 0 through 255. Encode its low eight bits as a signed value from -128 through 127, then decode that signed value back to the original channel.
+
+Encoding 100 gives 100 and encoding 255 gives -1. Decoding -1 gives 255.

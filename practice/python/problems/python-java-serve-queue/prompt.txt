@@ -1,0 +1,5 @@
+Serve a queue in arrival order
+
+Each event is a customer's name or the reserved command "serve". Names join the back of the queue. On "serve", remove and record the person at the front. Ignore serve events when nobody is waiting. Return the names of the customers served, in order.
+
+For ["Jo", "Li", "serve", "Sam", "serve"], return ["Jo", "Li"].

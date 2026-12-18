@@ -1,0 +1,5 @@
+Separate printing from scanning
+
+Interface Segregation. A client should depend only on the operations it uses.
+
+Remove the unsupported Scan method from ReceiptPrinter. Make CheckoutCounter and ArchiveDesk use the narrow Printer and DocumentScanner interfaces they already accept. Both desks must still work with AllInOneMachine and with devices that implement their one required operation. Preserve the receipt and scan text.

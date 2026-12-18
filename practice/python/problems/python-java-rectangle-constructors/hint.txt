@@ -1,0 +1,1 @@
+Keep height optional in __init__. When it is None, store width as the height.

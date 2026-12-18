@@ -1,0 +1,5 @@
+Count one character
+
+Implement countCharacter(text, target). Count occurrences of the target ASCII byte in text. Uppercase and lowercase are distinct.
+
+countCharacter("banana", 'a') returns 3.

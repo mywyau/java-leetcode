@@ -1,0 +1,1 @@
+Compare the range of valid pages in both implementations of go_to_page. Chapter navigation can still use chapter starts.

@@ -1,0 +1,3 @@
+Reverse Bits
+
+Reverse all 32 bits of the supplied uint32 and return the resulting uint32. Leading zeros are part of the bit pattern.

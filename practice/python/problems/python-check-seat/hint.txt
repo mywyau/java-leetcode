@@ -1,0 +1,1 @@
+Check the row against `len(seats)` before accessing it, then check the column against the length of that specific row. Python normally accepts negative list indices, so check the lower bounds explicitly.

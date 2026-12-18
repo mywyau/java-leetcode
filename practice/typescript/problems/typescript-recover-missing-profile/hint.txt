@@ -1,0 +1,1 @@
+Use instanceof to identify ProfileNotFoundError in the catch block. Rethrow other values with throw error.

@@ -1,0 +1,1 @@
+Use a local cursor. Append its Val and move to Next until the cursor is nil.

@@ -1,0 +1,1 @@
+An explicit conversion between int8 and uint8 keeps the low eight bits. The type determines how those bits are interpreted.

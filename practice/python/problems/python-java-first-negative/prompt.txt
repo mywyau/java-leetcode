@@ -1,0 +1,5 @@
+Find a list index
+
+Find the first negative integer in values and return its zero-based index. Return -1 if every value is nonnegative or the list is empty.
+
+first_negative([8, 0, -5, -2]) returns 2.

@@ -1,0 +1,5 @@
+Count one character
+
+Return the count of occurrences of target in text. Treat uppercase and lowercase separately. An empty string has zero matches.
+
+countCharacter("banana", "a") returns 3.

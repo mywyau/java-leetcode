@@ -1,0 +1,1 @@
+Look for the base case and use a recursive call on a smaller n.

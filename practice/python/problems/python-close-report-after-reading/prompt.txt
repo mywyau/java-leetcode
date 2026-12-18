@@ -1,0 +1,5 @@
+Close a report even when reading fails
+
+Implement read_report(report). The supplied ReportReader is already open. Call read() once, return its text unchanged, and close the reader once whether reading succeeds or raises.
+
+If read() fails, propagate its original exception after closing. For this exercise, close() always succeeds. The reader exposes read() and close().

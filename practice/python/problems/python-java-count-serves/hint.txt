@@ -1,0 +1,1 @@
+Use a for loop and update the count when an event equals "serve".

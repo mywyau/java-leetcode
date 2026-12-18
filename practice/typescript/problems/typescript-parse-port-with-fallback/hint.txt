@@ -1,0 +1,1 @@
+Check the trimmed text before converting it with Number. Number accepts strings such as "8.5" and "0x50", so a successful conversion alone cannot tell you the input was a decimal port.

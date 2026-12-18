@@ -1,0 +1,5 @@
+Build a counter object
+
+Implement Counter(start), add(change), and value(). Each counter starts at the value passed in and keeps its own total. Each call to add changes that object's stored value.
+
+If you create counter = Counter(4) and call counter.add(-2), counter.value() returns 2.

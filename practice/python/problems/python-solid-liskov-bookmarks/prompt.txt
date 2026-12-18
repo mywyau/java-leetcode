@@ -1,0 +1,9 @@
+Open bookmarks anywhere in a book
+
+Liskov Substitution. A caller using ReadingProgress should be able to use ChapterProgress with the same page navigation rules.
+
+Bookmark.open calls go_to_page. Every page from 1 through the page count must be accepted. Raise ValueError for a page outside that range and leave the current page unchanged.
+
+ChapterProgress adds go_to_chapter. Chapter numbers start at 1. In a book with chapters starting on pages 1, 11, and 21, chapter 2 starts on page 11.
+
+Fix ChapterProgress so the bookmark on page 16 works without changing Bookmark.open or breaking chapter navigation.

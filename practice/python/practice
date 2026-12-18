@@ -1,0 +1,94 @@
+#!/usr/bin/env python3
+import argparse
+import os
+from pathlib import Path
+import re
+import runpy
+import sys
+import unittest
+
+
+ROOT = Path(__file__).resolve().parent
+SOURCE_FILE = "solution.py"
+
+
+def attempt_folders(directory):
+    if not directory.is_dir():
+        return []
+    return sorted(
+        (folder for folder in directory.iterdir()
+         if folder.is_dir() and re.fullmatch(r"[1-9][0-9]*", folder.name)),
+        key=lambda folder: int(folder.name),
+        reverse=True,
+    )
+
+
+def create_attempt(directory, starter):
+    source = starter.read_bytes()
+    directory.mkdir(parents=True, exist_ok=True)
+    while True:
+        folders = attempt_folders(directory)
+        number = int(folders[0].name) + 1 if folders else 1
+        folder = directory / str(number)
+        try:
+            folder.mkdir()
+        except FileExistsError:
+            # A concurrent runner may have reserved the same number.
+            if folder.is_dir():
+                continue
+            raise
+        temporary = folder / ".starter.tmp"
+        temporary.write_bytes(source)
+        temporary.replace(folder / SOURCE_FILE)
+        return folder
+
+
+def run_checks(problem, attempt):
+    sys.dont_write_bytecode = True
+    sys.path.insert(0, str(attempt))
+    sys.path.insert(1, str(ROOT / "support"))
+    checks = runpy.run_path(str(problem / "checks.py"))["Checks"]
+    suite = unittest.defaultTestLoader.loadTestsFromTestCase(checks)
+    return 0 if unittest.TextTestRunner(verbosity=2).run(suite).wasSuccessful() else 1
+
+
+def main():
+    parser = argparse.ArgumentParser(description="Manage local Python exercise attempts.")
+    parser.add_argument("command", choices=["start", "retry", "check"])
+    parser.add_argument("id")
+    parser.add_argument("attempt", nargs="?")
+    args = parser.parse_args()
+
+    if not re.fullmatch(r"python-[a-z0-9-]+", args.id):
+        parser.error("Exercise not found.")
+    problem = ROOT / "problems" / args.id
+    starter = problem / SOURCE_FILE
+    if not starter.is_file():
+        parser.error("Exercise not found.")
+    if args.attempt and (args.command != "check" or not re.fullmatch(r"[1-9][0-9]*", args.attempt)):
+        parser.error("Only check accepts a positive attempt number.")
+
+    directory = ROOT / "attempts" / args.id
+    latest = next((folder for folder in attempt_folders(directory) if (folder / SOURCE_FILE).is_file()), None)
+    if args.command == "check":
+        attempt = directory / args.attempt if args.attempt else latest
+        if attempt is None or not (attempt / SOURCE_FILE).is_file():
+            parser.error("Attempt not found. Start the exercise to create one.")
+        return run_checks(problem, attempt)
+
+    if args.command == "retry" or latest is None:
+        latest = create_attempt(directory, starter)
+    prompt = problem / "prompt.txt"
+    if not prompt.is_file():
+        java_root = Path(os.environ.get("JAVA_PRACTICE_ROOT", ROOT.parent / "java"))
+        variants = dict(line.split("\t") for line in (ROOT / "variants.tsv").read_text().splitlines())
+        shared_id = variants.get(args.id)
+        if shared_id:
+            prompt = java_root / "problems" / shared_id / "prompt.txt"
+    print(prompt.read_text(encoding="utf-8").rstrip())
+    print(f"\nEdit {latest / SOURCE_FILE}\nRun python3 {ROOT / 'practice'} check {args.id}")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

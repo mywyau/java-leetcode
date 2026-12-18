@@ -1,0 +1,1 @@
+Range over events using both index and event. Append the index whenever event is "serve".

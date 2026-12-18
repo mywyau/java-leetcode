@@ -1,0 +1,1 @@
+Extract the price calculation and receipt formatting from Checkout. Keep the callback in place so callers receive the same receipt text.

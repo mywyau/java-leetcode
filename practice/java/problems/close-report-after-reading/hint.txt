@@ -1,0 +1,1 @@
+Try a try-with-resources block using the supplied reader, or call close() in a finally block.

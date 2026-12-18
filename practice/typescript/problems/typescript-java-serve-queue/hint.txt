@@ -1,0 +1,1 @@
+Append each name to the queue array. Keep an index for the next customer and advance it on a successful serve.

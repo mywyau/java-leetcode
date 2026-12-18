@@ -1,0 +1,1 @@
+Schedule Close with defer, then call Read. The deferred call runs when the function returns on success or failure.

@@ -1,0 +1,1 @@
+Keep open tag names in a list. When a closing tag arrives, check that the list is nonempty and its last name matches. Use `pop()` to remove a matched name.

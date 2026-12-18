@@ -1,0 +1,5 @@
+Close a report even when reading fails
+
+Implement readReport(report). The supplied report is already open. Read it once and close it once, even if Read returns an error. Return its text and a nil error on success, or propagate the original Read error on failure.
+
+For this exercise Close always succeeds.

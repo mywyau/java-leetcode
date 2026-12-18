@@ -1,0 +1,1 @@
+Catch ProfileNotFoundError around the lookup. Other exceptions can propagate directly.

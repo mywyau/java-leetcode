@@ -1,0 +1,5 @@
+Compare two strings
+
+Return true if first and second contain the same characters in the same order. Case and whitespace matter.
+
+sameWord("map", "Map") returns false.

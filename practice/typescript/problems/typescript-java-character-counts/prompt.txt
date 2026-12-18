@@ -1,0 +1,5 @@
+Count occurrences of letters
+
+Implement frequencies(text). Return a Map from each character to its count. The text contains only English letters. Uppercase and lowercase are distinct. An empty string returns an empty Map.
+
+For "aabA", the map contains "a" → 2, "b" → 1, and "A" → 1.

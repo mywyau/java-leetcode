@@ -1,0 +1,1 @@
+Seed a breadth-first search with every gate and visit neighboring rooms by distance.

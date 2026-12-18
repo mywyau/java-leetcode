@@ -1,0 +1,1 @@
+A map from old node pointers to new pointers allows you to rebuild both link fields.

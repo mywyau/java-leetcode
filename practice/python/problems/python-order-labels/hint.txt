@@ -1,0 +1,1 @@
+An f-string such as `f"Label for {order_id}"` inserts the value of order_id. In a loop, append each new string to your result list.

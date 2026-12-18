@@ -1,0 +1,5 @@
+Use gift cards at checkout and refundable payments at the refund desk
+
+Liskov Substitution. Implementations should honor the contract their callers rely on.
+
+Checkout accepts Payment and RefundDesk accepts RefundablePayment. Gift cards can pay, but store policy forbids refunds on them. The starter has a GiftCardPayment.Refund method that always panics. Fix the type so both card types can pay and only CardPayment satisfies RefundablePayment. Keep the confirmation strings.

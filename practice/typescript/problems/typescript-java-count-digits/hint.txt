@@ -1,0 +1,1 @@
+On each pass, Math.floor(number / 10) drops one digit. A do...while loop can count the digit in zero.

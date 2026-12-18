@@ -1,0 +1,1 @@
+The values 128 through 255 wrap into the negative half of the signed range. Adding 256 to a negative encoding recovers its original value.

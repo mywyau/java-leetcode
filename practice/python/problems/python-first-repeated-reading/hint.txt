@@ -1,0 +1,1 @@
+A set can tell you whether you have already seen the current value. Check membership before adding each new value.

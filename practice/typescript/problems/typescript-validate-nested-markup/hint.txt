@@ -1,0 +1,1 @@
+Keep opening tag names in an array used as a stack. A closing tag must match the last opening tag. Remove the matching tag with pop().

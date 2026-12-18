@@ -1,0 +1,7 @@
+Format order labels
+
+Implement createLabels(int[] orderIds). Return a new array with one string
+in the form "Label for <id>" for each order ID. Keep the input order and
+include repeated IDs. An empty input should produce an empty array.
+
+Example: [7, 2, 7] → ["Label for 7", "Label for 2", "Label for 7"]

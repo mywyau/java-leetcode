@@ -1,0 +1,3 @@
+Find the smallest values with a priority queue
+
+Return the k smallest values in ascending order and keep duplicates. If k exceeds the array length, return every value in ascending order. Practise using a min-heap, where the smallest entry can be removed first.

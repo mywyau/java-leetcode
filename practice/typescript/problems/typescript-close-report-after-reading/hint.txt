@@ -1,0 +1,1 @@
+Call read() inside try and close() inside finally. The finally block also runs when you return a value from try.

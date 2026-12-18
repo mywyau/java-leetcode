@@ -1,0 +1,1 @@
+Use a helper with an index. When the index reaches the length of the list, return zero.

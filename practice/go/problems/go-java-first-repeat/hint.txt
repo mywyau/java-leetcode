@@ -1,0 +1,1 @@
+Use a map[string]bool or map[string]struct{} to remember seen words.

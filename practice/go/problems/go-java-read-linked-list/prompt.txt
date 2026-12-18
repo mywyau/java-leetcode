@@ -1,0 +1,5 @@
+Follow linked-list nodes
+
+Implement readValues(head). Return the values of a singly linked list from head to tail without changing the links. A nil head represents an empty list. The supplied ListNode type has Val and Next fields.
+
+For 4 → 7 → 4 → nil, return [4, 7, 4].

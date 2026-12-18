@@ -1,0 +1,1 @@
+Accumulate in an int64 and convert each daily count to int64 before adding it.

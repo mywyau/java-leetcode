@@ -1,0 +1,1 @@
+Use a field on NameBadge to keep the constructor argument.

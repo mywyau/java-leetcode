@@ -1,0 +1,1 @@
+A finally block runs whether read() succeeds or raises. You can also use contextlib.closing to turn the supplied reader into a context manager.

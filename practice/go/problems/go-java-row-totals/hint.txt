@@ -1,0 +1,1 @@
+Range over the rows. Inside that loop, reset the total and range over the values of the current row.

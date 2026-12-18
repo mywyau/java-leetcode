@@ -1,0 +1,5 @@
+Copy a sequence of integers
+
+Implement toArray(numbers). Return a new slice containing the same values in the same order. Keep duplicates and leave the input intact.
+
+For [4, -2, 4], return [4, -2, 4].

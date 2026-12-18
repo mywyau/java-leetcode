@@ -1,0 +1,1 @@
+Use number //= 2 inside the loop and update the division count.

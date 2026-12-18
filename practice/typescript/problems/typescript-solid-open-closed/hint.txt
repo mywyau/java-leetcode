@@ -1,0 +1,1 @@
+Ask the discount object for amountOff(subtotalInCents). PriceCalculator needs only the amount to subtract.

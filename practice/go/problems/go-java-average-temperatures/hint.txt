@@ -1,0 +1,1 @@
+Handle an empty slice before dividing. Convert len(readings) to float64 when computing the mean.
