@@ -1,0 +1,3 @@
+Create a Map<Integer, String> using new HashMap<>(). Walk the two arrays
+with one index and call put with the ID and the label at that index.
+Putting an existing key replaces its previous value.

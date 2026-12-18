@@ -1,0 +1,3 @@
+Declare the running total as long before the loop. When a long and an int
+are added, Java does the addition as long. Try tracing the second example
+with a running total declared as int to see where it would go wrong.

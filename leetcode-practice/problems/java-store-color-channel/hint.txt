@@ -1,0 +1,3 @@
+The cast (byte) channel keeps the low eight bits. For decoding, add 256
+when the byte is negative and keep its value otherwise. Cast the result
+to short. Try the boundary between 127 and 128.

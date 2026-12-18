@@ -1,0 +1,3 @@
+Check readings.length before dividing. Start with a double sum of 0.0,
+add each float reading to it, then divide the sum by readings.length.
+Java widens each float to double during the addition.

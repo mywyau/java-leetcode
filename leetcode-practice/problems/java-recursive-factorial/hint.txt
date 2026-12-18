@@ -1,0 +1,3 @@
+Start with the input you can answer immediately. For n = 0, return 1.
+For a positive n, ask the same method for the factorial of n - 1, then
+multiply that answer by n.

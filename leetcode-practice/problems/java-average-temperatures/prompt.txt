@@ -1,0 +1,10 @@
+Average float readings as a double
+
+Implement average(float[] readings). Return the arithmetic mean as a
+double. The readings are finite numbers and may be negative. Return 0.0
+if the array is empty.
+
+average([18.25f, 19.5f, 20.0f]) returns 19.25.
+
+Use a loop and keep the sum in a double. In Java, the f suffix makes a
+decimal literal a float.

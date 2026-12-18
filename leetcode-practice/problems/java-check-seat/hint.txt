@@ -1,0 +1,3 @@
+Check whether row is valid before accessing seats[row]. Then check column
+against seats[row].length. Once both indices are valid, the comparison
+seats[row][column] == 'O' itself produces a boolean.

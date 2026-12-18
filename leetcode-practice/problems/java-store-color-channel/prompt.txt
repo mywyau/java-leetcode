@@ -1,0 +1,12 @@
+Store a colour channel in a byte
+
+Implement encodeChannel(short channel) and decodeChannel(byte encoded).
+A colour channel has a value from 0 through 255. Store its low eight bits
+in a byte, then recover the original value as a short.
+
+Java's byte is signed and ranges from -128 through 127. The byte can carry
+all 256 bit patterns, so some channel values appear negative when encoded.
+
+Encoding 100 produces byte 100. Encoding 255 produces byte -1.
+Decoding byte -1 produces short 255. Inputs to encodeChannel are valid
+channel values and decodeChannel can receive any byte.

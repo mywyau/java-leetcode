@@ -1,0 +1,10 @@
+Look up order labels with a HashMap
+
+Implement indexLabels(int[] orderIds, String[] labels). Return a map
+whose keys are order IDs and whose values are labels. The arrays have
+the same length and the values at each index form a pair. If an ID
+appears more than once, keep its latest label. Empty inputs return an
+empty map.
+
+indexLabels([42, 17, 42], ["Draft", "Ready", "Packed"]) maps 17 to
+"Ready" and 42 to "Packed".

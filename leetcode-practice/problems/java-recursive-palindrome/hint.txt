@@ -1,0 +1,3 @@
+Compare the characters at the left and right indices. If they match, move
+both indices one step toward the center in the recursive call. When the
+indices meet or cross, how many characters still need checking?

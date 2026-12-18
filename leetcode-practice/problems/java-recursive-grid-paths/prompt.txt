@@ -1,0 +1,12 @@
+Count paths through a grid recursively
+
+Implement countPaths(int rows, int columns) using recursion. Start at the
+top-left square and count the paths to the bottom-right square. Each move
+goes one square down or one square right. Each dimension is between 1
+and 10 inclusive.
+
+countPaths(2, 2) returns 2. One path goes down then right, and the other
+goes right then down. A 1-by-1 grid has one path with zero moves.
+
+Find a base case, then add the results of two smaller recursive calls.
+Trace the calls for a 2-by-3 grid.

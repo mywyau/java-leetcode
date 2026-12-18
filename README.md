@@ -18,6 +18,8 @@ Read each Java snippet and type A, B, C, or D to see the explanation. The nine q
 
 ### Java coding exercises
 
+For a searchable exercise list and a browser editor, see the [local practice app](leetcode-practice/README.md#practise-in-the-browser).
+
 With Bash and JDK 21 or newer, list the exercises and start one by its ID. For example, to practise the sorted Two Sum problem, run
 
 ```bash
@@ -53,8 +55,10 @@ From `leetcode-practice/`, run `./practice list` to see the interview questions 
 | Bit Manipulation | `./practice list "Bit Manipulation"` |
 | Java Syntax | `./practice list "Java Syntax"` |
 | Java Classes | `./practice list "Java Classes"` |
+| Java Primitives | `./practice list "Java Primitives"` |
 | Java Data Structures | `./practice list "Java Data Structures"` |
 | Java Loops | `./practice list "Java Loops"` |
+| Java Recursion | `./practice list "Java Recursion"` |
 | SOLID | `./practice list SOLID` |
 
 Filters match any part of a topic name and ignore case. For example, `./practice list java` lists all Java topics, and `./practice list "Graphs"` includes Advanced Graphs.

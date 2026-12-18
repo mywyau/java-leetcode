@@ -1,0 +1,9 @@
+Count matches by splitting an array
+
+Implement count(int[] numbers, int target) using divide-and-conquer
+recursion. For a range with at least two elements, split it in half,
+count matches in both halves, and add the two results.
+
+count([2, 7, 2, 2, 4], 2) returns 3. An empty array returns 0.
+
+Pass index bounds to your helper and leave the original array intact.

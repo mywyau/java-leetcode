@@ -1,0 +1,10 @@
+Check a palindrome recursively
+
+Implement isPalindrome(String text) using recursion. The input contains up
+to 100 ASCII letters or digits. Compare characters exactly, including case.
+An empty string counts as a palindrome.
+
+isPalindrome("racecar") returns true.
+isPalindrome("abca") returns false.
+
+Use two indices to check the part of the string that remains.

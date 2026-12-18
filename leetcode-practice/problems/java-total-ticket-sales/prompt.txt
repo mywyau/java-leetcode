@@ -1,0 +1,11 @@
+Total ticket sales with long
+
+Implement totalTickets(int[] dailySales). Return the number of tickets
+sold across all days as a long. Each entry is a nonnegative int, and an
+empty array returns 0.
+
+totalTickets([12, 0, 8]) returns 20.
+totalTickets([2000000000, 2000000000]) returns 4000000000.
+
+Use a loop and choose the type of the running total so the addition
+can represent the second example.

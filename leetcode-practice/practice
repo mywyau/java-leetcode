@@ -6,7 +6,8 @@ usage() {
     cat <<'HELP'
 Usage: ./practice list [topic]
        ./practice big-o
-       ./practice start|check|hint|retry <problem>
+       ./practice start|hint|retry <problem>
+       ./practice check <problem> [attempt]
 
 Start creates or resumes an attempt. Retry creates a fresh one.
 HELP
@@ -49,9 +50,15 @@ case "${1:-help}" in
     start|retry|hint|check) ;;
     *) usage >&2; exit 2 ;;
 esac
-if [[ $# != 2 || ! $2 =~ ^[a-z0-9-]+$ || ! -d problems/$2 ]]; then
+if [[ $# -lt 2 || ! $2 =~ ^[a-z0-9-]+$ || ! -d problems/$2 ]]; then
     echo "Choose a problem from ./practice list." >&2
     exit 2
+fi
+if [[ $# != 2 ]]; then
+    if [[ $1 != check || $# != 3 || ! $3 =~ ^[1-9][0-9]*$ ]]; then
+        usage >&2
+        exit 2
+    fi
 fi
 
 command=$1
@@ -63,9 +70,17 @@ if [[ $command == hint ]]; then
 fi
 
 number=0
-while [[ -d attempts/$problem/$((number + 1)) ]]; do
-    number=$((number + 1))
-done
+if [[ $command == check && $# == 3 ]]; then
+    number=$3
+    if [[ ! -f attempts/$problem/$number/Solution.java ]]; then
+        echo "Attempt $number does not exist for $problem." >&2
+        exit 1
+    fi
+else
+    while [[ -d attempts/$problem/$((number + 1)) ]]; do
+        number=$((number + 1))
+    done
+fi
 if [[ $command == check && $number == 0 ]]; then
     echo "Run ./practice start $problem first." >&2
     exit 1

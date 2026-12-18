@@ -1,0 +1,10 @@
+Sum an array recursively
+
+Implement sum(int[] numbers) using recursion. Return the sum as a long.
+The array can contain up to 100 elements, including negative values.
+An empty array has sum 0.
+
+sum([4, -2, 7]) returns 9.
+
+Leave the input array intact. Use an index to describe the remaining
+portion of the array and recurse without copying it.

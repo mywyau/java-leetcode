@@ -158,7 +158,13 @@ Java Syntax	Easy	java-counter-object	Build a counter object
 Java Classes	Easy	java-name-badge	Introduce yourself with a name badge
 Java Classes	Easy	java-library-book	Borrow and return a library book
 Java Classes	Easy	java-rectangle-constructors	Create a rectangle two ways
+Java Primitives	Easy	java-total-ticket-sales	Total ticket sales with long
+Java Primitives	Easy	java-average-temperatures	Average float readings as a double
+Java Primitives	Easy	java-check-seat	Read a char array and return a boolean
+Java Primitives	Easy	java-store-color-channel	Store a colour channel in a byte
 Java Data Structures	Easy	java-collect-positives	Collect values in an ArrayList
+Java Data Structures	Easy	java-list-to-int-array	Copy a List of integers into an int array
+Java Data Structures	Easy	java-index-order-labels	Look up order labels with a HashMap
 Java Data Structures	Easy	java-first-repeat	Detect repeats with a HashSet
 Java Data Structures	Easy	java-character-counts	Count letters with Map.merge
 Java Data Structures	Easy	java-undo-stack	Undo edits with a stack
@@ -173,6 +179,11 @@ Java Loops	Easy	java-row-totals	Nest loops to total each row
 Java Loops	Easy	java-skip-and-stop	Skip an event or stop the loop
 Java Loops	Easy	java-halve-to-one	Repeat while a number is above one
 Java Loops	Easy	java-count-digits	Count digits with do-while
+Java Recursion	Easy	java-recursive-factorial	Compute a factorial recursively
+Java Recursion	Easy	java-recursive-array-sum	Sum an array recursively
+Java Recursion	Easy	java-recursive-palindrome	Check a palindrome recursively
+Java Recursion	Easy	java-recursive-count-halves	Count matches by splitting an array
+Java Recursion	Medium	java-recursive-grid-paths	Count paths through a grid recursively
 SOLID	Easy	solid-single-responsibility	Separate checkout pricing from receipt formatting
 SOLID	Easy	solid-open-closed	Add a loyalty discount
 SOLID	Easy	solid-liskov-substitution	Use gift cards at checkout and refundable payments at the refund desk

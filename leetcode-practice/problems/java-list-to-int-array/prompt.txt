@@ -1,0 +1,10 @@
+Copy a List of integers into an int array
+
+Implement toArray(List<Integer> numbers). Return a new int[] with the
+same values in the same order, including duplicates. The list may be
+empty and every element is an Integer value.
+
+toArray([4, -2, 4]) returns [4, -2, 4].
+
+Use an indexed loop and leave the list intact. Practise using size() and
+get(i) on the input list and length and [i] on the output array.

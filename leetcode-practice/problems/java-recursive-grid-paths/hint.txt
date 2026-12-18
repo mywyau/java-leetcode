@@ -1,0 +1,3 @@
+With one row or one column, there is exactly one way through the grid.
+Otherwise, a first move down leaves a grid with one fewer row, and a
+first move right leaves a grid with one fewer column.
