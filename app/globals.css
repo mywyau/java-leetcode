@@ -371,7 +371,44 @@ h1, h2, p { margin: 0; }
 .design-prompt summary { cursor: pointer; font-weight: 700; }
 .design-prompt p, .design-prompt ul { margin-top: 12px; color: var(--body-text); line-height: 1.6; }
 .design-prompt ul { padding-inline-start: 20px; }
-.architecture-topics > p { margin-top: 6px; color: var(--muted); font-size: 14px; }
+.topic-card-group > p { margin-top: 6px; color: var(--muted); font-size: 14px; }
+.topic-card-group { margin-top: 21px; }
+.topic-card-group h3 { font-size: 17px; }
+.architecture-topics .home-topic-footer { padding-top: 12px; }
+
+.architecture-article { max-width: 780px; }
+.architecture-article article { margin-top: 18px; }
+.architecture-article section { margin-top: 28px; }
+.architecture-article h2 { font-size: 23px; letter-spacing: -.035em; }
+.architecture-article article p, .architecture-article li { color: var(--body-text); line-height: 1.65; }
+.architecture-article article p { margin-top: 10px; }
+.architecture-article article a { color: var(--accent-text); text-underline-offset: 3px; }
+
+.architecture-diagram { margin: 13px 0 0; }
+.layer-diagram ol { list-style: none; margin: 0; padding: 0; }
+.architecture-diagram-item {
+  display: grid;
+  gap: 2px;
+  padding: 10px 14px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--surface);
+}
+.architecture-diagram-item strong { color: var(--ink); }
+.layer-arrow { display: block; padding-block: 3px; text-align: center; color: var(--accent-text); }
+.architecture-diagram figcaption { margin-top: 9px; color: var(--muted); font-size: 13px; line-height: 1.5; }
+.module-boundary { padding: 12px; border: 1px solid var(--accent-border); border-radius: 11px; background: var(--soft-accent); }
+.module-boundary ul {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 175px), 1fr));
+  gap: 8px;
+  list-style: none;
+  margin: 8px 0 0;
+  padding: 0;
+}
+.architecture-steps { margin: 10px 0 0; padding-inline-start: 22px; }
+.architecture-steps li + li { margin-top: 5px; }
+.architecture-self-check { margin-top: 12px; }
 
 .home-section-heading, .topics-header {
   display: flex;
@@ -390,7 +427,7 @@ h1, h2, p { margin: 0; }
 
 .home-section-heading a:hover, .library-topics-link:hover { text-decoration: underline; }
 
-.topics-header h1 {
+.topics-header h1, .architecture-article h1 {
   font-size: clamp(34px, 6vw, 52px);
   line-height: 1.1;
   letter-spacing: -.045em;
@@ -422,7 +459,7 @@ h1, h2, p { margin: 0; }
 }
 
 a.home-topic:hover { border-color: var(--focus); background: var(--panel-heading); }
-.home-topic h3 { margin: 0; font-size: 15px; }
+.home-topic h3, .home-topic h4 { margin: 0; font-size: 15px; }
 .home-topic p { margin: 8px 0 18px; color: var(--muted); font-size: 13px; line-height: 1.45; }
 .architecture-topics .home-topic p { margin-bottom: 0; }
 
@@ -690,6 +727,20 @@ a.home-topic:hover { border-color: var(--focus); background: var(--panel-heading
 .hint-button:hover { background: var(--soft-accent-hover); }
 
 .hint-content { margin-top: 12px; }
+
+.reference-panel summary { cursor: pointer; padding: 11px 14px; background: var(--panel-heading); font-size: 13px; font-weight: 700; }
+.reference-panel:not([open]) .reference-hide, .reference-panel[open] .reference-show { display: none; }
+.reference-content > p { padding: 9px 14px; color: var(--muted); font-size: 12px; }
+.reference-content pre {
+  max-height: 420px;
+  overflow: auto;
+  margin: 0;
+  padding: 14px;
+  background: var(--code);
+  color: var(--code-text);
+  font: 13px/1.5 var(--mono);
+  tab-size: 4;
+}
 
 .editor-panel { border-color: var(--editor-edge); }
 

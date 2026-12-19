@@ -4,6 +4,7 @@ import dynamic from "next/dynamic";
 import { useEffect, useRef, useState } from "react";
 import { languageNames, selectLanguage } from "../../lib/languages.js";
 import ExerciseLibrary from "./ExerciseLibrary.jsx";
+import ReferenceSolution from "./ReferenceSolution.jsx";
 
 const CodeEditor = dynamic(() => import("./CodeEditor.jsx"), {
   ssr: false,
@@ -261,6 +262,8 @@ export default function PracticeWorkspace({ groups, initial, initialExercise, li
                   </div>
                 </div>
               </section>
+
+              <ReferenceSolution key={selected.variants[exercise.language]} exerciseId={selected.variants[exercise.language]} />
 
               <section className="panel output-panel" aria-labelledby="output-title">
                 <div className="panel-toolbar">
