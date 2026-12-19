@@ -1,0 +1,7 @@
+Validate a discount with Either
+
+Implement Solution.totalFor(subtotalCents, discountCode, discounts). Return Right(totalInCents) for a valid checkout or Left(errorMessage) for an invalid one.
+
+A negative subtotal returns Left("Invalid subtotal"), even when the discount code is unknown. For a valid subtotal with no code, return the subtotal unchanged. A supplied code must exist in discounts, otherwise return Left("Unknown discount"). A known code subtracts its nonnegative discount amount, with a minimum total of zero.
+
+For a subtotal of 650, a code worth 200 returns Right(450). A code worth 900 returns Right(0). Codes are matched exactly.

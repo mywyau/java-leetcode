@@ -1,0 +1,5 @@
+Build route pairs with for and yield
+
+Implement routes(origins, destinations). Pair each origin with each destination. Keep pairs only when the two names differ. Produce all valid pairs for the first origin before moving to the second. Preserve duplicates and input order.
+
+Use a for-comprehension with two generators, a guard, and yield.

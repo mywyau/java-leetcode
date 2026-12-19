@@ -1,0 +1,5 @@
+Derive a given instance for Option
+
+Complete the given Label[Option[A]]. When it receives Some(value), delegate to the Label[A] in scope. When it receives None, return "(missing)".
+
+The same rule should work for different element types and for nested Options.

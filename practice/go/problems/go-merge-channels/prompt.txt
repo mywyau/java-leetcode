@@ -1,0 +1,5 @@
+Merge two channels
+
+Implement merge(left, right). Return a channel that forwards every value from both inputs, including duplicates. Either input may send first. Preserve the order of values from each individual input, while allowing any interleaving between the two.
+
+Treat a nil input as already closed. Close the output once both inputs have closed and all their values have been forwarded.

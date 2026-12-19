@@ -1,0 +1,1 @@
+Each Map.get produces an Option. Yield a Reservation after both lookups and the availability check.

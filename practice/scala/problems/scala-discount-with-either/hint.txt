@@ -1,0 +1,1 @@
+Validate the subtotal first. Convert a discount lookup from Option to Either with toRight, then combine the steps with flatMap or a for-comprehension.

@@ -1,0 +1,5 @@
+Find the first threshold crossing
+
+Implement firstAtLeast(deltas, threshold). Start a running total at zero. After adding each entry, return Some of that entry's zero-based index if the total is at least threshold. Return None if no entry reaches it. An empty list always returns None. Entries may be negative.
+
+Use tail recursion and a Long running total.

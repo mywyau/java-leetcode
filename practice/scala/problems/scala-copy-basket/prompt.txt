@@ -1,0 +1,5 @@
+Update a basket with copy
+
+Implement changeQuantity(basket, sku, quantity). Return a basket with the matching item's quantity replaced. A quantity of zero removes the item. A missing SKU leaves the basket unchanged. Quantity is nonnegative and each SKU occurs at most once.
+
+Keep the other items, their order, and the coupon. Use case class copy to build the updated values.

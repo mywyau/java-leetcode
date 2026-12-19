@@ -1,0 +1,1 @@
+Call label.render on each element. Keep the function generic so a caller can provide any Label[A].

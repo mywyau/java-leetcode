@@ -1,0 +1,1 @@
+A Scala Map's get method returns an Option. Chain the second lookup with flatMap, or use a for-comprehension with two Option values.

@@ -1,0 +1,5 @@
+Apply inventory changes to a Map
+
+Implement applyChanges(inventory, changes). Each change contains a SKU and a signed quantity to add. Process changes in order, starting a missing SKU at zero. When a SKU's count reaches zero, remove it. Inputs never take a count below zero.
+
+For Map("pen" -> 2) and List(("pad", 3), ("pen", -2), ("pad", 1)), return Map("pad" -> 4).

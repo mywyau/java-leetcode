@@ -1,0 +1,1 @@
+Check the bounds first. Vector.updated returns a copy with one index changed.

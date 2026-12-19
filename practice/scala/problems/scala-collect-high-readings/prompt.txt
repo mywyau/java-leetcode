@@ -1,0 +1,5 @@
+Extract high readings with collect
+
+Implement highReadings(events, limit). Return the device names from Measurement events with values at or above limit. Ignore Status events and measurements below the limit. Keep names in input order and keep duplicates.
+
+Use collect with a partial function that matches the relevant measurements.

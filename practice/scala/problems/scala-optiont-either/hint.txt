@@ -1,0 +1,1 @@
+Handle the three possible shapes of value. When flatMap sees a Some, the next step supplies the whole OptionT result.

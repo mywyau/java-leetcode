@@ -1,0 +1,5 @@
+Encode adjacent runs with tail recursion
+
+Implement encodeRuns(values). For each run of adjacent equal integers, return a pair containing its value and count. Keep the runs in order. A value that appears later in a separate run starts a new pair.
+
+For List(3, 3, 1, 3), return List((3, 2), (1, 1), (3, 1)). Write a tail-recursive solution that handles long inputs without growing the call stack.

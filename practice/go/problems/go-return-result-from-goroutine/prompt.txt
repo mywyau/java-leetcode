@@ -1,0 +1,5 @@
+Return a result from a goroutine
+
+Implement runAsync(work). Start a goroutine that calls work exactly once. Return a receive-only channel promptly, even if work needs time to finish.
+
+The worker sends one result and closes the channel. Use a channel with room for one result so the worker can finish even if the caller has yet to receive it.

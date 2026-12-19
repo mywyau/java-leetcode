@@ -1,0 +1,5 @@
+Combine two asynchronous lookups
+
+Implement quoteCents(loadSubtotal, loadShipping). Invoke both loaders exactly once without waiting for either result. Return a Future that adds their amounts when both succeed, or fails with the original error if either lookup fails.
+
+Each loader returns a Future in cents. Use the supplied ExecutionContext for callbacks.

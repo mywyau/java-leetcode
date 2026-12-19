@@ -1,6 +1,6 @@
 # Foxglove Archive
 
-Foxglove Archive is a local app for practising programming and software development. Solve each coding exercise in Java, Python, Scala, TypeScript, or Go. The library covers programming fundamentals, error handling, recursion, SOLID, and data structures and algorithms. System Design offers separate prompts for practising architecture decisions.
+Foxglove Archive is a local app for practising programming and software development. The shared exercises support Java, Python, Scala, TypeScript, and Go. The library covers programming fundamentals, error handling, recursion, SOLID, and data structures and algorithms. Dedicated topics cover functional programming in Scala and concurrency in Go. System Design offers practice prompts for architecture decisions.
 
 ## Run locally
 
@@ -19,8 +19,8 @@ Open the homepage to choose a topic or browse the whole exercise library. [Foxgl
 
 ## Work on an exercise
 
-- Browse the grouped topic catalog or search for a problem by name. [Topics](http://127.0.0.1:3000/topics)
-- Use the **Language** picker above the editor to switch languages on the same problem. Each language keeps its own saved code and attempt history.
+- Open **Practice** and pick a card. Each topic opens its exercise list, and the Scala practice card opens all Scala questions. Use **Change topic** in the sidebar to choose another. [Practice](http://127.0.0.1:3000/topics)
+- Use the **Language** picker above the editor to switch languages on a shared problem. A language-specific exercise shows its language above the editor. Each language keeps its own saved code and attempt history.
 - **Run checks** saves your code and shows errors or test results.
 - Type a dot after a Java variable or class to see member suggestions. The editor underlines compiler errors as you work.
 - **Fresh attempt** opens the starter and keeps the previous solution available in the attempt menu.
@@ -58,10 +58,12 @@ node practice/go/practice.mjs check go-validate-withdrawal
 | `practice/java/support/` | Shared Java fixtures and the terminal Big O quiz |
 | `practice/python/variants.tsv` | Python exercise IDs and the shared problem IDs they implement |
 | `practice/python/` | Python starters, checks, optional prompt overrides, and runner |
-| `practice/scala/` | Scala starters, optional prompt overrides, and a runner that reuses the JVM checks |
+| `practice/scala/` | Scala starters, native checks, and shared JVM checks |
 | `practice/typescript/` | TypeScript starters, Node checks, optional prompt overrides, and runner |
 | `practice/go/` | Go starters, standard-library tests, optional prompt overrides, and runner |
 
 To add another language, register its runner and editor language, then map its variant IDs to the shared problem IDs. Put each variant's starter and checks in its own language directory. A variant can supply its own prompt and hint where the language changes how the problem is explained.
+
+Language-specific exercises use a four-column row in that language's `variants.tsv` with the topic, difficulty, exercise ID, and title. Keep the prompt, hint, starter, and checks in the exercise directory. Two-column rows link a language variant to a shared problem ID.
 
 See the Java practice guide for keyboard shortcuts, Java terminal commands, and how to add a Java exercise. [Java practice guide](practice/java/README.md)

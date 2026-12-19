@@ -1,0 +1,1 @@
+Keep the current value, its count, and an accumulator of completed runs. Prepending to the accumulator and reversing once avoids repeated appends. Use @tailrec to check the recursive helper.

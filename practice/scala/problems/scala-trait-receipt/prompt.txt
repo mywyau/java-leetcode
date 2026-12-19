@@ -1,0 +1,5 @@
+Reuse behaviour through traits
+
+Implement the concrete methods on ReceiptText and ReceiptReference. receiptText returns "Total: " followed by amountCents and " cents". reference returns "Receipt #" followed by receiptId.
+
+The traits supply behaviour to anything that implements their abstract members. Receipt mixes in both traits. The checks also use each trait independently.

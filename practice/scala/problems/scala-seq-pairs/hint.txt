@@ -1,0 +1,1 @@
+Try zipping the sequence with a version that drops its first element.

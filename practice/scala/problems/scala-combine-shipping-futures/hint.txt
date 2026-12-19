@@ -1,0 +1,1 @@
+Invoke both loaders before composing their results. You can combine the two futures with zip and map, or use a for-comprehension over the futures you already started.

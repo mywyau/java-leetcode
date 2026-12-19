@@ -1,0 +1,1 @@
+Distinguish a failed Future from a successful Future containing Left. For flatMap, unwrap the next FutureEither's value only after seeing a Right.

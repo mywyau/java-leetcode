@@ -7,14 +7,17 @@ import PracticeWorkspace from "../components/PracticeWorkspace.jsx";
 
 export const dynamic = "force-dynamic";
 
-export const metadata = { title: "Exercises" };
+export const metadata = { title: "Practice" };
 
 export default async function Exercises({ searchParams }) {
   if (!isLocalHost((await headers()).get("host"))) notFound();
   const [catalog, query] = await Promise.all([getCatalog(), searchParams]);
-  const preferred = catalog.find((exercise) => exercise.id === query.exercise || Object.values(exercise.variants).includes(query.exercise));
   const topic = normalizeTopic(query.topic);
   const featured = catalog.find((exercise) => exercise.topic === topic);
+  const preferred = catalog.find((exercise) =>
+    (!featured || exercise.topic === topic)
+    && (exercise.id === query.exercise || Object.values(exercise.variants).includes(query.exercise)),
+  );
   const initial = preferred ?? featured
     ?? catalog.find((exercise) => exercise.id === "java-check-seat")
     ?? catalog[0];
@@ -22,13 +25,12 @@ export default async function Exercises({ searchParams }) {
 
   const linkedLanguage = preferred && Object.entries(preferred.variants).find(([, id]) => id === query.exercise)?.[0];
   const language = selectLanguage(initial, query.language ?? linkedLanguage);
-  const initialTopic = initial.topic === topic ? topic : "";
   return (
     <PracticeWorkspace
-      catalog={catalog}
+      key={initial.topic}
+      groups={[{ exercises: catalog.filter((exercise) => exercise.topic === initial.topic) }]}
       initial={initial}
       initialExercise={await getExercise(initial.variants[language])}
-      initialTopic={initialTopic}
     />
   );
 }

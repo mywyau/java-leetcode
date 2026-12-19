@@ -1,0 +1,1 @@
+Start with an empty Map[String, Long]. Use getOrElse to find the previous total and updated to produce the next accumulator.

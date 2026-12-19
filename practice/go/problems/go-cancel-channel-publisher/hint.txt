@@ -1,0 +1,1 @@
+Use defer close(out) once. For each value, use select with a send on out and a receive from ctx.Done(), then return ctx.Err() when cancellation wins.

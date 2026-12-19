@@ -1,0 +1,5 @@
+Cancel a channel publisher
+
+Implement publish(ctx, values, out). Send the values to the supplied channel in order. The caller starts publish in a goroutine and gives publish sole ownership of closing out.
+
+Close out and return nil after all values have been sent. If ctx is cancelled while a send is blocked, stop sending, close out, and return ctx.Err(). A receiver may deliberately stop reading before the slice is exhausted.

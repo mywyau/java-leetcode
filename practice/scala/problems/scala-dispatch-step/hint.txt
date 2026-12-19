@@ -1,0 +1,1 @@
+Match each variant explicitly and bind the data from the InTransit and Returned cases.

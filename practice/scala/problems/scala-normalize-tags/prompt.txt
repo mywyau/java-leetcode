@@ -1,0 +1,7 @@
+Normalise tags with map and filter
+
+Implement Solution.normalizeTags(tags). Trim surrounding whitespace from each tag, convert it to lowercase, and drop tags that are empty after trimming. Preserve order and keep duplicates. The tags contain ASCII text.
+
+For example, List("  Scala ", "", " GO", " scala ") returns List("scala", "go", "scala").
+
+Practise composing collection operations on an immutable List.

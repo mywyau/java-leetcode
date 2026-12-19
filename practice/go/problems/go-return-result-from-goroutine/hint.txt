@@ -1,0 +1,1 @@
+Create a channel buffered for one result. Start the goroutine with go, and let the goroutine send the result and close the channel.

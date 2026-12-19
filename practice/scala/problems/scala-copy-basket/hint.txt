@@ -1,0 +1,1 @@
+Copy the matching item with a named quantity argument. Then copy the basket with the updated item list.

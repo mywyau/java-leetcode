@@ -1,0 +1,5 @@
+Pair adjacent entries in a Seq
+
+Implement adjacentPairs(entries). Return a sequence of every overlapping pair of neighbours in order. Preserve duplicates. A sequence with fewer than two elements produces an empty result.
+
+For Seq("a", "b", "c"), return Seq(("a", "b"), ("b", "c")). The checks pass both List and Vector values through the same Seq interface.

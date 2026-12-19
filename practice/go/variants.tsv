@@ -198,3 +198,6 @@ go-validate-withdrawal	validate-withdrawal
 go-parse-port-with-fallback	parse-port-with-fallback
 go-recover-missing-profile	recover-missing-profile
 go-close-report-after-reading	close-report-after-reading
+Go Concurrency	Easy	go-return-result-from-goroutine	Return a result from a goroutine
+Go Concurrency	Medium	go-merge-channels	Merge two channels
+Go Concurrency	Medium	go-cancel-channel-publisher	Cancel a channel publisher

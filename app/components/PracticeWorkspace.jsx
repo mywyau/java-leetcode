@@ -3,7 +3,6 @@
 import dynamic from "next/dynamic";
 import { useEffect, useRef, useState } from "react";
 import { languageNames, selectLanguage } from "../../lib/languages.js";
-import { normalizeTopic } from "../../lib/topics.js";
 import ExerciseLibrary from "./ExerciseLibrary.jsx";
 
 const CodeEditor = dynamic(() => import("./CodeEditor.jsx"), {
@@ -34,7 +33,7 @@ function PromptText({ text }) {
   });
 }
 
-export default function PracticeWorkspace({ catalog, initial, initialExercise, initialTopic }) {
+export default function PracticeWorkspace({ groups, initial, initialExercise, libraryTitle = initial.topic }) {
   const [selected, setSelected] = useState(initial);
   const [exercise, setExercise] = useState(initialExercise);
   const [code, setCode] = useState(initialExercise.code);
@@ -50,6 +49,7 @@ export default function PracticeWorkspace({ catalog, initial, initialExercise, i
   const dirty = code !== exercise.code;
   const archived = exercise.attempt !== exercise.latest;
   const disabled = Boolean(pending) || archived;
+  const languages = Object.keys(selected.variants);
 
   useEffect(() => {
     if (!dirty) return;
@@ -86,8 +86,7 @@ export default function PracticeWorkspace({ catalog, initial, initialExercise, i
       const url = new URL(window.location.href);
       url.searchParams.set("exercise", item.id);
       url.searchParams.set("language", language);
-      if (normalizeTopic(url.searchParams.get("topic")) === item.topic) url.searchParams.set("topic", item.topic);
-      else url.searchParams.delete("topic");
+      url.searchParams.set("topic", item.topic);
       window.history.replaceState(null, "", url);
     } catch (failure) {
       setError(failure.message);
@@ -132,10 +131,9 @@ export default function PracticeWorkspace({ catalog, initial, initialExercise, i
     <div className="app">
       <div className="workspace" data-library-collapsed={libraryCollapsed}>
         <ExerciseLibrary
-          catalog={catalog}
-          initialTopic={initialTopic}
+          groups={groups}
           activeId={selected.id}
-          activeTopic={selected.topic}
+          title={libraryTitle}
           disabled={Boolean(pending)}
           collapsed={libraryCollapsed}
           onToggle={() => setLibraryCollapsed((collapsed) => !collapsed)}
@@ -202,16 +200,18 @@ export default function PracticeWorkspace({ catalog, initial, initialExercise, i
                 <div className="panel-toolbar editor-toolbar">
                   <h2 id="editor-title">{exercise.sourceFile}</h2>
                   <div className="editor-options">
-                    <select
-                      aria-label="Language"
-                      value={exercise.language}
-                      disabled={Boolean(pending)}
-                      onChange={(event) => openExercise(selected, event.target.value)}
-                    >
-                      {Object.keys(selected.variants).map((language) => (
-                        <option key={language} value={language}>{languageNames[language]}</option>
-                      ))}
-                    </select>
+                    {languages.length > 1 ? (
+                      <select
+                        aria-label="Language"
+                        value={exercise.language}
+                        disabled={Boolean(pending)}
+                        onChange={(event) => openExercise(selected, event.target.value)}
+                      >
+                        {languages.map((language) => (
+                          <option key={language} value={language}>{languageNames[language]}</option>
+                        ))}
+                      </select>
+                    ) : <span className="editor-language">{languageNames[exercise.language]}</span>}
                     {exercise.attempts.length > 0 ? (
                       <select
                         aria-label="View attempt"

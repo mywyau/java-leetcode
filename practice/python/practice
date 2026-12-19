@@ -81,7 +81,8 @@ def main():
     prompt = problem / "prompt.txt"
     if not prompt.is_file():
         java_root = Path(os.environ.get("JAVA_PRACTICE_ROOT", ROOT.parent / "java"))
-        variants = dict(line.split("\t") for line in (ROOT / "variants.tsv").read_text().splitlines())
+        rows = (line.split("\t") for line in (ROOT / "variants.tsv").read_text().splitlines())
+        variants = dict(row for row in rows if len(row) == 2)
         shared_id = variants.get(args.id)
         if shared_id:
             prompt = java_root / "problems" / shared_id / "prompt.txt"

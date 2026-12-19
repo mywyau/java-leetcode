@@ -1,0 +1,1 @@
+Read the abstract members directly inside their trait's concrete method. The class that mixes in the trait supplies those values.

@@ -22,6 +22,21 @@ const prompts = [
   },
 ];
 
+const architectureTopics = [
+  { title: "Layered architecture", description: "Separate presentation, business logic, and data access." },
+  { title: "Modular monoliths", description: "Organise one deployable application around clear module boundaries." },
+  { title: "Hexagonal architecture", description: "Use ports and adapters to connect business logic to external systems." },
+  { title: "Microservices", description: "Design service boundaries and weigh the cost of independent deployment." },
+  { title: "API boundaries", description: "Define contracts and plan how clients and services evolve together." },
+  { title: "Data ownership and consistency", description: "Decide where data lives and when updates become visible." },
+  { title: "Event-driven architecture", description: "Connect components through events and reason about delivery and ordering." },
+  { title: "CQRS", description: "Separate read and write models where their requirements differ." },
+  { title: "Event sourcing", description: "Rebuild application state from a sequence of recorded events." },
+  { title: "Resilience and fault tolerance", description: "Design for timeouts, partial failures, and recovery." },
+  { title: "Observability", description: "Use logs, metrics, and traces to understand system behaviour." },
+  { title: "Architecture decision records", description: "Document a decision, the alternatives, and its consequences." },
+];
+
 export default async function SystemDesign() {
   if (!isLocalHost((await headers()).get("host"))) notFound();
 
@@ -31,15 +46,30 @@ export default async function SystemDesign() {
         <h1 id="system-design-title">System Design</h1>
         <p>Clarify the requirements, sketch the components, and explain your trade-offs.</p>
       </section>
-      <div className="system-design-prompts">
-        {prompts.map(({ title, situation, questions }) => (
-          <details className="panel design-prompt" key={title}>
-            <summary>{title}</summary>
-            <p>{situation}</p>
-            <ul>{questions.map((question) => <li key={question}>{question}</li>)}</ul>
-          </details>
-        ))}
-      </div>
+      <section className="home-topics" aria-labelledby="system-design-practice">
+        <h2 id="system-design-practice">Practice prompts</h2>
+        <div className="system-design-prompts">
+          {prompts.map(({ title, situation, questions }) => (
+            <details className="panel design-prompt" key={title}>
+              <summary>{title}</summary>
+              <p>{situation}</p>
+              <ul>{questions.map((question) => <li key={question}>{question}</li>)}</ul>
+            </details>
+          ))}
+        </div>
+      </section>
+      <section className="home-topics architecture-topics" aria-labelledby="architecture-topics">
+        <h2 id="architecture-topics">Architecture topics</h2>
+        <p>Study materials are planned for these topics.</p>
+        <ul className="home-topic-grid">
+          {architectureTopics.map(({ title, description }) => (
+            <li className="home-topic" key={title}>
+              <h3>{title}</h3>
+              <p>{description}</p>
+            </li>
+          ))}
+        </ul>
+      </section>
     </main>
   );
 }

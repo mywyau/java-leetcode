@@ -1,0 +1,1 @@
+Use map to transform each tag, then filter the empty strings. Lowercase with java.util.Locale.ROOT to keep the result consistent across locales.

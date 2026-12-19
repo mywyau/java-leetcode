@@ -1,0 +1,5 @@
+Compose functions with foldRight
+
+Implement composeAll(steps) using foldRight. Return a function that applies the steps from left to right. Building that function should leave the steps uncalled until an input is supplied. For an empty list of steps, return the identity function.
+
+For the steps "add 2" and "multiply by 3", an input of 4 produces 18.

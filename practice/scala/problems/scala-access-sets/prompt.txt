@@ -1,0 +1,5 @@
+Find common permissions with Set
+
+Implement commonPermissions(requested, granted). Return the permissions that appear in both sets. Entries are case-sensitive.
+
+For Set("read", "write", "share") and Set("read", "share", "delete"), return Set("read", "share").

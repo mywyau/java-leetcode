@@ -1,0 +1,5 @@
+Implement EitherT over Future
+
+Complete map and flatMap on FutureEither, a specialised EitherT that wraps Future[Either[E, A]]. Transform or chain the successful Right value. Keep a Left domain error unchanged and skip the callback. A failed Future remains failed with its original exception.
+
+The result should compose in a for-comprehension. Use the supplied ExecutionContext and keep the operations asynchronous.

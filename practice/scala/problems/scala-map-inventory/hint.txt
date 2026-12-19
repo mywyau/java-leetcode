@@ -1,0 +1,1 @@
+Look up each quantity with getOrElse. Use updated to set a new count, or removed to drop the key when the count reaches zero.

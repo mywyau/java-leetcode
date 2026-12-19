@@ -1,0 +1,1 @@
+Use identity[Int] as the seed. Combine the current step with the accumulated function using andThen.

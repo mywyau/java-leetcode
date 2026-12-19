@@ -1,0 +1,1 @@
+Carry the total and index as parameters. Check the updated total before making the recursive call. Add @tailrec to the helper.

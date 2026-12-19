@@ -1,0 +1,1 @@
+A Set has an intersect method. It returns the elements that belong to both sets.

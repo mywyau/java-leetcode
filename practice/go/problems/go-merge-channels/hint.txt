@@ -1,0 +1,1 @@
+Use select to read from whichever input is ready. After a receive reports that a channel is closed, set that local input to nil so its case stops being selected.

@@ -1,0 +1,5 @@
+Build a reservation with Option and a guard
+
+Implement reserve(venueId, names, seatsLeft). Look up the venue's name and available seat count using the same ID. Return Some(Reservation(name, available)) if both lookups succeed and available is greater than zero. Return None in every other case.
+
+Use a for-comprehension over the two Option values with a guard on the seat count.

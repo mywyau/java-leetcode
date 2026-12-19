@@ -198,3 +198,28 @@ scala-solid-liskov-substitution	solid-liskov-substitution
 scala-solid-liskov-bookmarks	solid-liskov-bookmarks
 scala-solid-interface-segregation	solid-interface-segregation
 scala-solid-dependency-inversion	solid-dependency-inversion
+Scala Functional Programming	Easy	scala-normalize-tags	Normalise tags with map and filter
+Scala Functional Programming	Easy	scala-price-with-option	Look up a price with Option
+Scala Functional Programming	Medium	scala-discount-with-either	Validate a discount with Either
+Scala ADTs	Easy	scala-dispatch-step	Model delivery states with an enum
+Scala Case Classes	Easy	scala-copy-basket	Update a basket with copy
+Scala Traits	Easy	scala-trait-receipt	Reuse behaviour through traits
+Scala Implicits and Context	Easy	scala-render-with-given	Render a list with a contextual argument
+Scala Implicits and Context	Medium	scala-derive-option-given	Derive a given instance for Option
+Scala Collections	Easy	scala-access-sets	Find common permissions with Set
+Scala Collections	Easy	scala-update-vector	Replace a slot in a Vector
+Scala Collections	Easy	scala-seq-pairs	Pair adjacent entries in a Seq
+Scala Collections	Medium	scala-map-inventory	Apply inventory changes to a Map
+Scala Pattern Matching	Medium	scala-match-command	Interpret commands with list patterns
+Scala For-Comprehensions	Easy	scala-route-pairs	Build route pairs with for and yield
+Scala For-Comprehensions	Medium	scala-reservation-comprehension	Build a reservation with Option and a guard
+Scala Folds	Easy	scala-fold-sales-totals	Total sales by category with foldLeft
+Scala Folds	Medium	scala-fold-compose	Compose functions with foldRight
+Scala Partial Functions	Easy	scala-collect-high-readings	Extract high readings with collect
+Scala Partial Functions	Medium	scala-partial-rule-order	Combine partial functions with orElse
+Scala Tail Recursion	Medium	scala-encode-runs-tailrec	Encode adjacent runs with tail recursion
+Scala Tail Recursion	Medium	scala-first-threshold-tailrec	Find the first threshold crossing
+Scala Futures	Medium	scala-combine-shipping-futures	Combine two asynchronous lookups
+Scala Futures	Medium	scala-recover-profile-future	Recover from a specific Future failure
+Scala Monad Transformers	Hard	scala-optiont-either	Implement OptionT over Either
+Scala Monad Transformers	Hard	scala-eithert-future	Implement EitherT over Future

@@ -5,9 +5,28 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { runVariant } from "../support/variant-runner.mjs";
 
-async function check({ source, sharedRoot, sharedProblem }) {
+function scalaCli(command, sources, args, options) {
+  const result = spawnSync(process.env.SCALA_CLI || "scala-cli", [
+    command, ...sources, "--server=false", "--scala", "3.3.6", "--jvm", "system", "--color", "never", ...args,
+  ], options);
+  if (result.error?.code === "ENOENT") throw new Error("Install Scala CLI and put scala-cli on your PATH, or set SCALA_CLI to its executable path.");
+  if (result.error) throw result.error;
+  return result;
+}
+
+async function check({ source, problem, sharedRoot, sharedProblem }) {
   const scratch = await mkdtemp(path.join(os.tmpdir(), "foxglove-scala-"));
   try {
+    const solutionFile = path.basename(source);
+    if (!sharedProblem) {
+      await Promise.all([
+        copyFile(source, path.join(scratch, solutionFile)),
+        copyFile(path.join(problem, "Checks.scala"), path.join(scratch, "Checks.scala")),
+      ]);
+      const result = scalaCli("run", [solutionFile, "Checks.scala"], ["--main-class", "Checks"], { cwd: scratch, stdio: "inherit" });
+      return result.status ?? 1;
+    }
+
     const support = path.join(sharedRoot, "support");
     const files = [source, path.join(sharedProblem, "Checks.java"), path.join(support, "PracticeChecks.java")];
     const model = await readFile(path.join(sharedProblem, "model.txt"), "utf8").catch((error) => {
@@ -24,12 +43,8 @@ async function check({ source, sharedRoot, sharedProblem }) {
     }
     await Promise.all(files.map((file) => copyFile(file, path.join(scratch, path.basename(file)))));
 
-    const compile = spawnSync(process.env.SCALA_CLI || "scala-cli", [
-      "compile", path.basename(source), ...(modelFile ? [modelFile] : []), "--server=false", "--scala", "3.3.6",
-      "--jvm", "system", "--color", "never", "--print-class-path",
-    ], { cwd: scratch, stdio: ["ignore", "pipe", "inherit"], encoding: "utf8" });
-    if (compile.error?.code === "ENOENT") throw new Error("Install Scala CLI and put scala-cli on your PATH, or set SCALA_CLI to its executable path.");
-    if (compile.error) throw compile.error;
+    const sources = modelFile ? [solutionFile, modelFile] : [solutionFile];
+    const compile = scalaCli("compile", sources, ["--print-class-path"], { cwd: scratch, stdio: ["ignore", "pipe", "inherit"], encoding: "utf8" });
     if (compile.status !== 0) {
       if (compile.stdout) process.stdout.write(compile.stdout);
       return compile.status ?? 1;

@@ -1,0 +1,5 @@
+Interpret commands with list patterns
+
+Implement describe(tokens). An empty list returns "No command". Exactly two tokens "open" and a nonblank name return "Open " followed by the original name. A "tag" token followed by one or more labels returns "Tags " followed by the labels joined with ", ". A bare "tag" and all other shapes return "Invalid command". Names are blank only when they are empty after trimming.
+
+Use list patterns and a guard to distinguish the valid shapes.

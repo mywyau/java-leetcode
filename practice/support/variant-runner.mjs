@@ -52,8 +52,11 @@ export async function runVariant({ root, sourceFile, check, commandLine = proces
   const problem = path.join(root, "problems", id);
   const starter = path.join(problem, sourceFile);
   const catalog = await readFile(path.join(root, "variants.tsv"), "utf8");
-  const sharedId = catalog.split(/\r?\n/).map((line) => line.split("\t")).find(([variant]) => variant === id)?.[1];
-  if (!sharedId || !validId.test(sharedId) || !(await isFile(starter))) throw new Error("Exercise not found.");
+  const row = catalog.split(/\r?\n/).map((line) => line.split("\t")).find((fields) =>
+    (fields.length === 2 && fields[0] === id) || (fields.length === 4 && fields[2] === id),
+  );
+  const sharedId = row?.length === 2 ? row[1] : null;
+  if (!row || (sharedId !== null && !validId.test(sharedId)) || !(await isFile(starter))) throw new Error("Exercise not found.");
 
   const attempts = path.join(root, "attempts", id);
   const candidates = number === undefined ? await attemptFolders(attempts) : [number];
@@ -67,7 +70,7 @@ export async function runVariant({ root, sourceFile, check, commandLine = proces
   }
 
   const sharedRoot = path.resolve(process.env.JAVA_PRACTICE_ROOT ?? path.join(root, "..", "java"));
-  const sharedProblem = path.join(sharedRoot, "problems", sharedId);
+  const sharedProblem = sharedId === null ? null : path.join(sharedRoot, "problems", sharedId);
   if (command === "check") {
     if (!attempt) throw new Error("Attempt not found. Start the exercise to create one.");
     return check({ source: path.join(attempt, sourceFile), problem, sharedRoot, sharedProblem });
@@ -75,7 +78,8 @@ export async function runVariant({ root, sourceFile, check, commandLine = proces
 
   if (command === "retry" || !attempt) attempt = await createAttempt(attempts, starter, sourceFile);
   const localPrompt = path.join(problem, "prompt.txt");
-  const prompt = await readFile(await isFile(localPrompt) ? localPrompt : path.join(sharedProblem, "prompt.txt"), "utf8");
+  const promptFile = sharedProblem && !(await isFile(localPrompt)) ? path.join(sharedProblem, "prompt.txt") : localPrompt;
+  const prompt = await readFile(promptFile, "utf8");
   console.log(prompt.trimEnd());
   console.log(`\nEdit ${path.join(attempt, sourceFile)}\nRun node ${path.join(root, "practice.mjs")} check ${id}`);
   return 0;

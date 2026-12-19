@@ -1,0 +1,1 @@
+Combine the partial functions using primary.orElse(fallback). Use the result with collect.

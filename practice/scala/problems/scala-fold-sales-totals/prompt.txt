@@ -1,0 +1,5 @@
+Total sales by category with foldLeft
+
+Implement totals(sales) with foldLeft. Each sale contains a category and a signed number of cents. Add the cents to the category's running total. Return an empty Map for an empty list and keep a category in the map when its total returns to zero.
+
+Use Long totals so two large sales can exceed the Int range.

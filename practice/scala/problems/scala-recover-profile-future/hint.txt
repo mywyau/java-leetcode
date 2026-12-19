@@ -1,0 +1,1 @@
+Try recoverWith and match only MissingProfile. The callback in recoverWith returns a Future.

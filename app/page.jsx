@@ -34,7 +34,7 @@ export default async function Home({ searchParams }) {
         <h1 id="home-title">Foxglove Archive</h1>
         <p>Practise Java, Python, Scala, TypeScript, and Go in the browser and run the checks when you’re ready.</p>
         <div className="home-actions">
-          <Link className="primary-button home-start" href="/exercises">Browse exercises <span aria-hidden="true">→</span></Link>
+          <Link className="primary-button home-start" href="/topics">Start practice <span aria-hidden="true">→</span></Link>
           <span className="home-count">{catalog.length} exercises</span>
         </div>
       </section>
