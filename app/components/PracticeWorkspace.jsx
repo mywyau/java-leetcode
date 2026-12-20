@@ -20,9 +20,9 @@ async function exerciseRequest(id, options, attempt = "") {
   try {
     data = await response.json();
   } catch {
-    throw new Error("Could not reach the local practice runner.");
+    throw new Error("Could not reach the practice app.");
   }
-  if (!response.ok) throw new Error(data.error ?? "The local runner returned an error.");
+  if (!response.ok) throw new Error(data.error ?? "The practice app returned an error.");
   return data;
 }
 
@@ -36,7 +36,7 @@ function PromptText({ text }) {
   });
 }
 
-export default function PracticeWorkspace({ groups, initial, initialExercise, libraryTitle = initial.topic }) {
+export default function PracticeWorkspace({ groups, initial, initialExercise, localRunner, libraryTitle = initial.topic }) {
   const [selected, setSelected] = useState(initial);
   const [exercise, setExercise] = useState(initialExercise);
   const [code, setCode] = useState(initialExercise.code);
@@ -312,16 +312,17 @@ export default function PracticeWorkspace({ groups, initial, initialExercise, li
                   sourceFile={exercise.sourceFile}
                   initialCode={code}
                   readOnly={disabled}
+                  javaAssistance={localRunner}
                   onChange={(nextCode) => {
                     setCode(nextCode);
                     setResult(null);
                     setAttemptNotice("");
                   }}
-                  onSave={() => submit("save")}
-                  onRun={() => submit("run")}
+                  onSave={localRunner ? () => submit("save") : undefined}
+                  onRun={localRunner ? () => submit("run") : undefined}
                 />
 
-                <div className="editor-actions">
+                {localRunner ? <div className="editor-actions">
                   <span className="save-status" aria-live="polite">
                     {[archived ? "Archived attempt" : dirty ? "Unsaved edits" : exercise.attempt ? "Saved locally" : "", attemptNotice].filter(Boolean).join(" · ")}
                   </span>
@@ -336,18 +337,22 @@ export default function PracticeWorkspace({ groups, initial, initialExercise, li
                       <span aria-hidden="true">▶</span> {pending === "run" ? "Running…" : "Run checks"}
                     </button>
                   </div>
-                </div>
+                </div> : (
+                  <p className="editor-actions save-status">Copy your draft before leaving. Run checks and save attempts in the local app.</p>
+                )}
               </section>
 
               <ExerciseCodePanel key={`solution-${exerciseId}`} exerciseId={exerciseId} kind="solution" />
 
-              <section className="panel output-panel" aria-labelledby="output-title">
-                <div className="panel-toolbar">
-                  <h2 id="output-title">Check output</h2>
-                  <span className={"output-status " + outputState.toLowerCase()} role="status">{outputState}</span>
-                </div>
-                <pre className={"check-output " + (result || pending === "run" ? "has-output" : "")}>{outputText}</pre>
-              </section>
+              {localRunner ? (
+                <section className="panel output-panel" aria-labelledby="output-title">
+                  <div className="panel-toolbar">
+                    <h2 id="output-title">Check output</h2>
+                    <span className={"output-status " + outputState.toLowerCase()} role="status">{outputState}</span>
+                  </div>
+                  <pre className={"check-output " + (result || pending === "run" ? "has-output" : "")}>{outputText}</pre>
+                </section>
+              ) : null}
 
               <ExerciseCodePanel
                 key={`checks-${exerciseId}`}

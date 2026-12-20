@@ -1,12 +1,12 @@
 import { getEditorAssist } from "../../../../../lib/editor-assist.js";
-import { getExerciseModel, isLocalHost, PracticeError } from "../../../../../lib/practice.js";
+import { canUseLocalRunner, getExerciseModel, PracticeError } from "../../../../../lib/practice.js";
 
 export const runtime = "nodejs";
 
 export async function POST(request, { params }) {
   const host = request.headers.get("host");
   const origin = request.headers.get("origin");
-  if (!isLocalHost(host) || (origin && origin !== "http://" + host)) {
+  if (!canUseLocalRunner(host) || (origin && origin !== "http://" + host)) {
     return Response.json({ error: "Editor assistance is available from this local app." }, { status: 403 });
   }
   if (!request.headers.get("content-type")?.startsWith("application/json")) {

@@ -1,13 +1,8 @@
 import Link from "next/link";
-import { headers } from "next/headers";
-import { notFound } from "next/navigation";
-import { isLocalHost } from "../../lib/practice.js";
 
 export const metadata = { title: "System Design" };
 
-export default async function SystemDesign() {
-  if (!isLocalHost((await headers()).get("host"))) notFound();
-
+export default function SystemDesign() {
   return (
     <main className="practice-home">
       <section className="home-intro" aria-labelledby="system-design-title">

@@ -1,7 +1,4 @@
 import Link from "next/link";
-import { headers } from "next/headers";
-import { notFound } from "next/navigation";
-import { isLocalHost } from "../../../lib/practice.js";
 
 export const metadata = { title: "Layered architecture" };
 
@@ -11,9 +8,7 @@ const layers = [
   { name: "Data access", responsibility: "Reads and saves records." },
 ];
 
-export default async function LayeredArchitecture() {
-  if (!isLocalHost((await headers()).get("host"))) notFound();
-
+export default function LayeredArchitecture() {
   return (
     <main className="practice-home architecture-article">
       <Link className="library-topics-link" href="/system-design/architecture">

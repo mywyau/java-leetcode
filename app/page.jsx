@@ -1,12 +1,10 @@
 import Link from "next/link";
 import { headers } from "next/headers";
-import { notFound, redirect } from "next/navigation";
+import { redirect } from "next/navigation";
 import { appName } from "../lib/app-name.js";
-import { getCatalog, isLocalHost } from "../lib/practice.js";
+import { canUseLocalRunner, getCatalog } from "../lib/practice.js";
 
 export const dynamic = "force-dynamic";
-
-const introduction = "Practise Java, Python, Scala, TypeScript, and Go in the browser and run the checks when you’re ready.";
 
 const featuredTopics = [
   { name: "Values and types", description: "Work with numbers, characters, and booleans." },
@@ -45,7 +43,6 @@ function TypedText({ text, title = false }) {
 }
 
 export default async function Home({ searchParams }) {
-  if (!isLocalHost((await headers()).get("host"))) notFound();
   const query = await searchParams;
   if (typeof query.exercise === "string") {
     const params = new URLSearchParams({ exercise: query.exercise });
@@ -54,6 +51,9 @@ export default async function Home({ searchParams }) {
   }
 
   const catalog = await getCatalog();
+  const introduction = canUseLocalRunner((await headers()).get("host"))
+    ? "Practise Java, Python, Scala, TypeScript, and Go in the browser and run the checks when you’re ready."
+    : "Explore Java, Python, Scala, TypeScript, and Go exercises and draft solutions in the browser.";
   const topicCounts = new Map();
   for (const exercise of catalog) {
     topicCounts.set(exercise.topic, (topicCounts.get(exercise.topic) ?? 0) + 1);

@@ -1,4 +1,4 @@
-import { getExercise, isLocalHost, PracticeError, updateExercise } from "../../../../lib/practice.js";
+import { canUseLocalRunner, getExercise, PracticeError, updateExercise } from "../../../../lib/practice.js";
 
 export const runtime = "nodejs";
 
@@ -10,15 +10,13 @@ function problemResponse(error) {
 
 export async function GET(request, { params }) {
   try {
-    if (!isLocalHost(request.headers.get("host"))) {
-      throw new PracticeError("Exercises are available from this local app.", 403);
-    }
+    const includeAttempts = canUseLocalRunner(request.headers.get("host"));
     const { id } = await params;
     const attempt = new URL(request.url).searchParams.get("attempt");
     if (attempt !== null && !/^[1-9][0-9]*$/.test(attempt)) {
       throw new PracticeError("Invalid attempt number.");
     }
-    return Response.json(await getExercise(id, attempt === null ? null : Number(attempt)));
+    return Response.json(await getExercise(id, attempt === null ? null : Number(attempt), { includeAttempts }));
   } catch (error) {
     return problemResponse(error);
   }
@@ -28,7 +26,7 @@ export async function POST(request, { params }) {
   try {
     const host = request.headers.get("host");
     const origin = request.headers.get("origin");
-    if (!isLocalHost(host) || (origin && origin !== "http://" + host)) {
+    if (!canUseLocalRunner(host) || (origin && origin !== "http://" + host)) {
       throw new PracticeError("The practice runner accepts requests from this local app.", 403);
     }
     if (!request.headers.get("content-type")?.startsWith("application/json")) {

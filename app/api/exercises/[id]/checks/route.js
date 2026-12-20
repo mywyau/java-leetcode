@@ -1,12 +1,8 @@
-import { getExerciseChecks, isLocalHost, PracticeError } from "../../../../../lib/practice.js";
+import { getExerciseChecks, PracticeError } from "../../../../../lib/practice.js";
 
 export const runtime = "nodejs";
 
-export async function GET(request, { params }) {
-  if (!isLocalHost(request.headers.get("host"))) {
-    return Response.json({ error: "Test cases are available from this local app." }, { status: 403 });
-  }
-
+export async function GET(_request, { params }) {
   try {
     const { id } = await params;
     return Response.json(await getExerciseChecks(id));

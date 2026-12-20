@@ -1,6 +1,5 @@
 import { headers } from "next/headers";
-import { notFound } from "next/navigation";
-import { getCatalog, getExercise, isLocalHost } from "../../lib/practice.js";
+import { canUseLocalRunner, getCatalog, getExercise } from "../../lib/practice.js";
 import { selectLanguage } from "../../lib/languages.js";
 import { normalizeTopic } from "../../lib/topics.js";
 import PracticeWorkspace from "../components/PracticeWorkspace.jsx";
@@ -10,7 +9,7 @@ export const dynamic = "force-dynamic";
 export const metadata = { title: "Practice" };
 
 export default async function Exercises({ searchParams }) {
-  if (!isLocalHost((await headers()).get("host"))) notFound();
+  const localRunner = canUseLocalRunner((await headers()).get("host"));
   const [catalog, query] = await Promise.all([getCatalog(), searchParams]);
   const topic = normalizeTopic(query.topic);
   const featured = catalog.find((exercise) => exercise.topic === topic);
@@ -30,7 +29,8 @@ export default async function Exercises({ searchParams }) {
       key={initial.topic}
       groups={[{ exercises: catalog.filter((exercise) => exercise.topic === initial.topic) }]}
       initial={initial}
-      initialExercise={await getExercise(initial.variants[language])}
+      initialExercise={await getExercise(initial.variants[language], null, { includeAttempts: localRunner })}
+      localRunner={localRunner}
     />
   );
 }

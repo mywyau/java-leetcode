@@ -72,7 +72,7 @@ export function ReadOnlyCode({ code, language, label }) {
   return <div className="code-editor" ref={host} />;
 }
 
-export default function CodeEditor({ exerciseId, language, sourceFile, initialCode, readOnly, onChange, onSave, onRun }) {
+export default function CodeEditor({ exerciseId, language, sourceFile, initialCode, readOnly, javaAssistance, onChange, onSave, onRun }) {
   const host = useRef(null);
   const view = useRef(null);
   const callbacks = useRef({ onChange, onSave, onRun, readOnly });
@@ -87,7 +87,7 @@ export default function CodeEditor({ exerciseId, language, sourceFile, initialCo
 
   useEffect(() => {
     const lineBreak = source.includes("\r\n") ? "\r\n" : "\n";
-    const assist = language === "java" ? javaAssist(exerciseId, setAssistUnavailable) : null;
+    const assist = javaAssistance && language === "java" ? javaAssist(exerciseId, setAssistUnavailable) : null;
     const editor = new EditorView({
       parent: host.current,
       doc: source,
@@ -108,8 +108,16 @@ export default function CodeEditor({ exerciseId, language, sourceFile, initialCo
           tabindex: "0",
         }),
         Prec.high(keymap.of([
-          { key: "Mod-s", run: () => { callbacks.current.onSave(); return true; } },
-          { key: "Mod-Enter", run: () => { callbacks.current.onRun(); return true; } },
+          { key: "Mod-s", run: () => {
+            if (!callbacks.current.onSave) return false;
+            callbacks.current.onSave();
+            return true;
+          } },
+          { key: "Mod-Enter", run: () => {
+            if (!callbacks.current.onRun) return false;
+            callbacks.current.onRun();
+            return true;
+          } },
           { key: "Tab", run: acceptCompletion },
           indentWithTab,
         ])),
@@ -132,7 +140,7 @@ export default function CodeEditor({ exerciseId, language, sourceFile, initialCo
       assist?.dispose();
       editor.destroy();
     };
-  }, [access, exerciseId, language, source, sourceFile]);
+  }, [access, exerciseId, javaAssistance, language, source, sourceFile]);
 
   useEffect(() => {
     view.current?.dispatch({ effects: access.reconfigure(editability(readOnly)) });

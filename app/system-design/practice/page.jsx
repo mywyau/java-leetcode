@@ -1,14 +1,9 @@
 import Link from "next/link";
-import { headers } from "next/headers";
-import { notFound } from "next/navigation";
-import { isLocalHost } from "../../../lib/practice.js";
 import { practicePromptGroups } from "../practice-prompts.js";
 
 export const metadata = { title: "System Design Practice Prompts" };
 
-export default async function PracticePrompts() {
-  if (!isLocalHost((await headers()).get("host"))) notFound();
-
+export default function PracticePrompts() {
   return (
     <main className="practice-home">
       <header className="topics-header">

@@ -1,7 +1,5 @@
 import Link from "next/link";
-import { headers } from "next/headers";
 import { notFound } from "next/navigation";
-import { isLocalHost } from "../../../../lib/practice.js";
 import { architectureGroups } from "../../architecture-topics.js";
 import { findPracticePrompt } from "../../practice-prompts.js";
 import { practiceSolutions } from "../../practice-solutions.js";
@@ -15,7 +13,6 @@ export async function generateMetadata({ params }) {
 }
 
 export default async function PracticePrompt({ params }) {
-  if (!isLocalHost((await headers()).get("host"))) notFound();
   const { slug } = await params;
   const prompt = findPracticePrompt(slug);
   if (!prompt) notFound();

@@ -1,14 +1,9 @@
 import Link from "next/link";
-import { headers } from "next/headers";
-import { notFound } from "next/navigation";
-import { isLocalHost } from "../../../lib/practice.js";
 import { architectureGroups } from "../architecture-topics.js";
 
 export const metadata = { title: "Architecture Topics" };
 
-export default async function ArchitectureTopics() {
-  if (!isLocalHost((await headers()).get("host"))) notFound();
-
+export default function ArchitectureTopics() {
   return (
     <main className="practice-home architecture-topics">
       <header className="topics-header">

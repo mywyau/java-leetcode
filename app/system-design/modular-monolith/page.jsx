@@ -1,7 +1,4 @@
 import Link from "next/link";
-import { headers } from "next/headers";
-import { notFound } from "next/navigation";
-import { isLocalHost } from "../../../lib/practice.js";
 
 export const metadata = { title: "Modular monolith" };
 
@@ -11,9 +8,7 @@ const modules = [
   { name: "Receipts", responsibility: "Formats purchase confirmations." },
 ];
 
-export default async function ModularMonolith() {
-  if (!isLocalHost((await headers()).get("host"))) notFound();
-
+export default function ModularMonolith() {
   return (
     <main className="practice-home architecture-article">
       <Link className="library-topics-link" href="/system-design/architecture">

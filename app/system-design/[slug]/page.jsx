@@ -1,7 +1,5 @@
 import Link from "next/link";
-import { headers } from "next/headers";
 import { notFound } from "next/navigation";
-import { isLocalHost } from "../../../lib/practice.js";
 import { architectureArticles } from "../architecture-articles.js";
 
 function findArticle(slug) {
@@ -14,7 +12,6 @@ export async function generateMetadata({ params }) {
 }
 
 export default async function ArchitectureArticle({ params }) {
-  if (!isLocalHost((await headers()).get("host"))) notFound();
   const { slug } = await params;
   const article = findArticle(slug);
   if (!article) notFound();
