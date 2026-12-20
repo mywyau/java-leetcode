@@ -20,7 +20,8 @@ const components = {
   cache: { label: "Cache", Icon: Zap },
 };
 
-const componentFormat = "application/x-foxglove-component";
+const componentFormat = "application/x-onesmallrefactor-component";
+// Keep the storage keys so diagrams saved before the rename still load.
 const storageKey = "foxglove:system-design:playground";
 const previousStorageKey = "foxglove:system-design:photo-sharing-feed";
 const nodeOptions = { type: "component", zIndex: 1 };

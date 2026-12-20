@@ -398,6 +398,11 @@ h1, h2, p { margin: 0; }
   letter-spacing: -.06em;
 }
 
+.home-name-word { display: inline-block; }
+.home-name-word:nth-child(1) .home-name-initial { color: var(--syntax-method); }
+.home-name-word:nth-child(2) .home-name-initial { color: var(--syntax-type); }
+.home-name-word:nth-child(3) .home-name-initial { color: var(--syntax-string); }
+
 .home-intro p {
   max-width: 38ch;
   margin-top: 14px;

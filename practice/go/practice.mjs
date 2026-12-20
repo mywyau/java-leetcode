@@ -8,7 +8,7 @@ import { runVariant } from "../support/variant-runner.mjs";
 const root = fileURLToPath(new URL(".", import.meta.url));
 
 async function check({ source, problem }) {
-  const scratch = await mkdtemp(path.join(os.tmpdir(), "foxglove-go-"));
+  const scratch = await mkdtemp(path.join(os.tmpdir(), "onesmallrefactor-go-"));
   try {
     await Promise.all([
       copyFile(source, path.join(scratch, "solution.go")),

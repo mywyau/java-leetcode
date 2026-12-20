@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { headers } from "next/headers";
 import { notFound, redirect } from "next/navigation";
+import { appName } from "../lib/app-name.js";
 import { getCatalog, isLocalHost } from "../lib/practice.js";
 
 export const dynamic = "force-dynamic";
@@ -31,7 +32,13 @@ export default async function Home({ searchParams }) {
   return (
     <main className="practice-home">
       <section className="home-intro" aria-labelledby="home-title">
-        <h1 id="home-title">Foxglove Archive</h1>
+        <h1 id="home-title" aria-label={appName}>
+          {appName.split(/(?=[A-Z])/).map((word) => (
+            <span className="home-name-word" key={word}>
+              <span className="home-name-initial">{word[0]}</span>{word.slice(1)}
+            </span>
+          ))}
+        </h1>
         <p>Practise Java, Python, Scala, TypeScript, and Go in the browser and run the checks when you’re ready.</p>
         <div className="home-actions">
           <Link className="primary-button home-start" href="/topics">Start practicing <span aria-hidden="true">→</span></Link>

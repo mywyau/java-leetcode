@@ -1,10 +1,9 @@
 import { cookies } from "next/headers";
+import { appName } from "../lib/app-name.js";
 import { getTheme, themeCookie } from "../lib/themes.js";
 import SiteNavigation from "./components/SiteNavigation.jsx";
 import ThemePicker from "./components/ThemePicker.jsx";
 import "./globals.css";
-
-const appName = "Foxglove Archive";
 
 export const metadata = {
   title: { default: appName, template: "%s | " + appName },
@@ -19,7 +18,7 @@ export default async function RootLayout({ children }) {
         <header className="topbar">
           <div className="topbar-main">
             <a className="brand" href="/" aria-label={appName + " home"}>
-              <span className="brand-mark" aria-hidden="true">{"{ }"}</span>
+              <span className="brand-mark" aria-hidden="true">osr</span>
               <span>{appName}</span>
             </a>
             <SiteNavigation />

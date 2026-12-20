@@ -1,6 +1,6 @@
-# Foxglove Archive
+# OneSmallRefactor
 
-Foxglove Archive is a local app for practising programming and software development. The shared exercises support Java, Python, Scala, TypeScript, and Go. The library covers programming fundamentals, error handling, recursion, SOLID, and data structures and algorithms. Dedicated topics cover functional programming in Scala and concurrency in Go. System Design offers practice prompts for architecture decisions.
+OneSmallRefactor is a local app for practising programming and software development. The shared exercises support Java, Python, Scala, TypeScript, and Go. The library covers programming fundamentals, error handling, recursion, SOLID, and data structures and algorithms. Dedicated topics cover functional programming in Scala and concurrency in Go. System Design offers practice prompts for architecture decisions.
 
 ## Run locally
 
@@ -15,7 +15,7 @@ npm ci
 npm run dev
 ```
 
-Open the homepage to choose a topic or browse the whole exercise library. [Foxglove Archive](http://127.0.0.1:3000)
+Open the homepage to choose a topic or browse the whole exercise library. [OneSmallRefactor](http://127.0.0.1:3000)
 
 ## Work on an exercise
 

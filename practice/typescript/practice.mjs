@@ -16,7 +16,7 @@ function runNode(args, cwd) {
 }
 
 async function check({ source, problem }) {
-  const scratch = await mkdtemp(path.join(os.tmpdir(), "foxglove-typescript-"));
+  const scratch = await mkdtemp(path.join(os.tmpdir(), "onesmallrefactor-typescript-"));
   try {
     await Promise.all([
       copyFile(source, path.join(scratch, "solution.ts")),

@@ -15,7 +15,7 @@ function scalaCli(command, sources, args, options) {
 }
 
 async function check({ source, problem, sharedRoot, sharedProblem }) {
-  const scratch = await mkdtemp(path.join(os.tmpdir(), "foxglove-scala-"));
+  const scratch = await mkdtemp(path.join(os.tmpdir(), "onesmallrefactor-scala-"));
   try {
     const solutionFile = path.basename(source);
     if (!sharedProblem) {

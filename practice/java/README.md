@@ -1,4 +1,4 @@
-# Foxglove Archive practice guide
+# OneSmallRefactor practice guide
 
 Practise the [NeetCode 150](https://neetcode.io/practice/practice/neetcode150) in Java. The track covers 150 problems across 18 interview topics. Every exercise has a local prompt, a blank implementation, a hint and runnable examples. The selection, topic order and difficulty come from the [published curriculum index](https://github.com/neetcode-gh/leetcode/blob/main/.problemSiteData.json).
 
@@ -11,7 +11,7 @@ npm ci
 npm run dev
 ```
 
-Open [Foxglove Archive](http://127.0.0.1:3000) and pick a topic or browse every exercise. In the [exercise workspace](http://127.0.0.1:3000/exercises), you can reveal hints and edit `Solution.java`. **Run checks** saves your code and runs the existing checker. **Fresh attempt** saves your edits and opens the original starter in a new numbered attempt. Use the attempt menu to read an earlier solution.
+Open [OneSmallRefactor](http://127.0.0.1:3000) and pick a topic or browse every exercise. In the [exercise workspace](http://127.0.0.1:3000/exercises), you can reveal hints and edit `Solution.java`. **Run checks** saves your code and runs the existing checker. **Fresh attempt** saves your edits and opens the original starter in a new numbered attempt. Use the attempt menu to read an earlier solution.
 
 Use the sidebar filter to switch between broad categories. Browse the full list of topics and search for problems by name on the [Topics page](http://127.0.0.1:3000/topics).
 
