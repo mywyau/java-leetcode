@@ -25,6 +25,10 @@ With the switch enabled, the hosted editor saves one draft per exercise and lang
 
 For a public deployment, apply a per-IP Vercel Firewall rate limit to `POST /api/exercises/*/run`. A starting limit is 10 requests per minute. [Vercel rate limiting](https://vercel.com/docs/vercel-firewall/vercel-waf/rate-limiting)
 
+## Web Analytics
+
+In the Vercel project, open **Analytics**, select **Enable**, and redeploy to collect page views and visitor traffic. To monitor requests to the hosted check runner, open **Observability → Functions** and find `/api/exercises/[id]/run`. [Web Analytics setup](https://vercel.com/docs/analytics/quickstart) · [Function observability](https://vercel.com/docs/observability/insights#vercel-functions)
+
 ## Work on an exercise
 
 - Open **Practice** and pick a card. Each topic opens its exercise list, and the Scala practice card opens all Scala questions. Use **Change topic** in the sidebar to choose another. [Practice](http://127.0.0.1:3000/topics)

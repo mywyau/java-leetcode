@@ -1,3 +1,4 @@
+import { Analytics } from "@vercel/analytics/next";
 import { cookies } from "next/headers";
 import { appName } from "../lib/app-name.js";
 import { getTheme, themeCookie } from "../lib/themes.js";
@@ -29,6 +30,7 @@ export default async function RootLayout({ children }) {
           </div>
         </header>
         {children}
+        {process.env.VERCEL === "1" ? <Analytics /> : null}
       </body>
     </html>
   );
