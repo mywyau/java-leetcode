@@ -1,0 +1,2 @@
+Precompute the ancestor that is 1, 2, 4, and so on levels up for each
+employee. Use the set bits in k to combine jumps.

@@ -1,0 +1,8 @@
+Find the k-th quickest delivery
+
+Return the k-th smallest delivery time. Times are nonnegative integers,
+and k starts at 1. Count repeated times separately. The array is nonempty
+and k is at most its length. You may rearrange the input.
+
+For [8, 3, 5, 3, 9] and k = 3, return 5. Sorting solves the problem.
+Then try quickselect, which only visits the partition containing the answer.

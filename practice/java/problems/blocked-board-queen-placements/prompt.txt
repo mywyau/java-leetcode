@@ -1,0 +1,10 @@
+Count queen placements with blocked squares
+
+Place size queens on a size-by-size board, exactly one in every row.
+Queens cannot share a column or diagonal, and a queen cannot occupy
+a blocked square. Each blocked square is [row, column] with zero-based
+indices. Return the number of valid arrangements. Positions are
+distinct, size is between 0 and 10, and an empty board has one arrangement.
+
+A 4-by-4 board has 2 valid arrangements with no blocked squares.
+Blocking [0, 1] leaves only 1 arrangement.

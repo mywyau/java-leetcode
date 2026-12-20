@@ -1,0 +1,2 @@
+Partition into values below, equal to, and above a pivot. Check where
+index k - 1 falls. A middle partition of equal values handles duplicates.

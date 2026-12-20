@@ -1,0 +1,2 @@
+Use a bitmask for the set of assigned shifts. Its number of set bits
+tells you which worker to assign next. Try every still-free shift.

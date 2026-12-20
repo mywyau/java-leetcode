@@ -223,3 +223,25 @@ Scala Futures	Medium	scala-combine-shipping-futures	Combine two asynchronous loo
 Scala Futures	Medium	scala-recover-profile-future	Recover from a specific Future failure
 Scala Monad Transformers	Hard	scala-optiont-either	Implement OptionT over Either
 Scala Monad Transformers	Hard	scala-eithert-future	Implement EitherT over Future
+scala-kth-quickest-delivery	kth-quickest-delivery
+scala-apply-range-updates	apply-range-updates
+scala-next-bus-with-more-seats	next-bus-with-more-seats
+scala-peak-room-occupancy	peak-room-occupancy
+scala-find-all-pattern-positions	find-all-pattern-positions
+scala-campus-components-after-links	campus-components-after-links
+scala-order-workshop-tasks	order-workshop-tasks
+scala-fastest-delivery-times	fastest-delivery-times
+scala-minimum-station-cable-cost	minimum-station-cable-cost
+scala-count-mutually-reachable-groups	count-mutually-reachable-groups
+scala-find-kth-manager	find-kth-manager
+scala-track-ticket-sales	track-ticket-sales
+scala-track-peak-sensor-readings	track-peak-sensor-readings
+scala-minimum-route-elevations	minimum-route-elevations
+scala-merge-neighbouring-shipments	merge-neighbouring-shipments
+scala-plan-campus-router-placement	plan-campus-router-placement
+scala-assign-shifts-at-minimum-cost	assign-shifts-at-minimum-cost
+scala-count-numbers-with-different-neighbours	count-numbers-with-different-neighbours
+scala-count-workflow-routes	count-workflow-routes
+scala-matching-parcel-weights	matching-parcel-weights
+scala-blocked-board-queen-placements	blocked-board-queen-placements
+scala-compatible-interest-profiles	compatible-interest-profiles

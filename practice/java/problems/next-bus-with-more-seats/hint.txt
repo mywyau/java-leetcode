@@ -1,0 +1,2 @@
+Keep a stack of earlier indices still waiting for a larger count. When a
+new value is higher than the top of the stack, it resolves that index.

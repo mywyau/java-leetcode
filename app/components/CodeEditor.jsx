@@ -2,7 +2,7 @@
 
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { acceptCompletion } from "@codemirror/autocomplete";
-import { indentWithTab } from "@codemirror/commands";
+import { defaultKeymap, indentWithTab } from "@codemirror/commands";
 import { java } from "@codemirror/lang-java";
 import { javascript } from "@codemirror/lang-javascript";
 import { python } from "@codemirror/lang-python";
@@ -10,13 +10,14 @@ import { HighlightStyle, indentUnit, StreamLanguage, syntaxHighlighting } from "
 import { scala } from "@codemirror/legacy-modes/mode/clike";
 import { go } from "@codemirror/legacy-modes/mode/go";
 import { Compartment, EditorState, Prec } from "@codemirror/state";
-import { EditorView, keymap } from "@codemirror/view";
+import { drawSelection, EditorView, keymap, lineNumbers } from "@codemirror/view";
 import { tags } from "@lezer/highlight";
 import { basicSetup } from "codemirror";
 import { javaAssist } from "./java-assist.js";
 
 const editorLanguages = {
   java,
+  javascript,
   python,
   scala: () => StreamLanguage.define(scala),
   typescript: () => javascript({ typescript: true }),
@@ -32,12 +33,43 @@ const codeHighlighting = syntaxHighlighting(HighlightStyle.define([
   { tag: tags.comment, class: "syntax-comment" },
 ]));
 
+function codePresentation(language) {
+  return [
+    editorLanguages[language](),
+    codeHighlighting,
+    drawSelection({ cursorBlinkRate: 0 }),
+    EditorView.lineWrapping,
+    EditorState.tabSize.of(4),
+  ];
+}
+
 function editability(readOnly) {
   return [
     EditorState.readOnly.of(readOnly),
     EditorView.editable.of(!readOnly),
     EditorView.contentAttributes.of({ "aria-readonly": String(readOnly) }),
   ];
+}
+
+export function ReadOnlyCode({ code, language, label }) {
+  const host = useRef(null);
+
+  useEffect(() => {
+    const editor = new EditorView({
+      parent: host.current,
+      doc: code,
+      extensions: [
+        lineNumbers(),
+        keymap.of(defaultKeymap),
+        codePresentation(language),
+        editability(true),
+        EditorView.contentAttributes.of({ "aria-label": label, tabindex: "0" }),
+      ],
+    });
+    return () => editor.destroy();
+  }, [code, language, label]);
+
+  return <div className="code-editor" ref={host} />;
 }
 
 export default function CodeEditor({ exerciseId, language, sourceFile, initialCode, readOnly, onChange, onSave, onRun }) {
@@ -61,13 +93,13 @@ export default function CodeEditor({ exerciseId, language, sourceFile, initialCo
       doc: source,
       extensions: [
         basicSetup,
-        editorLanguages[language](),
-        codeHighlighting,
+        codePresentation(language),
         assist?.extensions ?? [],
-        EditorView.lineWrapping,
-        EditorState.tabSize.of(4),
         indentUnit.of(language === "go" ? "\t" : "    "),
         access.of(editability(callbacks.current.readOnly)),
+        EditorView.contentAttributes.of(({ state }) => ({
+          "data-has-selection": String(state.selection.ranges.some((range) => !range.empty)),
+        })),
         EditorView.contentAttributes.of({
           "aria-label": "Edit " + sourceFile,
           "aria-describedby": "editor-keyboard-help",

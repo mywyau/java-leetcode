@@ -1,0 +1,3 @@
+In Kosaraju's algorithm, run DFS and record vertices as visits finish.
+Reverse every edge, then explore vertices in reverse finishing order.
+Each new search in the second pass finds one component.

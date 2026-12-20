@@ -1,0 +1,10 @@
+Combine neighbouring shipments
+
+Shipments are in a fixed order. You can combine only two neighbouring
+shipments. A merge costs the sum of their weights and replaces them
+with a single shipment of that weight. Return the minimum cost of
+combining everything into one shipment. Return 0 with zero or one
+shipments. There are at most 150 shipments, each weighing 1 to 1,000.
+
+For [4, 3, 2, 6], merge 3 and 2, then 4 and 5, then 9 and 6. The
+costs 5, 9, and 15 total 29, which is optimal.

@@ -16,7 +16,7 @@ export default async function ModularMonolith() {
 
   return (
     <main className="practice-home architecture-article">
-      <Link className="library-topics-link" href="/system-design#architecture-topics">
+      <Link className="library-topics-link" href="/system-design/architecture">
         <span aria-hidden="true">← </span>Architecture topics
       </Link>
 

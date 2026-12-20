@@ -1,0 +1,10 @@
+Connect stations at minimum cost
+
+Stations are numbered 0 through stationCount - 1. Each candidate cable
+[a, b, cost] connects two distinct stations in both directions at a
+nonnegative cost. Choose cables that connect every station and return
+the minimum total cost. Return -1 if it is impossible or 0 if there
+are zero or one stations. Candidate cables may share endpoints, and
+the minimum total fits in a signed integer.
+
+For 3 stations and cables [[0, 1, 4], [1, 2, 2], [0, 2, 9]], return 6.

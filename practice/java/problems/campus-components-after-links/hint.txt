@@ -1,0 +1,2 @@
+Start with one group per building. Find each endpoint's representative.
+Only decrease the count when two distinct groups are merged.

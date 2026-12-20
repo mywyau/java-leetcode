@@ -1,0 +1,9 @@
+Find every occurrence of a pattern
+
+Return every starting index where pattern occurs in text, in ascending
+order. Use zero-based indices and include overlapping occurrences.
+Both strings contain only lowercase English letters. An empty pattern
+has no occurrences for this exercise.
+
+For text "ababa" and pattern "aba", return [0, 2]. After a basic solution,
+try a linear-time string matching algorithm such as KMP.

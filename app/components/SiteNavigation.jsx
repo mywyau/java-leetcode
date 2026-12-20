@@ -13,6 +13,7 @@ export default function SiteNavigation() {
       <a href="/" aria-current={pathname === "/" ? "page" : undefined}>Home</a>
       <a href="/topics" aria-current={practiceCurrent}>Practice</a>
       <a href="/system-design" aria-current={designCurrent}>System Design</a>
+      <a href="/playground" aria-current={pathname === "/playground" ? "page" : undefined}>Playground</a>
     </nav>
   );
 }

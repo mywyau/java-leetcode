@@ -1,0 +1,10 @@
+Find fastest delivery times
+
+There are locations numbered 0 through locations - 1. Each road
+[from, to, minutes] is one-way and has a nonnegative travel time.
+Return the shortest travel time from start to each location in order.
+Use -1 for an unreachable location and 0 for start. At least one
+location exists, and reachable shortest times fit in a signed integer.
+
+With start = 0 and roads [[0, 1, 8], [0, 2, 2], [2, 1, 1]], return
+[0, 3, 2]. The route through location 2 beats the direct road.

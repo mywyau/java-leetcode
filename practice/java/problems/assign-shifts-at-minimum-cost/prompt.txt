@@ -1,0 +1,9 @@
+Assign shifts at minimum cost
+
+An n-by-n matrix gives the cost of assigning worker i to shift j.
+Assign each worker one shift, with each shift used once. Return the
+minimum total cost. There are at most 14 workers and costs are integers
+from 0 to 1,000. If n = 0, the cost is 0.
+
+For [[1, 2, 8], [2, 10, 9], [3, 1, 1]], the best total is 5.
+Assign the workers to shifts 1, 0, and 2 respectively.

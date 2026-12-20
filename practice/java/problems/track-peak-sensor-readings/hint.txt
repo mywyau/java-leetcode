@@ -1,0 +1,2 @@
+Store a maximum per segment. Updating a leaf changes only its ancestors.
+To answer a query, combine the maxima of the segments that cover its range.

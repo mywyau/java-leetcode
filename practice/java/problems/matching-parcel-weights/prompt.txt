@@ -1,0 +1,10 @@
+Count matching parcel weights
+
+Choose one parcel weight adjustment from each of four depots. Return
+the number of choices that total target. Two equal adjustments at
+different positions are separate choices. Adjustments can be negative.
+Each depot has up to 100 values, and each value and target is between
+-1,000,000 and 1,000,000. An empty depot makes the answer 0.
+
+For [1], [2], [-2, -1], and [0, 0] with target 1, return 2.
+Both answers use -2 and differ in which 0 is chosen.

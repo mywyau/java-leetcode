@@ -1,0 +1,8 @@
+Find the next bus with more seats
+
+Buses arrive in the order given by seats, where each value is the number
+of open seats on that bus. For each bus, return how many arrivals later
+you first see a bus with strictly more seats. Return 0 when there is no
+such bus. An equal count does not qualify.
+
+For [3, 1, 4, 4, 2, 5], return [2, 1, 3, 2, 1, 0]. Aim for linear time.

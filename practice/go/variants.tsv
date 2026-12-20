@@ -201,3 +201,25 @@ go-close-report-after-reading	close-report-after-reading
 Go Concurrency	Easy	go-return-result-from-goroutine	Return a result from a goroutine
 Go Concurrency	Medium	go-merge-channels	Merge two channels
 Go Concurrency	Medium	go-cancel-channel-publisher	Cancel a channel publisher
+go-kth-quickest-delivery	kth-quickest-delivery
+go-apply-range-updates	apply-range-updates
+go-next-bus-with-more-seats	next-bus-with-more-seats
+go-peak-room-occupancy	peak-room-occupancy
+go-find-all-pattern-positions	find-all-pattern-positions
+go-campus-components-after-links	campus-components-after-links
+go-order-workshop-tasks	order-workshop-tasks
+go-fastest-delivery-times	fastest-delivery-times
+go-minimum-station-cable-cost	minimum-station-cable-cost
+go-count-mutually-reachable-groups	count-mutually-reachable-groups
+go-find-kth-manager	find-kth-manager
+go-track-ticket-sales	track-ticket-sales
+go-track-peak-sensor-readings	track-peak-sensor-readings
+go-minimum-route-elevations	minimum-route-elevations
+go-merge-neighbouring-shipments	merge-neighbouring-shipments
+go-plan-campus-router-placement	plan-campus-router-placement
+go-assign-shifts-at-minimum-cost	assign-shifts-at-minimum-cost
+go-count-numbers-with-different-neighbours	count-numbers-with-different-neighbours
+go-count-workflow-routes	count-workflow-routes
+go-matching-parcel-weights	matching-parcel-weights
+go-blocked-board-queen-placements	blocked-board-queen-placements
+go-compatible-interest-profiles	compatible-interest-profiles

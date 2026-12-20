@@ -1,0 +1,3 @@
+Root the tree at any building. For each subtree, compute two values
+for its root: the best score when a router is placed there and the
+best score when it is skipped.

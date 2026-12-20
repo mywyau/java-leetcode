@@ -198,3 +198,25 @@ SOLID	Easy	solid-liskov-substitution	Use gift cards at checkout and refundable p
 SOLID	Easy	solid-liskov-bookmarks	Open bookmarks anywhere in a book
 SOLID	Easy	solid-interface-segregation	Separate printing from scanning
 SOLID	Easy	solid-dependency-inversion	Supply checkout with a payment gateway
+Sorting and quickselect	Medium	kth-quickest-delivery	Find the k-th quickest delivery
+Prefix sums and difference arrays	Medium	apply-range-updates	Apply inclusive range updates
+Monotonic stacks and queues	Medium	next-bus-with-more-seats	Find the next bus with more seats
+Sweep line	Medium	peak-room-occupancy	Find peak room occupancy
+String matching	Medium	find-all-pattern-positions	Find every occurrence of a pattern
+Disjoint-set union	Medium	campus-components-after-links	Track connected campus buildings
+Topological sorting	Medium	order-workshop-tasks	Order workshop tasks
+Shortest paths	Medium	fastest-delivery-times	Find fastest delivery times
+Minimum spanning trees	Medium	minimum-station-cable-cost	Connect stations at minimum cost
+Strongly connected components	Medium	count-mutually-reachable-groups	Count mutually reachable groups
+Binary lifting	Medium	find-kth-manager	Find a manager k levels up
+Fenwick trees	Medium	track-ticket-sales	Track ticket sales in a range
+Segment trees	Medium	track-peak-sensor-readings	Track peak sensor readings
+Sparse tables	Medium	minimum-route-elevations	Find minimum elevations along routes
+Interval dynamic programming	Hard	merge-neighbouring-shipments	Combine neighbouring shipments
+Tree dynamic programming	Medium	plan-campus-router-placement	Plan campus router placement
+Bitmask dynamic programming	Hard	assign-shifts-at-minimum-cost	Assign shifts at minimum cost
+Digit dynamic programming	Hard	count-numbers-with-different-neighbours	Count numbers with different neighbouring digits
+Dynamic programming on DAGs	Medium	count-workflow-routes	Count routes through a workflow
+Meet in the middle	Medium	matching-parcel-weights	Count matching parcel weights
+Backtracking with pruning	Hard	blocked-board-queen-placements	Count queen placements with blocked squares
+Bitsets and subset enumeration	Medium	compatible-interest-profiles	Count compatible interest profiles

@@ -1,10 +1,12 @@
 "use client";
 
+import { Eye, EyeOff } from "lucide-react";
 import dynamic from "next/dynamic";
 import { useEffect, useRef, useState } from "react";
 import { languageNames, selectLanguage } from "../../lib/languages.js";
+import CopyCodeButton from "./CopyCodeButton.jsx";
+import ExerciseCodePanel from "./ExerciseCodePanel.jsx";
 import ExerciseLibrary from "./ExerciseLibrary.jsx";
-import ReferenceSolution from "./ReferenceSolution.jsx";
 
 const CodeEditor = dynamic(() => import("./CodeEditor.jsx"), {
   ssr: false,
@@ -51,6 +53,8 @@ export default function PracticeWorkspace({ groups, initial, initialExercise, li
   const archived = exercise.attempt !== exercise.latest;
   const disabled = Boolean(pending) || archived;
   const languages = Object.keys(selected.variants);
+  const exerciseId = selected.variants[exercise.language];
+  const instructionsToggleLabel = instructionsCollapsed ? "Show instructions" : "Hide instructions";
 
   useEffect(() => {
     if (!dirty) return;
@@ -103,7 +107,7 @@ export default function PracticeWorkspace({ groups, initial, initialExercise, li
     if (action !== "save") setResult(null);
 
     try {
-      const next = await exerciseRequest(selected.variants[exercise.language], {
+      const next = await exerciseRequest(exerciseId, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ action, code, version: exercise.version }),
@@ -158,20 +162,22 @@ export default function PracticeWorkspace({ groups, initial, initialExercise, li
           >
             <section className="panel prompt-panel" aria-labelledby="prompt-title">
               <div className="panel-toolbar prompt-toolbar">
-                <h2 id="prompt-title">Instructions</h2>
+                <h2 id="prompt-title" hidden={instructionsCollapsed}>Instructions</h2>
                 {selected.difficulty ? (
-                  <span className="difficulty" data-difficulty={selected.difficulty.toLowerCase()}>
+                  <span className="difficulty" data-difficulty={selected.difficulty.toLowerCase()} hidden={instructionsCollapsed}>
                     {selected.difficulty}
                   </span>
                 ) : null}
                 <button
                   className="secondary-button instructions-toggle"
                   type="button"
+                  aria-label={instructionsToggleLabel}
                   aria-controls="exercise-instructions"
                   aria-expanded={!instructionsCollapsed}
+                  title={instructionsToggleLabel}
                   onClick={() => setInstructionsCollapsed((collapsed) => !collapsed)}
                 >
-                  {instructionsCollapsed ? "Show instructions" : "Hide instructions"}
+                  {instructionsCollapsed ? <Eye size={16} aria-hidden="true" /> : <EyeOff size={16} aria-hidden="true" />}
                 </button>
               </div>
               <div className="prompt-content" id="exercise-instructions" ref={prompt} hidden={instructionsCollapsed}>
@@ -227,12 +233,13 @@ export default function PracticeWorkspace({ groups, initial, initialExercise, li
                         ))}
                       </select>
                     ) : <span className="starter-label">Starter code</span>}
+                    <CopyCodeButton code={code} label="Copy all editor code" key={editorRevision} />
                   </div>
                 </div>
 
                 <CodeEditor
                   key={editorRevision}
-                  exerciseId={selected.variants[exercise.language]}
+                  exerciseId={exerciseId}
                   language={exercise.language}
                   sourceFile={exercise.sourceFile}
                   initialCode={code}
@@ -263,7 +270,7 @@ export default function PracticeWorkspace({ groups, initial, initialExercise, li
                 </div>
               </section>
 
-              <ReferenceSolution key={selected.variants[exercise.language]} exerciseId={selected.variants[exercise.language]} />
+              <ExerciseCodePanel key={`solution-${exerciseId}`} exerciseId={exerciseId} kind="solution" />
 
               <section className="panel output-panel" aria-labelledby="output-title">
                 <div className="panel-toolbar">
@@ -272,6 +279,13 @@ export default function PracticeWorkspace({ groups, initial, initialExercise, li
                 </div>
                 <pre className={"check-output " + (result || pending === "run" ? "has-output" : "")}>{outputText}</pre>
               </section>
+
+              <ExerciseCodePanel
+                key={`checks-${exerciseId}`}
+                exerciseId={exerciseId}
+                kind="checks"
+                failed={result?.passed === false}
+              />
             </div>
           </div>
         </main>

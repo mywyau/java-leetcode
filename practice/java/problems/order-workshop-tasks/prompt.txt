@@ -1,0 +1,9 @@
+Order workshop tasks
+
+Tasks are numbered 0 through tasks - 1. A pair [task, prerequisite]
+means prerequisite must finish before task. Pairs are distinct. Whenever
+several tasks are available, choose the smallest task number. Return
+an empty array if a cycle prevents a complete schedule.
+
+For 4 tasks and pairs [[0, 1], [1, 3]], return [2, 3, 1, 0]. At the
+start only tasks 2 and 3 are ready.

@@ -1,0 +1,2 @@
+Fill one row at a time. Track used columns and diagonals so you can
+reject an invalid placement before recursing to the next row.

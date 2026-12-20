@@ -1,0 +1,2 @@
+Process tasks in topological order. Start with one way to reach start.
+At each task, add its count to the count of every task it leads to.

@@ -1,0 +1,10 @@
+Count routes through a workflow
+
+Tasks are numbered 0 through tasks - 1. Each pair [from, to] is a directed
+transition. Links are distinct and there are no cycles. Return the
+number of different paths from start to finish, modulo 1,000,000,007.
+If start equals finish, count the empty path once. If no path reaches
+finish, return 0.
+
+For links [[0, 1], [0, 2], [1, 2], [1, 3], [2, 3]], there are
+3 routes from 0 to 3. A route counts by its sequence of tasks.

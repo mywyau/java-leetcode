@@ -4,14 +4,6 @@ import Link from "next/link";
 import { useMemo, useState } from "react";
 import { groupTopics, matchesTerms, scalaTopics, searchTerms } from "../../lib/topics.js";
 
-const plannedDsaGroups = [
-  { name: "Arrays and strings", topics: ["Sorting and quickselect", "Prefix sums and difference arrays", "Monotonic stacks and queues", "Sweep line", "String matching"] },
-  { name: "Trees and graphs", topics: ["Disjoint-set union", "Topological sorting", "Shortest paths", "Minimum spanning trees", "Strongly connected components", "Binary lifting"] },
-  { name: "Range queries", topics: ["Fenwick trees", "Segment trees", "Sparse tables"] },
-  { name: "Advanced dynamic programming", topics: ["Interval dynamic programming", "Tree dynamic programming", "Bitmask dynamic programming", "Digit dynamic programming", "Dynamic programming on DAGs"] },
-  { name: "Combinatorial search", topics: ["Meet in the middle", "Backtracking with pruning", "Bitsets and subset enumeration"] },
-];
-
 function topicCards(catalog) {
   return groupTopics(catalog).map((group) => {
     if (group.id !== "language-specific") return group;
@@ -43,10 +35,6 @@ export default function TopicsCatalog({ catalog }) {
   const exercises = searching
     ? catalog.filter(({ title, variants }) => matchesTerms([title, ...Object.values(variants)].join(" "), terms))
     : [];
-  const planned = plannedDsaGroups.map(({ name, topics }) => ({
-    name,
-    topics: topics.filter((topic) => matchesTerms(`Planned DSA topics ${name} ${topic}`, terms)),
-  })).filter(({ topics }) => topics.length > 0);
 
   return (
     <main className="practice-home topics-page">
@@ -64,7 +52,7 @@ export default function TopicsCatalog({ catalog }) {
         </label>
       </header>
 
-      {matchingGroups.length === 0 && exercises.length === 0 && planned.length === 0 ? (
+      {matchingGroups.length === 0 && exercises.length === 0 ? (
         <p className="topics-empty" role="status">No topics or exercises match your search.</p>
       ) : null}
 
@@ -108,19 +96,6 @@ export default function TopicsCatalog({ catalog }) {
         </section>
       ))}
 
-      {planned.length > 0 ? (
-        <section className="home-topics" aria-labelledby="planned-dsa-topics">
-          <h2 id="planned-dsa-topics">Planned DSA topics</h2>
-          {planned.map(({ name, topics }) => (
-            <div className="topic-card-group" key={name}>
-              <h3>{name}</h3>
-              <ul className="home-topic-grid">
-                {topics.map((topic) => <li className="home-topic" key={topic}><h4>{topic}</h4></li>)}
-              </ul>
-            </div>
-          ))}
-        </section>
-      ) : null}
     </main>
   );
 }

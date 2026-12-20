@@ -1,0 +1,3 @@
+For an interval, try each split into two smaller intervals that you can
+merge separately before merging them together. Prefix sums give the
+weight of an entire interval quickly.

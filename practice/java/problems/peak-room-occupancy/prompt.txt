@@ -1,0 +1,9 @@
+Find peak room occupancy
+
+Each visit [enter, leave] occupies a room from enter inclusive to leave
+exclusive. Times can be negative, enter <= leave, and visits can be
+unsorted. A zero-length visit occupies nothing. Return the largest
+number of simultaneous visitors, or 0 if there are none.
+
+For [[0, 4], [1, 3], [3, 6], [3, 5]], return 3. The visitor who leaves
+at 3 has already left when the two visitors arriving at 3 enter.

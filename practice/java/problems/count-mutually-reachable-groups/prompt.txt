@@ -1,0 +1,9 @@
+Count mutually reachable groups
+
+Locations are numbered 0 through locations - 1, with at most 500
+locations. A road [from, to] goes in one direction. Return the number
+of maximal groups where every location can reach every other location
+in its group. A location on its own counts as a group.
+
+For roads [[0, 1], [1, 0], [1, 2]] and 3 locations, return 2.
+Locations 0 and 1 can reach each other, while location 2 cannot return.

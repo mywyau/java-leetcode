@@ -1,6 +1,8 @@
 # Next.js dependencies and build output
 /node_modules/
 /.next/
+/.env.local
+/.foxglove-tools/
 
 # Java output and runtime diagnostics
 *.class

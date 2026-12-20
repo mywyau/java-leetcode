@@ -1,0 +1,9 @@
+Count numbers with different neighbouring digits
+
+Count the positive integers up to and including limit whose decimal
+representation never has two equal neighbouring digits. Leading
+zeroes are ignored. A limit of 0 returns 0, and limit is at most
+1,000,000,000.
+
+For limit = 20, return 19. Only 11 fails among the numbers 1 through 20.
+Aim to count by building digits instead of visiting every integer.

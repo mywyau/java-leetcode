@@ -1,0 +1,11 @@
+Track peak sensor readings
+
+Each index stores a sensor reading, which may be negative. An operation
+[0, index, value] replaces that reading. An operation [1, left, right]
+asks for the largest reading between left and right inclusive. Return
+the answers to all queries in order. All indices are valid and readings
+are between -1,000,000 and 1,000,000.
+
+For readings [-4, -2, -9], operations [[1, 0, 2], [0, 1, -11],
+[1, 0, 2]] return [-2, -4]. Build a segment tree to handle updates and
+queries in logarithmic time each.

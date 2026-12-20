@@ -1,0 +1,9 @@
+Track connected campus buildings
+
+Buildings 0 through buildings - 1 start disconnected. Each link [a, b]
+joins two buildings with a two-way path. After each link, report the
+number of connected groups. Repeated links and links from a building
+to itself are valid and may leave the count unchanged.
+
+With 4 buildings and links [[0, 1], [2, 3], [1, 2], [0, 3]], return
+[3, 2, 1, 1]. With no links, return an empty array.

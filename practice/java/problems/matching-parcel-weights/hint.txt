@@ -1,0 +1,2 @@
+Split the four depots into two pairs. Count each possible sum in the
+first pair and look up the complement of each sum in the second pair.

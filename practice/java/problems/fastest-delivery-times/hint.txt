@@ -1,0 +1,2 @@
+Use Dijkstra's algorithm with a min-heap of tentative distances.
+Ignore a heap entry when a shorter distance to that location is already known.

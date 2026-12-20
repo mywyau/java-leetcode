@@ -1,0 +1,10 @@
+Count compatible interest profiles
+
+A profile is a bitmask of required interests. Each query is a bitmask
+of the available interests. Return how many profiles are satisfied
+by each query, in order. A profile is satisfied when all its required
+bits are present. Count repeated profiles separately. All masks fit
+in 16 bits, and a mask of 0 has no required interests.
+
+For profiles [0, 1, 3, 3, 4], available masks [1, 3] produce [2, 4].
+Try storing counts by mask and enumerating each query's submasks.

@@ -1,0 +1,3 @@
+A mask is a submask if it contains no bits outside the available mask.
+To move from a nonzero submask to the next smaller one, use
+(submask - 1) & available. Include the zero submask exactly once.

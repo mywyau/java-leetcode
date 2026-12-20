@@ -1,0 +1,2 @@
+Track how many prerequisites each task still needs. A min-heap of tasks
+with none remaining chooses the smallest ready task.

@@ -6,7 +6,7 @@ Foxglove Archive is a local app for practising programming and software developm
 
 Use Node.js 22 or newer. For Java checks, install Bash and JDK 21 or newer. For Python checks, make Python 3.10 or newer available as `python3`. TypeScript uses the compiler installed by `npm ci`. For Go checks, put Go 1.22 or newer on your `PATH`.
 
-Scala checks use JDK 21 or newer and Scala CLI. Put `scala-cli` on your `PATH` or set `SCALA_CLI` to its executable path before starting the app. The first Scala run may download compiler dependencies. [Scala CLI installation](https://scala-cli.virtuslab.org/install/)
+Scala checks use JDK 21 or newer and Scala CLI. Put `scala-cli` on the dev server's `PATH` or add `SCALA_CLI=/absolute/path/to/scala-cli` to `.env.local` at the repository root. Restart the dev server after changing its environment. The terminal runner reads `SCALA_CLI` from the shell environment. The first Scala run may download compiler dependencies. [Scala CLI installation](https://scala-cli.virtuslab.org/install/)
 
 From the repository root, run the app.
 
@@ -22,7 +22,8 @@ Open the homepage to choose a topic or browse the whole exercise library. [Foxgl
 - Open **Practice** and pick a card. Each topic opens its exercise list, and the Scala practice card opens all Scala questions. Use **Change topic** in the sidebar to choose another. [Practice](http://127.0.0.1:3000/topics)
 - Use the **Language** picker above the editor to switch languages on a shared problem. A language-specific exercise shows its language above the editor. Each language keeps its own saved code and attempt history.
 - **Run checks** saves your code and shows errors or test results.
-- **Show solution** reveals a checked reference beside your attempt. Shared questions use Python references. Scala and Go questions in their own topics use their native language.
+- **Show test cases** opens the checks with line numbers. Use the file and line in a failure message to find the corresponding assertion.
+- **Show solution** reveals a checked reference beside your attempt. It uses the selected language when a reference is available and otherwise shows the Python reference.
 - Type a dot after a Java variable or class to see member suggestions. The editor underlines compiler errors as you work.
 - **Fresh attempt** opens the starter and keeps the previous solution available in the attempt menu.
 - The **Theme** menu and the collapsible exercise sidebar let you adjust the workspace.

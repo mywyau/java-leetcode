@@ -1,0 +1,10 @@
+Find a manager k levels up
+
+parents[i] is employee i's immediate manager. The company forms a tree,
+and the one employee with no manager has parent -1. A query [employee, k]
+asks who is k levels above that employee. Return one result per query,
+in order. k = 0 returns the employee. If the chain ends, return -1.
+k is between 0 and 1,000,000,000. Employee IDs are zero-based.
+
+With parents [2, 0, -1, 1], query [3, 2] returns 0 because the chain
+from employee 3 starts 3 → 1 → 0.

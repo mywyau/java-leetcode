@@ -1,0 +1,2 @@
+Record where each change starts and where it stops. Add delta at left and
+subtract it at right + 1 in a difference array. A running sum gives each value.

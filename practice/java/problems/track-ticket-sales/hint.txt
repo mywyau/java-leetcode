@@ -1,0 +1,3 @@
+A Fenwick tree gets prefix sums and updates one position in logarithmic
+time. Use an internal one-based index. A range sum is the difference
+between the two prefix sums at the ends of the range.

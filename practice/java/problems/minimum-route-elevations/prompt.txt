@@ -1,0 +1,9 @@
+Find minimum elevations along routes
+
+The array of elevations is fixed. For each range [left, right], return
+the lowest elevation from left to right inclusive. Indices are zero-based
+and valid. Keep answers in query order. The elevation array can be empty
+when there are no queries.
+
+For elevations [5, -2, 7, 3], ranges [[0, 2], [2, 3], [1, 1]] produce
+[-2, 3, -2]. Practise preprocessing a sparse table so each query is constant time.

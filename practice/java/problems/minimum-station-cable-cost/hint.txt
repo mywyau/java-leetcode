@@ -1,0 +1,2 @@
+Sort cables from cheapest to most expensive. Use disjoint-set union to
+add a cable only when it connects two groups that are still separate.

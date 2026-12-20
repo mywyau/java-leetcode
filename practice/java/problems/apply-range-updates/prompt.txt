@@ -1,0 +1,9 @@
+Apply inclusive range updates
+
+Start with size zeroes. Each update [left, right, delta] adds delta to
+every index from left to right inclusive. Return the completed array.
+Indices start at 0, all ranges are valid, and updates may be negative.
+A size of 0 has no updates. Sums fit in a signed 32-bit integer.
+
+For size = 5 and updates [[1, 3, 2], [2, 4, -1], [0, 0, 5]], return
+[5, 2, 1, 1, -1]. Aim for time proportional to size plus the number of updates.

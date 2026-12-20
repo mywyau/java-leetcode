@@ -1,0 +1,11 @@
+Plan campus router placement
+
+Buildings form a tree. Each building has a coverage score if you place
+a router there. Two directly linked buildings cannot both host routers.
+Return the largest total score you can achieve. You may choose none.
+Buildings are numbered by their index in scores. Each link [a, b] is
+undirected. There are at most 500 buildings and scores are between
+-1,000 and 1,000. An empty site scores 0.
+
+For scores [4, 6, 5] and links [[0, 1], [1, 2]], choose buildings
+0 and 2 for a score of 9.

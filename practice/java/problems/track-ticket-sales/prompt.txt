@@ -1,0 +1,10 @@
+Track ticket sales in a range
+
+Start with zero sales for each day from 0 through size - 1. An operation
+[0, day, delta] adds delta to that day's total. An operation [1, left, right]
+asks for the sum from left to right inclusive. Return only the query
+results, in order. All indices are valid, and delta can be negative.
+Every queried sum fits in a signed integer.
+
+For size = 3 and operations [[0, 0, 4], [0, 2, 3], [1, 0, 2]],
+return [7]. Aim for logarithmic time per operation using a Fenwick tree.

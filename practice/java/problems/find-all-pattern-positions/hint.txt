@@ -1,0 +1,3 @@
+For each prefix of the pattern, store the length of its longest proper
+prefix that is also a suffix. On a mismatch, use that length to keep
+the part of the match that is still useful.
