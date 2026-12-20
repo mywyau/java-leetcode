@@ -6,12 +6,43 @@ import { getCatalog, isLocalHost } from "../lib/practice.js";
 
 export const dynamic = "force-dynamic";
 
+const introduction = "Practise Java, Python, Scala, TypeScript, and Go in the browser and run the checks when you’re ready.";
+
 const featuredTopics = [
   { name: "Values and types", description: "Work with numbers, characters, and booleans." },
   { name: "Collections", description: "Choose when to use lists, dictionaries, maps, and sets." },
   { name: "Recursion", description: "Practise base cases and trace smaller calls." },
   { name: "SOLID", description: "Refactor code that needs to change over time." },
 ];
+
+function TypedText({ text, title = false }) {
+  const words = text.split(title ? /(?=[A-Z])/ : /( )/);
+  let nextOffset = 0;
+
+  return (
+    <span aria-hidden="true" className={title ? "home-typing-title" : "home-typing-description"}>
+      {words.map((word) => {
+        const offset = nextOffset;
+        nextOffset += word.length;
+        if (word === " ") return word;
+
+        return (
+          <span className={title ? "home-name-word" : undefined} key={offset}>
+            {Array.from(word, (letter, index) => (
+              <span
+                className={title && index === 0 ? "home-typing-character home-name-initial" : "home-typing-character"}
+                style={{ "--home-typing-index": offset + index }}
+                key={index}
+              >
+                {letter}
+              </span>
+            ))}
+          </span>
+        );
+      })}
+    </span>
+  );
+}
 
 export default async function Home({ searchParams }) {
   if (!isLocalHost((await headers()).get("host"))) notFound();
@@ -31,15 +62,14 @@ export default async function Home({ searchParams }) {
 
   return (
     <main className="practice-home">
-      <section className="home-intro" aria-labelledby="home-title">
+      <section className="home-intro" aria-labelledby="home-title" style={{ "--home-title-length": appName.length }}>
         <h1 id="home-title" aria-label={appName}>
-          {appName.split(/(?=[A-Z])/).map((word) => (
-            <span className="home-name-word" key={word}>
-              <span className="home-name-initial">{word[0]}</span>{word.slice(1)}
-            </span>
-          ))}
+          <TypedText text={appName} title />
         </h1>
-        <p>Practise Java, Python, Scala, TypeScript, and Go in the browser and run the checks when you’re ready.</p>
+        <p>
+          <span className="sr-only">{introduction}</span>
+          <TypedText text={introduction} />
+        </p>
         <div className="home-actions">
           <Link className="primary-button home-start" href="/topics">Start practicing <span aria-hidden="true">→</span></Link>
           <span className="home-count">{catalog.length} exercises</span>

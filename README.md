@@ -26,6 +26,7 @@ Open the homepage to choose a topic or browse the whole exercise library. [OneSm
 - **Show solution** reveals a checked reference beside your attempt. It uses the selected language when a reference is available and otherwise shows the Python reference.
 - Type a dot after a Java variable or class to see member suggestions. The editor underlines compiler errors as you work.
 - **Fresh attempt** opens the starter and keeps the previous solution available in the attempt menu.
+- Use the trash menu to delete previous attempts or clear the entire history for the selected exercise and language. Deleting the entire history reopens the starter code.
 - The **Theme** menu and the collapsible exercise sidebar let you adjust the workspace.
 
 The browser and terminal share saved attempts under each language's `attempts/` directory. Git ignores those directories.

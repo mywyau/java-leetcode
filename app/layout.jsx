@@ -18,8 +18,8 @@ export default async function RootLayout({ children }) {
         <header className="topbar">
           <div className="topbar-main">
             <a className="brand" href="/" aria-label={appName + " home"}>
-              <span className="brand-mark" aria-hidden="true">osr</span>
-              <span>{appName}</span>
+              <span className="brand-mark" aria-hidden="true">{"{}"}</span>
+              <span>ORS</span>
             </a>
             <SiteNavigation />
           </div>

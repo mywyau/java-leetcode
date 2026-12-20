@@ -1,6 +1,6 @@
 "use client";
 
-import { Eye, EyeOff } from "lucide-react";
+import { Eye, EyeOff, Trash2 } from "lucide-react";
 import dynamic from "next/dynamic";
 import { useEffect, useRef, useState } from "react";
 import { languageNames, selectLanguage } from "../../lib/languages.js";
@@ -44,14 +44,17 @@ export default function PracticeWorkspace({ groups, initial, initialExercise, li
   const [pending, setPending] = useState(null);
   const [result, setResult] = useState(null);
   const [error, setError] = useState("");
+  const [attemptNotice, setAttemptNotice] = useState("");
   const [hintVisible, setHintVisible] = useState(false);
   const [libraryCollapsed, setLibraryCollapsed] = useState(false);
   const [instructionsCollapsed, setInstructionsCollapsed] = useState(false);
   const prompt = useRef(null);
+  const attemptActions = useRef(null);
 
   const dirty = code !== exercise.code;
   const archived = exercise.attempt !== exercise.latest;
   const disabled = Boolean(pending) || archived;
+  const previousAttempts = Math.max(0, exercise.attempts.length - 1);
   const languages = Object.keys(selected.variants);
   const exerciseId = selected.variants[exercise.language];
   const instructionsToggleLabel = instructionsCollapsed ? "Show instructions" : "Hide instructions";
@@ -76,6 +79,7 @@ export default function PracticeWorkspace({ groups, initial, initialExercise, li
     if (dirty && !window.confirm("Leave this attempt and discard its unsaved edits?")) return;
     setPending("open");
     setError("");
+    setAttemptNotice("");
 
     try {
       const next = await exerciseRequest(item.variants[language], undefined, attempt);
@@ -104,6 +108,7 @@ export default function PracticeWorkspace({ groups, initial, initialExercise, li
     if (disabled) return;
     setPending(action);
     setError("");
+    setAttemptNotice("");
     if (action !== "save") setResult(null);
 
     try {
@@ -115,6 +120,52 @@ export default function PracticeWorkspace({ groups, initial, initialExercise, li
       applyExercise(next.exercise);
       if (next.result) setResult(next.result);
       if (action === "reset") setEditorRevision((revision) => revision + 1);
+    } catch (failure) {
+      setError(failure.message);
+    } finally {
+      setPending(null);
+    }
+  }
+
+  async function deleteAttempts(deleteAll) {
+    const count = deleteAll ? exercise.attempts.length : previousAttempts;
+    if (pending || count < 1) return;
+    const noun = count === 1 ? "attempt" : "attempts";
+    const language = languageNames[exercise.language];
+    const selection = deleteAll ? `all saved ${language} attempts` : `${count} previous ${language} ${noun}`;
+    const outcome = deleteAll
+      ? "The editor will reopen the starter code." + (dirty ? " Your unsaved draft will also be discarded." : "")
+      : `Attempt ${exercise.latest} will be kept.`;
+    if (!window.confirm(`Permanently delete ${selection} for this exercise? ${outcome}`)) return;
+
+    if (attemptActions.current) {
+      attemptActions.current.open = false;
+      attemptActions.current.querySelector("summary").focus();
+    }
+    const action = deleteAll ? "delete-all" : "delete-previous";
+    setPending(action);
+    setError("");
+    setAttemptNotice("");
+    try {
+      const next = await exerciseRequest(exerciseId, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ action, attempts: exercise.attempts }),
+      });
+      if (archived || (deleteAll && !next.warning)) {
+        applyExercise(next.exercise);
+        setEditorRevision((revision) => revision + 1);
+        setResult(null);
+      } else {
+        setExercise((current) => ({
+          ...current,
+          attempts: next.exercise.attempts,
+          latest: next.exercise.latest,
+        }));
+      }
+      if (next.warning) setError(next.warning);
+      else if (deleteAll) setAttemptNotice(next.exercise.attempts.length ? "A new attempt is available" : "All attempts deleted");
+      else setAttemptNotice("Previous attempts deleted");
     } catch (failure) {
       setError(failure.message);
     } finally {
@@ -233,6 +284,23 @@ export default function PracticeWorkspace({ groups, initial, initialExercise, li
                         ))}
                       </select>
                     ) : <span className="starter-label">Starter code</span>}
+                    {exercise.attempts.length > 0 ? (
+                      <details className="attempt-actions" key={exerciseId} ref={attemptActions}>
+                        <summary className="secondary-button attempt-actions-toggle" aria-label="Attempt deletion options" title="Attempt deletion options">
+                          <Trash2 size={16} aria-hidden="true" />
+                        </summary>
+                        <div className="attempt-actions-menu">
+                          {previousAttempts > 0 ? (
+                            <button type="button" className="quiet-button" disabled={Boolean(pending)} onClick={() => deleteAttempts(false)}>
+                              Delete previous attempts
+                            </button>
+                          ) : null}
+                          <button type="button" className="quiet-button" disabled={Boolean(pending)} onClick={() => deleteAttempts(true)}>
+                            Delete all attempts
+                          </button>
+                        </div>
+                      </details>
+                    ) : null}
                     <CopyCodeButton code={code} label="Copy all editor code" key={editorRevision} />
                   </div>
                 </div>
@@ -247,6 +315,7 @@ export default function PracticeWorkspace({ groups, initial, initialExercise, li
                   onChange={(nextCode) => {
                     setCode(nextCode);
                     setResult(null);
+                    setAttemptNotice("");
                   }}
                   onSave={() => submit("save")}
                   onRun={() => submit("run")}
@@ -254,7 +323,7 @@ export default function PracticeWorkspace({ groups, initial, initialExercise, li
 
                 <div className="editor-actions">
                   <span className="save-status" aria-live="polite">
-                    {archived ? "Archived attempt" : dirty ? "Unsaved edits" : exercise.attempt ? "Saved locally" : ""}
+                    {[archived ? "Archived attempt" : dirty ? "Unsaved edits" : exercise.attempt ? "Saved locally" : "", attemptNotice].filter(Boolean).join(" · ")}
                   </span>
                   <div className="action-buttons">
                     <button type="button" className="quiet-button" disabled={disabled} onClick={() => submit("reset")}>
