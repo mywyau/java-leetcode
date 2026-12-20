@@ -399,8 +399,11 @@ h1, h2, p { margin: 0; }
 }
 
 .home-name-word { display: inline-block; }
+.brand-name > :nth-child(1),
 .home-name-word:nth-child(1) .home-name-initial { color: var(--syntax-method); }
+.brand-name > :nth-child(2),
 .home-name-word:nth-child(2) .home-name-initial { color: var(--syntax-type); }
+.brand-name > :nth-child(3),
 .home-name-word:nth-child(3) .home-name-initial { color: var(--syntax-string); }
 
 .home-typing-character { position: relative; }

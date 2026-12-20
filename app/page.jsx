@@ -6,6 +6,8 @@ import { canUseLocalRunner, getCatalog } from "../lib/practice.js";
 
 export const dynamic = "force-dynamic";
 
+const homeTitle = appName.replace(/([a-z])([A-Z])/g, "$1 $2");
+
 const featuredTopics = [
   { name: "Values and types", description: "Work with numbers, characters, and booleans." },
   { name: "Collections", description: "Choose when to use lists, dictionaries, maps, and sets." },
@@ -14,7 +16,7 @@ const featuredTopics = [
 ];
 
 function TypedText({ text, title = false }) {
-  const words = text.split(title ? /(?=[A-Z])/ : /( )/);
+  const words = text.split(/( )/);
   let nextOffset = 0;
 
   return (
@@ -62,9 +64,9 @@ export default async function Home({ searchParams }) {
 
   return (
     <main className="practice-home">
-      <section className="home-intro" aria-labelledby="home-title" style={{ "--home-title-length": appName.length }}>
-        <h1 id="home-title" aria-label={appName}>
-          <TypedText text={appName} title />
+      <section className="home-intro" aria-labelledby="home-title" style={{ "--home-title-length": homeTitle.length }}>
+        <h1 id="home-title" aria-label={homeTitle}>
+          <TypedText text={homeTitle} title />
         </h1>
         <p>
           <span className="sr-only">{introduction}</span>
