@@ -10,5 +10,6 @@ export default {
     "/api/exercises/\\[id\\]": exerciseFiles,
     "/api/exercises/\\[id\\]/checks": exerciseFiles,
     "/api/exercises/\\[id\\]/solution": exerciseFiles,
+    "/api/exercises/\\[id\\]/run": [...exerciseFiles, "./practice/python/practice", "./practice/python/support/*.py"],
   },
 };

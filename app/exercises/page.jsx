@@ -1,5 +1,5 @@
 import { headers } from "next/headers";
-import { canUseLocalRunner, getCatalog, getExercise } from "../../lib/practice.js";
+import { canUseLocalRunner, getCatalog, getExercise, hostedPracticeEnabled } from "../../lib/practice.js";
 import { selectLanguage } from "../../lib/languages.js";
 import { normalizeTopic } from "../../lib/topics.js";
 import PracticeWorkspace from "../components/PracticeWorkspace.jsx";
@@ -31,6 +31,7 @@ export default async function Exercises({ searchParams }) {
       initial={initial}
       initialExercise={await getExercise(initial.variants[language], null, { includeAttempts: localRunner })}
       localRunner={localRunner}
+      hostedPractice={!localRunner && hostedPracticeEnabled()}
     />
   );
 }

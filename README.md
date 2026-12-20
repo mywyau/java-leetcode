@@ -17,6 +17,14 @@ npm run dev
 
 Open the homepage to choose a topic or browse the whole exercise library. [OneSmallRefactor](http://127.0.0.1:3000)
 
+## Hosted practice on Vercel
+
+Set `ENABLE_HOSTED_PRACTICE=true` in the Vercel project's Environment Variables for Preview or Production, then deploy that environment. Set it to `false` or leave it unset to disable hosted practice. [Vercel environment variables](https://vercel.com/docs/environment-variables/managing-environment-variables)
+
+With the switch enabled, the hosted editor saves one draft per exercise and language in the current browser. **Run checks** is available for Python and runs the repository's test cases in a fresh Vercel Sandbox. The deployment uses Vercel OIDC to start each sandbox. [Vercel Sandbox authentication](https://vercel.com/docs/sandbox#authentication)
+
+For a public deployment, apply a per-IP Vercel Firewall rate limit to `POST /api/exercises/*/run`. A starting limit is 10 requests per minute. [Vercel rate limiting](https://vercel.com/docs/vercel-firewall/vercel-waf/rate-limiting)
+
 ## Work on an exercise
 
 - Open **Practice** and pick a card. Each topic opens its exercise list, and the Scala practice card opens all Scala questions. Use **Change topic** in the sidebar to choose another. [Practice](http://127.0.0.1:3000/topics)

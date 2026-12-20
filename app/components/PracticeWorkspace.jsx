@@ -13,17 +13,32 @@ const CodeEditor = dynamic(() => import("./CodeEditor.jsx"), {
   loading: () => <div className="code-editor editor-loading" role="status">Loading editor…</div>,
 });
 
-async function exerciseRequest(id, options, attempt = "") {
-  const url = "/api/exercises/" + encodeURIComponent(id) + (attempt ? "?attempt=" + attempt : "");
+async function exerciseRequest(id, options, { attempt = "", hostedCheck = false } = {}) {
+  const exerciseUrl = "/api/exercises/" + encodeURIComponent(id);
+  const url = exerciseUrl + (hostedCheck ? "/run" : attempt ? "?attempt=" + attempt : "");
   const response = await fetch(url, { cache: "no-store", ...options });
   let data;
   try {
     data = await response.json();
   } catch {
+    if (response.status === 429) throw new Error("Check limit reached. Try again in a moment.");
     throw new Error("Could not reach the practice app.");
   }
   if (!response.ok) throw new Error(data.error ?? "The practice app returned an error.");
   return data;
+}
+
+function draftKey(id) {
+  return "one-small-refactor:draft:" + id;
+}
+
+function readDraft(id, starter) {
+  try {
+    const draft = window.localStorage.getItem(draftKey(id));
+    return { code: draft ?? starter, status: draft === null ? "ready" : "saved" };
+  } catch {
+    return { code: starter, status: "unavailable" };
+  }
 }
 
 function PromptText({ text }) {
@@ -36,7 +51,7 @@ function PromptText({ text }) {
   });
 }
 
-export default function PracticeWorkspace({ groups, initial, initialExercise, localRunner, libraryTitle = initial.topic }) {
+export default function PracticeWorkspace({ groups, initial, initialExercise, localRunner, hostedPractice, libraryTitle = initial.topic }) {
   const [selected, setSelected] = useState(initial);
   const [exercise, setExercise] = useState(initialExercise);
   const [code, setCode] = useState(initialExercise.code);
@@ -45,6 +60,7 @@ export default function PracticeWorkspace({ groups, initial, initialExercise, lo
   const [result, setResult] = useState(null);
   const [error, setError] = useState("");
   const [attemptNotice, setAttemptNotice] = useState("");
+  const [draftStatus, setDraftStatus] = useState(hostedPractice ? "loading" : "ready");
   const [hintVisible, setHintVisible] = useState(false);
   const [libraryCollapsed, setLibraryCollapsed] = useState(false);
   const [instructionsCollapsed, setInstructionsCollapsed] = useState(false);
@@ -52,22 +68,34 @@ export default function PracticeWorkspace({ groups, initial, initialExercise, lo
   const attemptActions = useRef(null);
 
   const dirty = code !== exercise.code;
+  const unsaved = dirty && (!hostedPractice || draftStatus !== "saved");
   const archived = exercise.attempt !== exercise.latest;
-  const disabled = Boolean(pending) || archived;
+  const disabled = Boolean(pending) || archived || draftStatus === "loading";
   const previousAttempts = Math.max(0, exercise.attempts.length - 1);
   const languages = Object.keys(selected.variants);
   const exerciseId = selected.variants[exercise.language];
+  const initialExerciseId = initial.variants[initialExercise.language];
+  const initialCode = initialExercise.code;
+  const canRun = localRunner || (hostedPractice && exercise.language === "python");
   const instructionsToggleLabel = instructionsCollapsed ? "Show instructions" : "Hide instructions";
 
   useEffect(() => {
-    if (!dirty) return;
+    if (!hostedPractice) return;
+    const draft = readDraft(initialExerciseId, initialCode);
+    setCode(draft.code);
+    setDraftStatus(draft.status);
+    setEditorRevision((revision) => revision + 1);
+  }, [hostedPractice, initialExerciseId, initialCode]);
+
+  useEffect(() => {
+    if (!unsaved) return;
     function warnBeforeLeaving(event) {
       event.preventDefault();
       event.returnValue = "";
     }
     window.addEventListener("beforeunload", warnBeforeLeaving);
     return () => window.removeEventListener("beforeunload", warnBeforeLeaving);
-  }, [dirty]);
+  }, [unsaved]);
 
   function applyExercise(next) {
     setExercise(next);
@@ -76,14 +104,22 @@ export default function PracticeWorkspace({ groups, initial, initialExercise, lo
 
   async function openExercise(item, language = selectLanguage(item, exercise.language), attempt = "") {
     if (pending) return;
-    if (dirty && !window.confirm("Leave this attempt and discard its unsaved edits?")) return;
+    if (unsaved && !window.confirm("Leave this attempt and discard its unsaved edits?")) return;
     setPending("open");
     setError("");
     setAttemptNotice("");
 
     try {
-      const next = await exerciseRequest(item.variants[language], undefined, attempt);
-      applyExercise(next);
+      const id = item.variants[language];
+      const next = await exerciseRequest(id, undefined, { attempt });
+      if (hostedPractice) {
+        const draft = readDraft(id, next.code);
+        setExercise(next);
+        setCode(draft.code);
+        setDraftStatus(draft.status);
+      } else {
+        applyExercise(next);
+      }
       if (selected.id !== item.id || exercise.language !== language) {
         setHintVisible(false);
         if (prompt.current) prompt.current.scrollTop = 0;
@@ -105,25 +141,45 @@ export default function PracticeWorkspace({ groups, initial, initialExercise, lo
   }
 
   async function submit(action) {
-    if (disabled) return;
+    if (disabled || (!localRunner && (action !== "run" || !canRun))) return;
     setPending(action);
     setError("");
     setAttemptNotice("");
     if (action !== "save") setResult(null);
 
     try {
+      const hostedCheck = !localRunner;
       const next = await exerciseRequest(exerciseId, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ action, code, version: exercise.version }),
-      });
-      applyExercise(next.exercise);
+        body: JSON.stringify(hostedCheck ? { code } : { action, code, version: exercise.version }),
+      }, { hostedCheck });
+      if (localRunner) applyExercise(next.exercise);
       if (next.result) setResult(next.result);
       if (action === "reset") setEditorRevision((revision) => revision + 1);
     } catch (failure) {
       setError(failure.message);
     } finally {
       setPending(null);
+    }
+  }
+
+  function changeCode(nextCode) {
+    setCode(nextCode);
+    setResult(null);
+    setAttemptNotice("");
+    if (!hostedPractice) return;
+
+    try {
+      if (nextCode === exercise.code) {
+        window.localStorage.removeItem(draftKey(exerciseId));
+        setDraftStatus("ready");
+      } else {
+        window.localStorage.setItem(draftKey(exerciseId), nextCode);
+        setDraftStatus("saved");
+      }
+    } catch {
+      setDraftStatus("unavailable");
     }
   }
 
@@ -181,6 +237,16 @@ export default function PracticeWorkspace({ groups, initial, initialExercise, lo
   } else if (result) {
     outputState = result.passed ? "Passed" : "Failed";
     outputText = result.output || (result.passed ? "All checks passed." : "Checks failed.");
+  }
+
+  let saveStatus = [archived ? "Archived attempt" : dirty ? "Unsaved edits" : exercise.attempt ? "Saved locally" : "", attemptNotice].filter(Boolean).join(" · ");
+  if (hostedPractice) {
+    if (draftStatus === "saved") saveStatus = "Draft saved in this browser.";
+    else if (draftStatus === "unavailable") saveStatus = "Browser storage is unavailable. Copy your draft before leaving.";
+    else saveStatus = "Drafts save in this browser.";
+    if (!canRun) saveStatus += " Online checks are available for Python.";
+  } else if (!localRunner) {
+    saveStatus = "Copy your draft before leaving. Run checks and save attempts in the local app.";
   }
 
   return (
@@ -313,38 +379,36 @@ export default function PracticeWorkspace({ groups, initial, initialExercise, lo
                   initialCode={code}
                   readOnly={disabled}
                   javaAssistance={localRunner}
-                  onChange={(nextCode) => {
-                    setCode(nextCode);
-                    setResult(null);
-                    setAttemptNotice("");
-                  }}
+                  onChange={changeCode}
                   onSave={localRunner ? () => submit("save") : undefined}
-                  onRun={localRunner ? () => submit("run") : undefined}
+                  onRun={canRun ? () => submit("run") : undefined}
                 />
 
-                {localRunner ? <div className="editor-actions">
-                  <span className="save-status" aria-live="polite">
-                    {[archived ? "Archived attempt" : dirty ? "Unsaved edits" : exercise.attempt ? "Saved locally" : "", attemptNotice].filter(Boolean).join(" · ")}
-                  </span>
-                  <div className="action-buttons">
-                    <button type="button" className="quiet-button" disabled={disabled} onClick={() => submit("reset")}>
-                      {pending === "reset" ? "Starting…" : "Fresh attempt"}
-                    </button>
-                    <button type="button" className="secondary-button" disabled={disabled || !dirty} onClick={() => submit("save")}>
-                      {pending === "save" ? "Saving…" : "Save"}
-                    </button>
-                    <button type="button" className="primary-button" disabled={disabled} onClick={() => submit("run")}>
-                      <span aria-hidden="true">▶</span> {pending === "run" ? "Running…" : "Run checks"}
-                    </button>
-                  </div>
-                </div> : (
-                  <p className="editor-actions save-status">Copy your draft before leaving. Run checks and save attempts in the local app.</p>
-                )}
+                <div className="editor-actions">
+                  <span className="save-status" aria-live="polite">{saveStatus}</span>
+                  {canRun ? (
+                    <div className="action-buttons">
+                      {localRunner ? (
+                        <>
+                          <button type="button" className="quiet-button" disabled={disabled} onClick={() => submit("reset")}>
+                            {pending === "reset" ? "Starting…" : "Fresh attempt"}
+                          </button>
+                          <button type="button" className="secondary-button" disabled={disabled || !dirty} onClick={() => submit("save")}>
+                            {pending === "save" ? "Saving…" : "Save"}
+                          </button>
+                        </>
+                      ) : null}
+                      <button type="button" className="primary-button" disabled={disabled} onClick={() => submit("run")}>
+                        <span aria-hidden="true">▶</span> {pending === "run" ? "Running…" : "Run checks"}
+                      </button>
+                    </div>
+                  ) : null}
+                </div>
               </section>
 
               <ExerciseCodePanel key={`solution-${exerciseId}`} exerciseId={exerciseId} kind="solution" />
 
-              {localRunner ? (
+              {canRun ? (
                 <section className="panel output-panel" aria-labelledby="output-title">
                   <div className="panel-toolbar">
                     <h2 id="output-title">Check output</h2>

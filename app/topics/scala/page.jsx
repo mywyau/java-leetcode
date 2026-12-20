@@ -1,5 +1,5 @@
 import { headers } from "next/headers";
-import { canUseLocalRunner, getCatalog, getExercise } from "../../../lib/practice.js";
+import { canUseLocalRunner, getCatalog, getExercise, hostedPracticeEnabled } from "../../../lib/practice.js";
 import { scalaTopicGroups, scalaTopics } from "../../../lib/topics.js";
 import PracticeWorkspace from "../../components/PracticeWorkspace.jsx";
 
@@ -33,6 +33,7 @@ export default async function ScalaPractice({ searchParams }) {
       initial={initial}
       initialExercise={await getExercise(initial.variants.scala, null, { includeAttempts: localRunner })}
       localRunner={localRunner}
+      hostedPractice={!localRunner && hostedPracticeEnabled()}
     />
   );
 }
