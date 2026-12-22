@@ -12,6 +12,7 @@ export default function SiteNavigation() {
     <nav className="site-nav" aria-label="Main navigation">
       <a href="/" aria-current={pathname === "/" ? "page" : undefined}>Home</a>
       <a href="/topics" aria-current={practiceCurrent}>Practice</a>
+      <a href="/big-o" aria-current={pathname === "/big-o" ? "page" : undefined}>Big O</a>
       <a href="/system-design" aria-current={designCurrent}>System Design</a>
       <a href="/playground" aria-current={pathname === "/playground" ? "page" : undefined}>Playground</a>
     </nav>

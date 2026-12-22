@@ -41,6 +41,13 @@ function readDraft(id, starter) {
   }
 }
 
+function formatCheckTime(milliseconds) {
+  if (!Number.isFinite(milliseconds) || milliseconds < 0) return null;
+  if (milliseconds < 1) return "<1 ms";
+  if (milliseconds < 1000) return `${Math.round(milliseconds)} ms`;
+  return `${(milliseconds / 1000).toFixed(2)} s`;
+}
+
 function PromptText({ text }) {
   return text.split(/\n\s*\n/).map((block, index) => {
     if (/^https:\/\/leetcode\.com\/problems\/[a-z0-9-]+\/?$/i.test(block)) {
@@ -231,6 +238,7 @@ export default function PracticeWorkspace({ groups, initial, initialExercise, lo
 
   let outputState = "Ready";
   let outputText = "Run checks to see your results.";
+  const checkTime = result?.passed ? formatCheckTime(result.durationMs) : null;
   if (pending === "run") {
     outputState = "Running";
     outputText = "Running checks…";
@@ -412,7 +420,10 @@ export default function PracticeWorkspace({ groups, initial, initialExercise, lo
                 <section className="panel output-panel" aria-labelledby="output-title">
                   <div className="panel-toolbar">
                     <h2 id="output-title">Check output</h2>
-                    <span className={"output-status " + outputState.toLowerCase()} role="status">{outputState}</span>
+                    <div className="output-summary" role="status">
+                      <span className={"output-status " + outputState.toLowerCase()}>{outputState}</span>
+                      {checkTime ? <span className="output-check-time">Check time {checkTime}</span> : null}
+                    </div>
                   </div>
                   <pre className={"check-output " + (result || pending === "run" ? "has-output" : "")}>{outputText}</pre>
                 </section>

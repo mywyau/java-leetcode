@@ -1,5 +1,6 @@
 import { Analytics } from "@vercel/analytics/next";
 import { cookies } from "next/headers";
+import Link from "next/link";
 import { appName } from "../lib/app-name.js";
 import { getTheme, themeCookie } from "../lib/themes.js";
 import SiteNavigation from "./components/SiteNavigation.jsx";
@@ -33,7 +34,17 @@ export default async function RootLayout({ children }) {
             <span className="workspace-status"><span aria-hidden="true" />Local workspace</span>
           </div>
         </header>
-        {children}
+        <div className="site-content">{children}</div>
+        <footer className="site-footer">
+          <div className="site-footer-inner">
+            <Link className="site-footer-name" href="/">{appName}</Link>
+            <nav aria-label="Footer navigation">
+              <Link href="/topics">Practice</Link>
+              <Link href="/big-o">Big O quiz</Link>
+              <Link href="/system-design">System Design</Link>
+            </nav>
+          </div>
+        </footer>
         {process.env.VERCEL === "1" ? <Analytics /> : null}
       </body>
     </html>
