@@ -8,12 +8,17 @@ export default function ExerciseLibrary({ groups, activeId, title, disabled, col
   const list = useRef(null);
   const activeButton = useRef(null);
   const terms = searchTerms(search);
-  const filteredGroups = groups.map(({ label, exercises }) => ({
-    label,
-    exercises: exercises.filter(({ title, id, topic, variants }) =>
-      matchesTerms([title, id, topic, ...Object.values(variants)].join(" "), terms),
-    ),
-  })).filter(({ exercises }) => exercises.length > 0);
+  let precedingCount = 0;
+  const filteredGroups = groups.map(({ label, exercises }) => {
+    const numbered = exercises.map((exercise, index) => ({ exercise, number: precedingCount + index + 1 }));
+    precedingCount += exercises.length;
+    return {
+      label,
+      exercises: numbered.filter(({ exercise: { title, id, topic, variants } }) =>
+        matchesTerms([title, id, topic, ...Object.values(variants)].join(" "), terms),
+      ),
+    };
+  }).filter(({ exercises }) => exercises.length > 0);
   const count = filteredGroups.reduce((total, { exercises }) => total + exercises.length, 0);
 
   useEffect(() => {
@@ -61,9 +66,9 @@ export default function ExerciseLibrary({ groups, activeId, title, disabled, col
           {count === 0 ? <p className="no-results">No exercises match your search.</p> : filteredGroups.map(({ label, exercises }) => (
             <div key={label ?? title}>
               {label ? <h3 className="exercise-group-heading">{label}</h3> : null}
-              <ul>
-                {exercises.map((exercise) => (
-                  <li key={exercise.id}>
+              <ol>
+                {exercises.map(({ exercise, number }) => (
+                  <li key={exercise.id} value={number}>
                     <button
                       type="button"
                       className="exercise-link"
@@ -72,11 +77,12 @@ export default function ExerciseLibrary({ groups, activeId, title, disabled, col
                       disabled={disabled}
                       onClick={() => onSelect(exercise)}
                     >
-                      {exercise.title}
+                      <span className="exercise-number" aria-hidden="true">{number}.</span>
+                      <span>{exercise.title}</span>
                     </button>
                   </li>
                 ))}
-              </ul>
+              </ol>
             </div>
           ))}
         </nav>

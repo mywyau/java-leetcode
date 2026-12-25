@@ -20,6 +20,7 @@
     "@codemirror/state": "6.7.6",
     "@codemirror/view": "6.44.3",
     "@lezer/highlight": "1.2.5",
+    "@replit/codemirror-vim": "6.4.0",
     "@vercel/analytics": "2.0.1",
     "@vercel/sandbox": "3.1.0",
     "@xyflow/react": "13.1.0",

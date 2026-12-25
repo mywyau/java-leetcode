@@ -5,7 +5,7 @@ import { useMemo, useState } from "react";
 import { groupTopics, matchesTerms, scalaTopics, searchTerms } from "../../lib/topics.js";
 
 function topicCards(catalog) {
-  return groupTopics(catalog).map((group) => {
+  const groups = groupTopics(catalog).map((group) => {
     if (group.id !== "language-specific") return group;
     const scala = group.topics.filter(({ name }) => scalaTopics.has(name));
     if (scala.length === 0) return group;
@@ -19,6 +19,12 @@ function topicCards(catalog) {
     };
     return { ...group, topics: [card, ...group.topics.filter(({ name }) => !scalaTopics.has(name))] };
   });
+
+  return [...groups, {
+    id: "editor-tools",
+    label: "Editor tools",
+    topics: [{ name: "Vim practice", count: 1, href: "/topics/vim", keywords: ["keyboard shortcuts", "vim motions"] }],
+  }];
 }
 
 export default function TopicsCatalog({ catalog }) {

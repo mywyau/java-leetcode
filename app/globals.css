@@ -512,6 +512,21 @@ h1, h2, p { margin: 0; }
 .home-topics { margin-top: clamp(25px, 4vw, 38px); }
 .home-topics h2 { font-size: 23px; letter-spacing: -.035em; }
 
+.vim-exercise { margin-top: 20px; }
+.vim-exercise .vim-instructions { contain: none; }
+.vim-exercise .code-editor { height: clamp(180px, 30vh, 280px); }
+.vim-hint { margin-top: 16px; color: var(--body-text); font-size: 14px; line-height: 1.6; }
+.vim-hint summary { cursor: pointer; color: var(--accent-text); font-weight: 650; }
+.vim-hint ol { margin: 8px 0 0; padding-inline-start: 22px; }
+.vim-hint li + li { margin-top: 6px; }
+.vim-exercise kbd {
+  padding: 1px 4px;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  background: var(--panel-heading);
+  font: 12px var(--mono);
+}
+
 .big-o-intro { margin-top: 10px; max-width: 64ch; color: var(--body-text); line-height: 1.65; }
 .big-o-workspace { margin-top: 20px; }
 .big-o-workspace .big-o-instructions { contain: none; }
@@ -951,12 +966,15 @@ a.home-topic:hover { border-color: var(--focus); background: var(--panel-heading
 
 .exercise-list { min-height: 0; overflow-y: auto; padding: 0 11px 20px; }
 
-.exercise-list ul { list-style: none; margin: 0; padding: 0; }
+.exercise-list ol { list-style: none; margin: 0; padding: 0; }
 
 .exercise-group-heading { margin: 12px 13px 4px; color: var(--muted); font-size: 12px; font-weight: 700; }
 
 .exercise-link {
   display: grid;
+  grid-template-columns: minmax(2em, max-content) minmax(0, 1fr);
+  gap: 8px;
+  align-items: baseline;
   width: 100%;
   min-height: 42px;
   padding: 9px 11px 9px 13px;
@@ -969,6 +987,8 @@ a.home-topic:hover { border-color: var(--focus); background: var(--panel-heading
   font-size: 13px;
   font-weight: 640;
 }
+
+.exercise-number { color: var(--muted); font-variant-numeric: tabular-nums; text-align: right; }
 
 .exercise-link:hover { background: var(--hover-surface); }
 
