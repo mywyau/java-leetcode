@@ -354,9 +354,9 @@ h1, h2, p { margin: 0; }
   font: 700 14px var(--mono);
 }
 
-.site-nav { gap: 4px; }
+.site-nav { flex-wrap: wrap; gap: 4px; }
 
-.site-nav a {
+.site-nav a, .account-link {
   border-radius: 6px;
   padding: 7px 10px;
   color: var(--muted);
@@ -365,14 +365,15 @@ h1, h2, p { margin: 0; }
   text-decoration: none;
 }
 
-.site-nav a:hover { background: var(--hover-surface); }
+.site-nav a:hover, .account-link:hover { background: var(--hover-surface); }
 
-.site-nav a[aria-current] {
+.site-nav a[aria-current], .account-link[aria-current] {
   color: var(--accent-text);
   background: var(--soft-accent);
 }
 
 .topbar-controls { gap: 20px; }
+.account-link { white-space: nowrap; }
 
 .theme-picker {
   gap: 7px;
@@ -511,6 +512,39 @@ h1, h2, p { margin: 0; }
 
 .home-topics { margin-top: clamp(25px, 4vw, 38px); }
 .home-topics h2 { font-size: 23px; letter-spacing: -.035em; }
+
+.account-page { max-width: 650px; }
+.account-note { margin-top: 10px; color: var(--body-text); line-height: 1.6; }
+
+.account-panel {
+  display: grid;
+  gap: 16px;
+  margin-top: 20px;
+  padding: clamp(16px, 4vw, 26px);
+}
+
+.account-panel h2 { font-size: 21px; letter-spacing: -.025em; }
+.account-description { color: var(--body-text); font-size: 14px; line-height: 1.5; }
+.account-form, .account-form label { display: grid; gap: 12px; }
+.account-form label { gap: 5px; color: var(--body-text); font-size: 13px; font-weight: 650; }
+.account-form input {
+  width: 100%;
+  min-height: 38px;
+  padding: 7px 10px;
+  border: 1px solid var(--border);
+  border-radius: 7px;
+  background: var(--surface);
+  color: var(--ink);
+  font-size: 14px;
+}
+
+.account-error { color: var(--error-text); font-size: 13px; }
+.account-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.account-action-link { display: inline-flex; align-items: center; text-decoration: none; }
+.account-profile { display: grid; grid-template-columns: max-content 1fr; gap: 8px 16px; margin: 0; }
+.account-profile dt { color: var(--muted); font-weight: 650; }
+.account-profile dd { margin: 0; overflow-wrap: anywhere; }
+.secondary-button.account-delete-button { color: var(--error-text); border-color: var(--error-border); }
 
 .vim-exercise { margin-top: 20px; }
 .vim-exercise .vim-instructions { contain: none; }
@@ -1428,11 +1462,12 @@ a.home-topic:hover { border-color: var(--focus); background: var(--panel-heading
 
 @media (max-width: 760px) {
   .practice-prompt-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .topbar { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 6px 12px; }
+  .topbar { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 6px 12px; }
   .topbar-main { display: contents; }
   .brand { grid-area: 1 / 1; }
-  .site-nav { grid-area: 2 / 1 / 3 / -1; flex-wrap: wrap; }
-  .topbar-controls { grid-area: 1 / 2; }
+  .site-nav { grid-area: 2 / 1 / 3 / -1; }
+  .topbar-controls { grid-area: 1 / 2; justify-content: flex-end; gap: 8px; }
+  .account-link { text-align: end; white-space: normal; }
 }
 
 @media (max-width: 380px) {
@@ -1440,6 +1475,7 @@ a.home-topic:hover { border-color: var(--focus); background: var(--panel-heading
   .topbar { gap: 10px; padding-inline: 12px; }
   .brand { gap: 7px; font-size: 15px; line-height: 1.15; white-space: normal; }
   .brand-mark { flex-shrink: 0; }
+  .topbar-controls { flex-wrap: wrap; }
   .theme-picker { gap: 5px; }
   .site-nav a { padding-inline: 8px; }
   .home-topic-grid { grid-template-columns: 1fr; }

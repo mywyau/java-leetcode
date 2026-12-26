@@ -44,9 +44,17 @@ export default function VimExercise() {
         }),
       ],
     });
+    function keepEscapeInEditor(event) {
+      if (event.key === "Escape") {
+        event.preventDefault();
+        event.stopPropagation();
+      }
+    }
+    editor.dom.addEventListener("keydown", keepEscapeInEditor);
     view.current = editor;
     return () => {
       view.current = null;
+      editor.dom.removeEventListener("keydown", keepEscapeInEditor);
       editor.destroy();
     };
   }, [revision]);
@@ -72,14 +80,14 @@ export default function VimExercise() {
         <div className="prompt-content vim-instructions">
           <div className="prompt-text">
             <p>Update the release checklist using Vim. Delete <strong>Remove this reminder</strong>, then add <strong>Review the changes</strong> between <strong>Run the tests</strong> and <strong>Publish the update</strong>.</p>
-            <p>Click the editor to start in Normal mode. Press <kbd>Esc</kbd> to return to Normal mode after typing.</p>
+            <p>Click the editor to start in Normal mode. Press <kbd>Ctrl+[</kbd> to return to Normal mode after typing.</p>
           </div>
           <details className="vim-hint">
             <summary>Show Vim commands</summary>
             <ol>
               <li>Press <kbd>gg</kbd> to go to the top, then <kbd>2j</kbd> to move down two lines.</li>
               <li>Press <kbd>dd</kbd> to delete the reminder. Press <kbd>k</kbd> to move up to <strong>Run the tests</strong>.</li>
-              <li>Press <kbd>o</kbd> to open a new line below it. Type <strong>Review the changes</strong>, then press <kbd>Esc</kbd>.</li>
+              <li>Press <kbd>o</kbd> to open a new line below it. Type <strong>Review the changes</strong>, then press <kbd>Ctrl+[</kbd>.</li>
             </ol>
           </details>
         </div>
@@ -91,7 +99,7 @@ export default function VimExercise() {
           <span className="editor-language">Vim</span>
         </header>
         <div className="code-editor" ref={host} />
-        <div className="code-status" id="vim-keyboard-help">Esc then Tab to leave the editor</div>
+        <div className="code-status" id="vim-keyboard-help">Ctrl+[ then Tab to leave the editor</div>
         <div className="editor-actions">
           <p className={feedback?.passed ? "output-status passed" : "output-status"} role="status">{feedback?.message}</p>
           <div className="action-buttons">

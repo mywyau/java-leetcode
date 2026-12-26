@@ -1,6 +1,8 @@
 "use client";
 
+import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { useMockAccount } from "./MockAccount.jsx";
 
 export default function SiteNavigation() {
   const pathname = usePathname();
@@ -16,5 +18,16 @@ export default function SiteNavigation() {
       <a href="/system-design" aria-current={designCurrent}>System Design</a>
       <a href="/playground" aria-current={pathname === "/playground" ? "page" : undefined}>Playground</a>
     </nav>
+  );
+}
+
+export function AccountLink({ signedIn }) {
+  const pathname = usePathname();
+  const preview = useMockAccount();
+
+  return (
+    <Link className="account-link" href="/account" aria-current={pathname === "/account" ? "page" : undefined}>
+      {(signedIn ?? preview?.account?.signedIn) ? "Account" : "Log in / Create account"}
+    </Link>
   );
 }

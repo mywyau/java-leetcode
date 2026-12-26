@@ -25,6 +25,22 @@ With the switch enabled, the hosted editor saves one draft per exercise and lang
 
 For a public deployment, apply a per-IP Vercel Firewall rate limit to `POST /api/exercises/*/run`. A starting limit is 10 requests per minute. [Vercel rate limiting](https://vercel.com/docs/vercel-firewall/vercel-waf/rate-limiting)
 
+## Accounts with Supabase
+
+The Account page uses a browser-only preview until you supply both Supabase project settings. Supabase Auth stores real accounts. [Supabase password authentication](https://supabase.com/docs/guides/auth/passwords)
+
+1. Create or open a Supabase project. Keep the **Email** provider, sign-ups, and **Confirm email** enabled in **Authentication**.
+2. Add `NEXT_PUBLIC_SUPABASE_URL` and `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` to your Vercel environment variables, or to `.env.local` for local development. Copy the project URL and publishable key from Supabase. Redeploy on Vercel or restart the local server after changing them. [Supabase API keys](https://supabase.com/docs/guides/api/api-keys)
+3. In **Authentication → URL Configuration**, set **Site URL** to the primary app origin, such as `https://your-app.vercel.app`. For a local-only project, use `http://127.0.0.1:3000`. The confirmation email sends users to this origin. [Supabase redirect URLs](https://supabase.com/docs/guides/auth/redirect-urls)
+4. In **Authentication → Email Templates**, update **Confirm signup** so the email links to the app's confirmation route.
+
+   ```html
+   <a href="{{ .SiteURL }}/auth/confirm?token_hash={{ .TokenHash }}&amp;type=email">Confirm your email</a>
+   ```
+
+5. To enable self-service account deletion, add the Supabase secret key as `SUPABASE_SECRET_KEY` in the same environment. Keep it server-only. Deletion requires the signed-in user to confirm their current password. [Supabase secret keys](https://supabase.com/docs/guides/api/api-keys#secret-and-service_role-keys)
+6. Configure custom SMTP in Supabase before accepting public sign-ups. Supabase's default mail service only sends to project team addresses. [Supabase SMTP setup](https://supabase.com/docs/guides/auth/auth-smtp)
+
 ## Web Analytics
 
 In the Vercel project, open **Analytics**, select **Enable**, and redeploy to collect page views and visitor traffic. To monitor requests to the hosted check runner, open **Observability → Functions** and find `/api/exercises/[id]/run`. [Web Analytics setup](https://vercel.com/docs/analytics/quickstart) · [Function observability](https://vercel.com/docs/observability/insights#vercel-functions)

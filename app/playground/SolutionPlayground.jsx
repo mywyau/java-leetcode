@@ -4,7 +4,7 @@ import {
   addEdge, Background, Controls, Handle, MarkerType, Position, ReactFlow, ReactFlowProvider,
   useEdgesState, useNodesState, useReactFlow,
 } from "@xyflow/react";
-import { Cpu, Database, Eraser, Globe, HardDrive, Layers, ListOrdered, Server, Smartphone, Trash2, Zap } from "lucide-react";
+import { Cpu, Database, Eraser, Globe, HardDrive, Layers, ListOrdered, Server, Smartphone, Trash2, Undo2, Zap } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import "@xyflow/react/dist/style.css";
 
@@ -24,6 +24,7 @@ const componentFormat = "application/x-onesmallrefactor-component";
 // Keep the storage keys so diagrams saved before the rename still load.
 const storageKey = "foxglove:system-design:playground";
 const previousStorageKey = "foxglove:system-design:photo-sharing-feed";
+const historyLimit = 50;
 const nodeOptions = { type: "component", zIndex: 1 };
 const fitOptions = { maxZoom: 1, padding: 0.2 };
 const edgeOptions = {
@@ -49,8 +50,7 @@ function ComponentNode({ data }) {
 
 const nodeTypes = { component: ComponentNode };
 
-function readDiagram() {
-  const raw = localStorage.getItem(storageKey) ?? localStorage.getItem(previousStorageKey);
+function parseDiagram(raw) {
   let saved;
   try {
     saved = JSON.parse(raw);
@@ -77,16 +77,19 @@ function isValidConnection({ source, target }) {
 function DiagramEditor() {
   const [nodes, setNodes, changeNodes] = useNodesState([]);
   const [edges, setEdges, changeEdges] = useEdgesState([]);
+  const [history, setHistory] = useState([]);
   const [ready, setReady] = useState(false);
   const [storageAvailable, setStorageAvailable] = useState(true);
   const [from, setFrom] = useState("");
   const [to, setTo] = useState("");
   const canvas = useRef(null);
+  const currentSnapshot = useRef(null);
   const flow = useReactFlow();
+  const dragging = nodes.some((node) => node.dragging);
 
   useEffect(() => {
     try {
-      const saved = readDiagram();
+      const saved = parseDiagram(localStorage.getItem(storageKey) ?? localStorage.getItem(previousStorageKey));
       setNodes(saved.nodes);
       setEdges(saved.edges);
     } catch {
@@ -96,16 +99,24 @@ function DiagramEditor() {
   }, [setNodes, setEdges]);
 
   useEffect(() => {
-    if (!ready || !storageAvailable || nodes.some((node) => node.dragging)) return;
+    if (!ready || dragging) return;
+    const snapshot = JSON.stringify({
+      nodes: nodes.map(({ id, data, position }) => ({ id, data, position })),
+      edges: edges.map(({ id, source, target }) => ({ id, source, target })),
+    });
+    const previous = currentSnapshot.current;
+    if (previous !== null && previous !== snapshot) {
+      setHistory((past) => [...past.slice(1 - historyLimit), previous]);
+    }
+    currentSnapshot.current = snapshot;
+
+    if (!storageAvailable) return;
     try {
-      localStorage.setItem(storageKey, JSON.stringify({
-        nodes: nodes.map(({ id, data, position }) => ({ id, data, position })),
-        edges: edges.map(({ id, source, target }) => ({ id, source, target })),
-      }));
+      localStorage.setItem(storageKey, snapshot);
     } catch {
       setStorageAvailable(false);
     }
-  }, [ready, storageAvailable, nodes, edges]);
+  }, [ready, dragging, storageAvailable, nodes, edges]);
 
   const names = new Map(nodes.map(({ id, data }) => [id, labelFor(data)]));
   const selectedNode = nodes.find((node) => node.selected);
@@ -138,6 +149,16 @@ function DiagramEditor() {
 
   function connect(connection) {
     if (isValidConnection(connection)) setEdges((current) => addEdge(connection, current));
+  }
+
+  function undo() {
+    const previous = history.at(-1);
+    if (!previous || dragging) return;
+    const diagram = parseDiagram(previous);
+    currentSnapshot.current = previous;
+    setHistory((past) => past.slice(0, -1));
+    setNodes(diagram.nodes);
+    setEdges(diagram.edges);
   }
 
   function removeSelected() {
@@ -192,6 +213,9 @@ function DiagramEditor() {
         <div className="panel-toolbar">
           <h2 id="playground-canvas">Canvas</h2>
           <div className="playground-actions">
+            <button className="quiet-button" type="button" disabled={!history.length || dragging} onClick={undo}>
+              <Undo2 size={16} aria-hidden="true" /> Undo
+            </button>
             <button className="quiet-button" type="button" disabled={!hasSelection} onClick={removeSelected}>
               <Trash2 size={16} aria-hidden="true" /> Remove selected
             </button>
